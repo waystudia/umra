@@ -1,0 +1,158 @@
+// Built by journey/web.mjs. All caches, request paths and clients belong to this app's scope only.
+'use strict';
+const root=self.registration.scope;
+const prefix='umra:'+new URL(root).pathname+':';
+const shell=prefix+'shell-81e046dfb85d6a22',objects=prefix+'assets';
+const files=new Map([["assets/male-prepare.f970552557aef7fc.mp3",190125,"f970552557aef7fc7e46f317dc8f7d72c523b8020b4c2fb14d35902eedf9a8e8"],["assets/male-miqat.5fd9c908afcee44b.mp3",147885,"5fd9c908afcee44bfab64919870ca68c64ee297204767626df3bb8ad6d802d70"],["assets/male-talbiya.9b80ba4b5c7e60b4.mp3",113325,"9b80ba4b5c7e60b4dae459630fede3e2ab6cf4797962a1426ab89b7aea693b48"],["assets/male-entry.c9ccdc65b036d93f.mp3",112365,"c9ccdc65b036d93f91ff55010994cebf01e0558ba2e7c13d39553c377a9deafa"],["assets/male-path.b502f58b1172d81d.mp3",118605,"b502f58b1172d81de45db74fbd1d2b099226b705adb69ddbaf11d01f71702198"],["assets/male-cloth.eab7019fe875030c.mp3",143085,"eab7019fe875030c2a7e9e17b0a29d173d0b8893e7aa23cb2c93bfd502a05c9e"],["assets/male-start.a3b08b4ae4d25d5e.mp3",189645,"a3b08b4ae4d25d5e21c9812a8af12dd3d3914257afa542f930d9d364572e83a8"],["assets/male-tawaf.52e3702037520b87.mp3",209805,"52e3702037520b878e026edc338de65aa4bf8bbb2f982aeef6976ca038d39f71"],["assets/male-pace.dced2a15dc6bbff4.mp3",168525,"dced2a15dc6bbff4c8885b8272b49ac0943a54c2b7772cfe738635d7f364a7d6"],["assets/male-yemen.97090bf426b5f4c8.mp3",154605,"97090bf426b5f4c8a2b5d34b14f9f70be5810b0140cecc788d295762b35f7ad4"],["assets/male-next.aee02c2ea66df136.mp3",130125,"aee02c2ea66df136dcdf756f3dabcb339c995e623b18632d4eba84f0d637dd09"],["assets/male-four.6c1b06f710ce5e8d.mp3",137325,"6c1b06f710ce5e8d4aa2db2528f0099d8d33a15853a4b7dda4026084c6a1cff5"],["assets/male-cover.66352d925d86b0f8.mp3",132045,"66352d925d86b0f8d571eec8a0f34a659373e11116abe35b41c5febc8e4bb5f1"],["assets/male-maqam.cdc7e3d7d56a81c0.mp3",170445,"cdc7e3d7d56a81c0a54e2575d6c74bcf8baf2e0d2c9a57abac24ae5250a6eb64"],["assets/male-pray.7429231dbc1bf0d8.mp3",113325,"7429231dbc1bf0d84ef388043af8956f8072a043447797b838f6912f532be2d7"],["assets/male-water.48b2d21e308364c2.mp3",123885,"48b2d21e308364c2fee374fb4aea4505239e20804f34203d88813ce606b4815c"],["assets/male-safa.d2ca03213f3feeea.mp3",116685,"d2ca03213f3feeea7e78825d834f5e5046b3997bc59d1899abed875635a20145"],["assets/male-hill.1c5e1c0cacc23b15.mp3",206445,"1c5e1c0cacc23b15570e548d656a74bba3f54dc27d371994fdc9e6753a1eed6a"],["assets/male-sai.547d09ac08ee0192.mp3",158445,"547d09ac08ee01927dfb1de354d4a351ad2fe86d8054ecfef7059d9a165d946f"],["assets/male-green.93f7df4d5962b6a8.mp3",160365,"93f7df4d5962b6a8726fda4a11a99e72f3bbdd082a6b0bc5c8290a4dfeda68f3"],["assets/male-turn.acc81223a1e7d314.mp3",149805,"acc81223a1e7d314a12800fb633138c0e5338fc93636e705b036433561d36509"],["assets/male-last.5ffd779bdd6db08c.mp3",90285,"5ffd779bdd6db08c9e1f1d14ffde2b4ec8af1dc3dab0193353101b9902ab901a"],["assets/male-hair.1471bd3e132787cb.mp3",166605,"1471bd3e132787cb5ea87e2e79f1681f75c66f927d235a81c4e0b035cd0c194c"],["assets/male-finish.b2a995039279543b.mp3",216045,"b2a995039279543bb2ac8fac168215761304deec806f2fccd3c99fca4a2cfec8"],["assets/male-grozny.d625899a296324cb.mp3",223725,"d625899a296324cb33dc7e2c8ed67f0b4b042e04148f136a9887d82b9b1cfb1a"],["assets/male-checkin.ad1e4c175cb465d1.mp3",213645,"ad1e4c175cb465d19d0b097c685a42916ad8680f5d30341502022928b2c6ddc5"],["assets/male-flight.e4e7f726f9a0fb95.mp3",197805,"e4e7f726f9a0fb950ae8756bd1fbdad9d12d7f48cc4955c0d501063cf46b16d4"],["assets/male-dubai.158fee8e4d5813c2.mp3",209325,"158fee8e4d5813c22f3aaefdf57dd5893e05e7f1cdff32d27e5210c5aa887aba"],["assets/male-bus.10e3f198abeae5e8.mp3",207405,"10e3f198abeae5e8c60a092e524bfc0440947b2fb3ea5c5d5a06c7349f0b6949"],["assets/male-hotel.845a00e35c839949.mp3",174285,"845a00e35c839949ebe2009613c4f6f9b526e74b3dfc77cfdbc04aca55489e08"],["assets/male-medina.0715748e4b0faed7.mp3",242445,"0715748e4b0faed7167d6c704f1dbdecebb84ce8ff965b21379e782fc6db45c5"],["assets/male-visit.e418128541c429e0.mp3",226605,"e418128541c429e0691a136789f7688f13366774e95d0217007b881df3a32cc2"],["assets/male-izar.aa033eedec56b1ee.mp3",232845,"aa033eedec56b1eea14b35757bbc8ffc364e5da99a4a13de2fe9e9942054e4d9"],["assets/male-rida.31b2958fd9695b81.mp3",158925,"31b2958fd9695b81abac08d8d78553d6bfcba5859783fa5caa3e1cc93dcec51e"],["assets/male-ready.c8cd10d4147ee0db.mp3",146925,"c8cd10d4147ee0db05806556934994e25738efb9d498cf7f0acd9952b376b512"],["assets/male-highway.f95bbf08c683797f.mp3",183405,"f95bbf08c683797fbc1082373bc849d2770c244d68a9d9310c86064f0e58c05c"],["assets/male-makkah.5aedf1da5b63613e.mp3",173805,"5aedf1da5b63613ec46cfeb12502d684b788db824f1bbd9a44056934217e68ab"],["assets/male-checkout.092b8fac9e9f81e3.mp3",166125,"092b8fac9e9f81e33a1246db5332ffdba91e92edba0c70942a5c5e0a181673d6"],["assets/male-backbus.9ba5e5ccae2243f2.mp3",146925,"9ba5e5ccae2243f227b606dc7182179489f0c82793f5ba49ea5670a0b5e28e4e"],["assets/male-return.1a3ce2821295f386.mp3",109965,"1a3ce2821295f386037566c72a8d1dbbeb01c560b8870ff93102c31d4bdcc704"],["assets/male-homecoming.367d8dde69512327.mp3",181485,"367d8dde69512327c5513114e9d20361b32d4086623e557b6b80220fc7ef5b6e"],["assets/male-wudu.21653c3c3d076792.mp3",208365,"21653c3c3d076792138e62d7f67ff3a4e7cfc23ccbfd283e31dd0b479e49a737"],["assets/male-fajr.c5c6c3acd44a41bc.mp3",194445,"c5c6c3acd44a41bc4559870daa2852beabd11264c38f7a366c2409cf63835d33"],["assets/male-quranDawn.9be5022526fb2a9d.mp3",195885,"9be5022526fb2a9dde7dd605958b037650f8ee3640147a4bf764d648855240d9"],["assets/male-dawn.53659d9ff6ee2dd9.mp3",166125,"53659d9ff6ee2dd99dfb079df9840d59be7c13acba45c9f887c339a6f92fc779"],["assets/male-dhuhr.3531795594e61167.mp3",147885,"3531795594e6116733ecf8ee2c394737e196f9fa5907598955abc3cea0e7d925"],["assets/male-asr.97b1af3778e8fc49.mp3",149325,"97b1af3778e8fc495a7a869791702c6d9735236cfd526d4378dff81a7e328a8a"],["assets/male-quran.2b9db8505ea32187.mp3",194445,"2b9db8505ea321872416673f8641248fe03dd701a1a075ec55c770bcfd6818b8"],["assets/male-evening.a5a9eab91a3f6ec3.mp3",161325,"a5a9eab91a3f6ec33885a9077be44d3ad749f9d3747be1077e39d74dbc268ee8"],["assets/male-maghrib.ef24f00c2d924b99.mp3",166125,"ef24f00c2d924b99a0c3116f3be603bf964af4c71abecf4c8bcccad1b9e20d6b"],["assets/male-isha.eb5cae771b74036a.mp3",155565,"eb5cae771b74036a9c71d099b36ff290c70d4f32faf4f5b9630f4e4dfebac946"],["assets/male-night.599a306403f6637c.mp3",194925,"599a306403f6637c1a173505dcd33506dc5a48095056acacdeb2336fe5cc7303"],["assets/female-prepare.70ece967ae4f07eb.mp3",200685,"70ece967ae4f07ebb5ef464bde5d9f8dfef7a05719305e683aeec79a4707a7ca"],["assets/female-miqat.49384a66cc26488c.mp3",152205,"49384a66cc26488c99b17b28a5657e62809a7ee52b494987689a730cbd880f96"],["assets/female-talbiya.e2562496da2d632f.mp3",136365,"e2562496da2d632fd530745cac0b1a81350b6d705284c6f192a2ea4a89dd536b"],["assets/female-entry.fc04bcf247e06d98.mp3",107565,"fc04bcf247e06d988bc7bf46fe5408ec2635f698870db526ca765b7798f45c3f"],["assets/female-path.e16df47f1ead818b.mp3",141165,"e16df47f1ead818b714390bba2a0eab4dd5faaac172bcf603efae60636b9d68c"],["assets/female-cloth.2aae7b6be6cb09b6.mp3",145005,"2aae7b6be6cb09b68ef822f42051898360f901560af0829cc2109a43def92a6a"],["assets/female-start.cb97a27d91b27807.mp3",211725,"cb97a27d91b27807ec59188e09c4c59a84daafd4317c8415c45acda111449d49"],["assets/female-tawaf.f4cb8ea929d4e1e6.mp3",233325,"f4cb8ea929d4e1e662cbbe0e78125be455ff59dac6e0a713908b46a0c112a113"],["assets/female-pace.bed9d86237c5dd57.mp3",144525,"bed9d86237c5dd575e0432cec763dc90f518f362495c14599acdd21ed6ef21f8"],["assets/female-yemen.dae8b183937da7ff.mp3",157965,"dae8b183937da7fff538be86a14952f851aca57cb83cafe4d9f10667316bed26"],["assets/female-next.fd9508504db23e1c.mp3",149805,"fd9508504db23e1c9b629bff3bd31dd41b7f37e4016a864a8b6cd11432ce2079"],["assets/female-four.2ecd9d218dac20dd.mp3",136845,"2ecd9d218dac20ddb46e00a27aa630fc911615b033aad65341b07f15e3486ad7"],["assets/female-cover.a0d9e410b603f2d1.mp3",124845,"a0d9e410b603f2d1f59bc1f2b6f3db5b56c12fa27b4243aa3ca1d44912d20ed4"],["assets/female-maqam.cc8a1e67ff709f52.mp3",199245,"cc8a1e67ff709f52f5600a8d2ebfd9a17468b38138655dd9e52e0468a059bc86"],["assets/female-pray.41c01887958df804.mp3",128685,"41c01887958df804531851f6ad402db2848dead730627ead3fac56757557a47f"],["assets/female-water.3440f9cc0998d289.mp3",139725,"3440f9cc0998d289a6eb585da0bec25e2962490b098e07077046311f368c7ba5"],["assets/female-safa.c9cdef9902198f9b.mp3",128205,"c9cdef9902198f9b65150366584124aff44efc88463b28a2d7d2aa114dcc2879"],["assets/female-hill.0e175bd8016e1b5d.mp3",210765,"0e175bd8016e1b5dfd0fc7d18576bc2f62e7ec72dc48eb094e732b628159713a"],["assets/female-sai.637c49795f06902d.mp3",185325,"637c49795f06902d6c07e8a7a6a3469d90e6e1d93f67ad60500a402a791d0af4"],["assets/female-green.fb1f923a36976f15.mp3",151245,"fb1f923a36976f15ca1c7f184ec26440f88400f8628849a11f04d25a5d81d2f0"],["assets/female-turn.637522c127f626a0.mp3",177165,"637522c127f626a0325e66ab734995e763be932f6546d0a811404a3268685b34"],["assets/female-last.04f1f784dd407cc1.mp3",109485,"04f1f784dd407cc1eeca70dd312b04cf0ba868f51ce9d94bdf4a4f936d801c4f"],["assets/female-hair.cf15ababe29cd027.mp3",174765,"cf15ababe29cd027dbb55406b0184c79be636f9c516bc0ed39ac54cf262829bc"],["assets/female-finish.97c566d36d66325d.mp3",227565,"97c566d36d66325d8570a1f73ce6891e6be1be0a5c7260115537ff18f58fafc2"],["assets/female-grozny.054e5a3fb1d57b76.mp3",291405,"054e5a3fb1d57b76b7f325e00935d16fa441f2252b8b197956b30e5ef35e6d53"],["assets/female-checkin.187743392f68fbaa.mp3",245325,"187743392f68fbaa18836edda63f92b217abe97eb9be2b8d15f9c32dc937340e"],["assets/female-flight.352958c4148180f0.mp3",218925,"352958c4148180f0abd00c40aefb646443fe6d8706019ca2258263aa3bbfdabd"],["assets/female-dubai.da8c4adeb5b2527c.mp3",237165,"da8c4adeb5b2527cb34a22b8655f507f6a34e9acd639110297b67db72f2eca0d"],["assets/female-bus.9cc65ae2f7019845.mp3",238605,"9cc65ae2f70198458a76958e318b6f3ef64e553c54dba04b9339cc83d638927d"],["assets/female-hotel.6e695fa031135d86.mp3",210765,"6e695fa031135d862aaeb4b982e5d2f1878a144933ba3d734a38759b188211e2"],["assets/female-medina.51e6754b88052b9e.mp3",276045,"51e6754b88052b9e8e5760cb3b6b34d5bf99861d73aa196b40ea2ceb2d129e06"],["assets/female-visit.cc1a6d4d061b8649.mp3",256845,"cc1a6d4d061b86497ce22660b4da158b6544d4937a2c69d46fc808a77f3375fb"],["assets/female-female.96cb2e95ac056b75.mp3",243405,"96cb2e95ac056b75cbf770197e16aa0b6d48ff0740fe47e6a03ed3d17f2c69d0"],["assets/female-highway.f922f5f89862f108.mp3",219885,"f922f5f89862f108845b4fa6365aba8b48a288106bb6bca22081d01a45bcc093"],["assets/female-makkah.5b13fbb7fcc40577.mp3",201645,"5b13fbb7fcc4057707512e857ac19ad4b8c9af7b546addbc25e0fc2cca585f22"],["assets/female-checkout.51af44107ac3c704.mp3",196845,"51af44107ac3c704ea749990c538d5951a5a0839527508c1b531e612bc5128dc"],["assets/female-backbus.591d8a03e7fd337f.mp3",161325,"591d8a03e7fd337f71b62445821f4671619ef45f2ac400cf2ceeafbd7568b6b3"],["assets/female-return.58098c05a637d590.mp3",128205,"58098c05a637d59045c3e90ef106a20e9e81528a6e8fee70c547c94792892e29"],["assets/female-homecoming.2ccaedb79abe0622.mp3",195885,"2ccaedb79abe0622b155953fba9c85b57777dd3a211d35873e88e5b0b0a7ec14"],["assets/female-wudu.fb9c77889fe87d74.mp3",230925,"fb9c77889fe87d74e3ed18d7636cbe930197ac24f412db1ecab2b8b7d1eaf611"],["assets/female-fajr.604101f6c2fa8c26.mp3",218925,"604101f6c2fa8c26f21e6c62e1c941ef0c861164470159b31526e0fab31df62a"],["assets/female-quranDawn.7815fa9907ee43d2.mp3",236205,"7815fa9907ee43d28a9742105dfe5d2c1cb36eae56433c016055c5f51a64ff60"],["assets/female-dawn.98869f6c608d83ca.mp3",201165,"98869f6c608d83ca4c93820c77c6705245e65ae6d643c9cc06cc31dce45270ea"],["assets/female-dhuhr.7345f442f42e5c4a.mp3",169965,"7345f442f42e5c4a4ce08b38a78275e9b63a777bb6539d47715ce7688fbcb2be"],["assets/female-asr.e0cb02d73f370995.mp3",171885,"e0cb02d73f3709954c521e30b6c07b0571ad189cab39f2fd6114c42a1a3f1524"],["assets/female-quran.9f85009f340161db.mp3",227565,"9f85009f340161db636597279af434e1afe85229714a82604c0cc19e6a4f9f9f"],["assets/female-evening.2917265eec3a56ff.mp3",181005,"2917265eec3a56ffbb16de9963b8468b315c0f12eae1f9e0c4891473912a5d61"],["assets/female-maghrib.daafbb10eea93dfb.mp3",185805,"daafbb10eea93dfbaff1b06891cddada77e8bcb95276ee366c14dc6a579f3f2e"],["assets/female-isha.9b17971948c2b176.mp3",181965,"9b17971948c2b1761e058b09430f38ff6eea652306b5fa4eaa33798fdebf9851"],["assets/female-night.8ae57681869e6d6b.mp3",214125,"8ae57681869e6d6ba8e2e4ceb3e18b685e98683d8ccc8dd8465120dc68675944"],["assets/accept.08a7660960672afd.mp3",127884,"08a7660960672afdb8de261e0476ba6a6f85475b96b3370271d373f5e0d0920c"],["assets/back.46509600f3da0470.mp3",70402,"46509600f3da0470379b8bc5f9d8b6003f513baada92543bc1e7a0f59ad53865"],["assets/begin.b4e5c8a31e78b1df.mp3",36046,"b4e5c8a31e78b1dfd893180b36644b48f18a1f24208149fac618a0660342ca48"],["assets/bismillah.4f4cfe5ef73c13e6.mp3",21047,"4f4cfe5ef73c13e6127b0bae3942ffd0cffbadd2a21644b2fff95602ba6443df"],["assets/bow.82393cc49d7301bf.mp3",30516,"82393cc49d7301bf90355bc98819f981cf65a0a342aff0392024921a6b4e453f"],["assets/entry.3be6717370fe20a2.mp3",38704,"3be6717370fe20a27e4cfa5e6db527532df58a14b1f8357307a06b2d2f27f2b4"],["assets/exit.c88ff45a6057838f.mp3",36542,"c88ff45a6057838fb8c4a36ed9185e331266706b715c177247f8941e2efe6a8f"],["assets/forgive.a179360235e72970.mp3",46609,"a179360235e7297007911a245b926cf5f243c17fd6c6d38943f531beaa5fd3a6"],["assets/hill1.a06ff0a89809b341.mp3",99562,"a06ff0a89809b341f8f9049f154ac0ceea4910f235e5a33d3829b1b96b679edb"],["assets/hill2.ee45cc7aa6501f65.mp3",106979,"ee45cc7aa6501f65a0ffb4edec1bb714e0e4c1994214c34debd387f93025c57c"],["assets/maqam.75572437c638124e.mp3",72473,"75572437c638124e2a0740ed2408b96445ae13ceb55980b690ccf3334f379b61"],["assets/miqat.03b412681a3f64ea.mp3",12575,"03b412681a3f64eafcbc3ee46c289663f2d2b04e0b09f19808b51159a9d3be12"],["assets/prostrate.46068b069ce3f6b4.mp3",33634,"46068b069ce3f6b458256690530ebd6b1a751c5f263c63736dc4512f31f9f60b"],["assets/q-1-1.a57fbad4ec1ac7db.mp3",73149,"a57fbad4ec1ac7db8f123da829db0734a47ed382b21fbcaf3ade7ff8416aaa4d"],["assets/q-1-2.51497c11f9c31d92.mp3",64615,"51497c11f9c31d92add7e4479a08e8005b2fc0fe7056eb070c6987a346c6c756"],["assets/q-1-3.b43fd5dcb772d2d2.mp3",55304,"b43fd5dcb772d2d2fdb47cd365527b20dea7b0c7f99b310a9d0905c0bed7fef8"],["assets/q-1-4.e4ceeee10a0362f7.mp3",53062,"e4ceeee10a0362f7d406668aabad85456eff53c2e5fa3d59ef38d2ea3e54b2d6"],["assets/q-1-5.47f57e5df269d08f.mp3",77142,"47f57e5df269d08f69ab8148d991dba8e2d33ec20985dd319ef86c2482e08ca4"],["assets/q-1-6.36e0efa4218cb526.mp3",62250,"36e0efa4218cb526eea7cdb03a45ede5352001dc7747ed3e76d6192e072b5b17"],["assets/q-1-7.468c2d842f20e143.mp3",147083,"468c2d842f20e143c27b1afb83e12d0b5e4454cd98249f36329744b7802c4e93"],["assets/q-109-1.1843bc14955a19b3.mp3",87899,"1843bc14955a19b3c135aa9390d09ae508310791282140407443c55d745b89e6"],["assets/q-109-2.1bea5d2a92978138.mp3",89222,"1bea5d2a9297813878ea716e58c546f8b547f2f5596535d8d008f71d56bb891c"],["assets/q-109-3.e6ffd28a1e228e40.mp3",97387,"e6ffd28a1e228e40588a58f65b86ccfb61a1aa35e0f18ff987b9955c51eb5a88"],["assets/q-109-4.dbda29ff7da336fc.mp3",80632,"dbda29ff7da336fc7e301d2106906b162d58e08452220014b0006e2e7b4d71b0"],["assets/q-109-5.ca3969eb4177fc78.mp3",108731,"ca3969eb4177fc78c2e686dc1b25ba45f201d86ad5d5c3632650a3103d443a8f"],["assets/q-109-6.f5c33fe36634c3f9.mp3",68893,"f5c33fe36634c3f920d3435bf65462a0514b5d8fcf37c4c270bbd115c7b2237a"],["assets/q-112-1.cd812bf7006aa656.mp3",37278,"cd812bf7006aa656dbd71abdbc722c978d2bfdb93f47472584a3b592d41e223b"],["assets/q-112-2.d2a14b8decd353a6.mp3",31304,"d2a14b8decd353a6c08d4165242cc5f38ec4de91faa3f93e7b88e63ee59ab3da"],["assets/q-112-3.756085604331c950.mp3",36367,"756085604331c950b05e4bfc93cb565aa2016a57a218c02776640a0ea5a14aee"],["assets/q-112-4.19d456cc982c06b1.mp3",52799,"19d456cc982c06b1f563d4d50d09d258be53c55da588d8dd5d4db0a55971c2bb"],["assets/rise.f7b8e046c9d2a363.mp3",29790,"f7b8e046c9d2a36348acc14ac847b47884bdf2b8ba4c230c70f08538d250473f"],["assets/road.67fa5b46c05869ab.mp3",59151,"67fa5b46c05869ab782c3ecf67f3a00294c847ad6f7e84e97ff1a7393d153132"],["assets/safa.fba62fa1c9cb10f1.mp3",109869,"fba62fa1c9cb10f1f68d78037527276578ad3f5c2f0c1c78b506584ad8010e9a"],["assets/salam.64f4df4c9499ec93.mp3",23555,"64f4df4c9499ec93efa885ed7a03f7e43f02587731343c2b3ae96775ef952d05"],["assets/salawat.ffcf91bda2656d71.mp3",282281,"ffcf91bda2656d71815b26d00ddfab142e59fc07d72c8f199cca4941c6cb667a"],["assets/takbir.dcc9f59f9213a77c.mp3",23868,"dcc9f59f9213a77c226dd659cbdf23c12b23ce1b674d2a067d31d8ae2810d86c"],["assets/talbiya.9ee6a45e52312c9c.mp3",120720,"9ee6a45e52312c9c3c384b3f0ee1a0b1f4064c1c683ba820d83e91979007940d"],["assets/tashahhud.3e2c1b5d75aef738.mp3",265230,"3e2c1b5d75aef7383b357c4f2309512e26a84e220c66cccbe3763c110471b574"],["assets/taslim.03bde64b9f51c32d.mp3",24370,"03bde64b9f51c32ddf779d7491c4d6920a8e2402522b3f19097e97b003b7e95a"],["assets/water.060ef266568d2ffb.mp3",21674,"060ef266568d2ffb9fa0bfa2a852f5295fabed90a9717d42ca0e2d50251f513a"],["assets/yemen.0d5347c23b94364c.mp3",153862,"0d5347c23b94364cc39d3645889ba00c28832db119d557766f8a58bedacc2205"],["assets/haram.08a0b04326dbacc9.bin",12173291,"08a0b04326dbacc92005e45549f67639c47d3fc116f187daea2b435b2076d590"],["assets/journey.5c8f8861b95762ba.js",1098818,"5c8f8861b95762baa9dc15734032891b54500618497d27fb22629010b6556e71"],["assets/font.822a6621ccbe8d97.ttf",212196,"822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7"],["assets/font.966c5c29b4755da8.ttf",193056,"966c5c29b4755da84b6854d5c21dd4eaa2420225d0e9874de602de176d4a9f31"],["assets/icon-180.be547aa08dd1d796.png",24517,"be547aa08dd1d79611f98f8e1572751d7b176894bc72696fbaac4cfd2610cec4"],["assets/icon-192.904257b07b050410.png",26958,"904257b07b0504107710b85a8f80222516179c032bc351e95eace240ae6a06bb"],["assets/icon-512.32bab965b9ed86af.png",126545,"32bab965b9ed86af350686652d96fd7970ee4d9e24cd2e0f52e928d49493a305"],["manifest.webmanifest",796,"329f35c7c65d31c996910dae634e0221d1fab8ca306328300414a26443d559be"],["assets/pwa.0a040298972d1f0f.js",6623,"0a040298972d1f0fc867c116d7100f303b1e1afee9e967ea233c25dc11b42c09"],["index.html",253657,"a5b51beb44323b63badbe13c67970be44d20036fd5c33ef05ebcbce09dac3063"]].map(([name,size,hash])=>{
+ const url=new URL(name,root).href;
+ return [url,{url,size,hash,cache:name.startsWith('assets/')?objects:shell,model:name.endsWith('.bin')}]
+}));
+const index=new URL('index.html',root).href;
+const model=[...files.values()].find(f=>f.model);
+const pending=new Map();
+const totalBytes=[...files.values()].reduce((sum,f)=>sum+f.size,0);
+
+let warming,progressTimer,modelBytes=0,doneBytes=0;
+const complete=new Set();
+async function notify(phase){
+ clearTimeout(progressTimer);progressTimer=null;
+ const state={phase,done:complete.size,total:files.size,totalBytes,
+  loadedBytes:doneBytes+(complete.has(model.url)?0:modelBytes),
+  modelReady:complete.has(model.url),modelPercent:complete.has(model.url)?100:Math.floor(modelBytes*100/model.size)};
+ const clients=await self.clients.matchAll({type:'window'});
+ for(const client of clients)if(client.url.startsWith(root))client.postMessage({type:'UMRA_STATUS',state})
+}
+function report(){
+ if(warming&&!progressTimer)progressTimer=setTimeout(()=>notify('loading'),200)
+}
+function mark(f){
+ if(!complete.has(f.url)){complete.add(f.url);doneBytes+=f.size;report()}
+}
+
+async function retrieve(f,cache,retry){
+ const ac=new AbortController();
+ let timer;
+ function reset(){clearTimeout(timer);timer=setTimeout(()=>ac.abort(),30000)}
+ try{
+  reset();
+  const request=await fetch(f.url,{signal:ac.signal,cache:retry?'reload':f.cache===shell?'no-cache':'default'});
+  if(request.status!==200)throw Error('Asset HTTP '+request.status);
+  let bytes;
+  if(f.model&&request.body?.getReader){
+   modelBytes=0;
+   bytes=new Uint8Array(f.size);
+   const reader=request.body.getReader();
+   for(;;){
+    const {done,value}=await reader.read();if(done)break;
+    reset();bytes.set(value,modelBytes);modelBytes+=value.length;report()
+   }
+   if(modelBytes!==f.size)throw Error('Model truncated')
+  }else bytes=new Uint8Array(await request.arrayBuffer());
+  if(bytes.length!==f.size)throw Error('Truncated resource');
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  if(Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')!==f.hash)throw Error('Version mismatch');
+  const headers=new Headers(request.headers);
+  headers.delete('content-encoding');headers.delete('transfer-encoding');
+  headers.set('content-length',String(bytes.length));
+  if(f.url.endsWith('.mp3')){headers.set('accept-ranges','bytes');headers.set('content-type','audio/mpeg')}
+  const response=new Response(bytes,{headers});
+  await cache.put(f.url,response.clone());mark(f);
+  return response
+ }finally{clearTimeout(timer)}
+}
+
+// A user may enter Mecca or start a recording before the background pass reaches it.
+// All users of a URL await one transfer, including when a player requests only a range.
+async function obtain(f){
+ if(!pending.has(f.url)){
+  const job=(async()=>{
+   const cache=await caches.open(f.cache),hit=await cache.match(f.url);
+   if(hit){mark(f);return hit}
+   try{return await retrieve(f,cache,false)}
+   catch(error){
+    if(self.navigator.onLine===false||error.name==='QuotaExceededError')throw error;
+    return retrieve(f,cache,true)
+   }
+  })().finally(()=>pending.delete(f.url));
+  pending.set(f.url,job)
+ }
+ return (await pending.get(f.url)).clone()
+}
+
+const startup=[...files.values()].filter(f=>!f.model&&!f.url.endsWith('.mp3'));
+async function prepare(){
+ complete.clear();doneBytes=modelBytes=0;
+ for(const name of [shell,objects]){
+  const cache=await caches.open(name);
+  for(const key of await cache.keys()){
+   const f=files.get(key.url);
+   if(f&&f.cache===name)mark(f)
+  }
+ }
+ await notify('loading');
+ const todo=[model,...files.values()].filter((f,i)=>(!i||!f.model)&&!complete.has(f.url));
+ // Model is first, while small audio files fill the other lanes.
+ let cursor=0,failed=false;
+ async function lane(){
+  while(!failed&&cursor<todo.length){
+   const file=todo[cursor++];
+   try{await obtain(file)}catch{failed=true}
+  }
+ }
+ await Promise.all([lane(),lane(),lane(),lane()]);
+ await notify(complete.size===files.size?'ready':'error')
+}
+function warm(){
+ if(!warming)warming=prepare().catch(()=>notify('error')).finally(()=>{warming=null});
+ else notify('loading');
+ return warming
+}
+self.addEventListener('install',event=>{
+ // Do not take over an existing app mid-session with an incompatible new index.
+ event.waitUntil(Promise.all(startup.map(obtain)))
+});
+self.addEventListener('activate',event=>{
+ event.waitUntil((async()=>{
+  for(const name of await caches.keys()){
+   if(name.startsWith(prefix+'shell-')&&name!==shell)await caches.delete(name)
+  }
+  const assets=await caches.open(objects);
+  for(const key of await assets.keys())if(!files.has(key.url))await assets.delete(key);
+  await self.clients.claim()
+ })())
+});
+self.addEventListener('message',event=>{
+ if(!event.source?.url?.startsWith(root)||event.data?.type!=='UMRA_CACHE')return;
+ event.waitUntil(warm())
+});
+
+async function rangeReply(response,range){
+ const match=/^bytes=(\d*)-(\d*)$/i.exec(range.trim());
+ // Unsupported multi-range requests may be answered with the whole resource.
+ if(!match||(!match[1]&&!match[2]))return response;
+ const bytes=await response.arrayBuffer(),length=bytes.byteLength;
+ const from=match[1]?Number(match[1]):Math.max(length-Number(match[2]),0);
+ const to=match[1]&&match[2]?Math.min(length-1,Number(match[2])):length-1;
+ if(from>to||from>=length)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+length}});
+ const headers=new Headers(response.headers);
+ headers.set('Content-Range','bytes '+from+'-'+to+'/'+length);
+ headers.set('Content-Length',String(to-from+1));headers.set('Accept-Ranges','bytes');
+ return new Response(bytes.slice(from,to+1),{status:206,statusText:'Partial Content',headers})
+}
+self.addEventListener('fetch',event=>{
+ const request=event.request;
+ if(request.method!=='GET'||!request.url.startsWith(root))return;
+ let url=request.url;
+ if(request.mode==='navigate'){
+  const base=url.split(/[?#]/)[0];
+  if(base===root||base===index)url=index
+ }
+ const f=files.get(url);if(!f)return;
+ event.respondWith((async()=>{
+  try{
+   const response=await obtain(f);
+   const range=request.headers.get('range');
+   return range&&url.endsWith('.mp3')?await rangeReply(response,range):response
+  }catch{return fetch(request)}
+ })())
+});
