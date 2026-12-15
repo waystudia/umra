@@ -90,8 +90,32 @@ aside .row{display:flex;justify-content:space-between;gap:10px;align-items:cente
 .row b{font-weight:620;font-size:13px}.row span{flex:1}.row.on{color:#2259c7}
 .row svg{width:18px}
 .row input{max-width:125px}
-#stick{position:absolute;bottom:28%;right:8%;border-radius:50%;width:101px;height:101px;border:1px solid #fffb;background:#122b4566;touch-action:none}
-#stick div{background:var(--milk);width:42px;height:42px;box-shadow:var(--shadow);border-radius:50%;position:absolute;inset:29px}
+/* Keep movement and pace together under the left thumb. */
+:root{
+ --pad-left:max(env(safe-area-inset-left),clamp(19px,5vw,68px));
+ --pad-bottom:max(calc(env(safe-area-inset-bottom) + 20px),clamp(32px,10vh,90px));
+ --pad-size:clamp(78px,22vh,106px);
+ --pace-width:44px;
+ --pace-height:max(100px,var(--pad-size));
+ --pace-left:calc(var(--pad-left) + var(--pad-size) + 12px);
+ --pad-end:calc(var(--pace-left) + var(--pace-width) + 14px)
+}
+#stick,#joy,.paceControl{position:fixed;bottom:var(--pad-bottom);left:var(--pad-left);touch-action:none;user-select:none}
+#stick,#joy{border-radius:50%;width:var(--pad-size);height:var(--pad-size);display:grid;place-items:center}
+#stick{border:1px solid #fffb;background:#122b4599}
+#stick div{background:var(--milk);width:39%;height:39%;box-shadow:var(--shadow);border-radius:50%}
+.paceControl{
+ display:grid;grid-template-rows:1fr 22px 1fr;place-items:stretch;
+ width:var(--pace-width);height:var(--pace-height);left:var(--pace-left);
+ transform:translateY(calc((var(--pace-height) - var(--pad-size))/2));
+ background:#102943e8;color:#fffdf7;box-shadow:0 4px 14px #041d251f;
+ border:1px solid #fff4;border-radius:16px;font-variant-numeric:tabular-nums;overflow:hidden
+}
+.paceControl button{min-height:0;min-width:0;font-size:23px;line-height:1;font-weight:500;touch-action:manipulation}
+.paceControl button:not(:disabled):active{background:#fff3}
+.paceControl button:focus-visible{outline-offset:-3px}
+.paceControl :is(output,#fast){display:grid;place-items:center;min-width:0;background:#ffffff12;color:#ffdfa3;font-size:12px;font-weight:630;border-radius:0}
+#task.hasStick~#minimap{display:none}
 #loading{position:absolute;inset:0;background:#132942;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;padding:24px;text-align:center}
 #loading .star{width:38px;background:#f1ca86}#wait{color:#f0dfbe}
 @media(max-width:915px){#rail{display:none}#list{display:flex}#task{width:274px;padding:12px 16px}#task h2{font-size:24px}#minimap{width:154px;height:135px}#audio{left:55%;gap:10px;width:53vw;padding:12px}#sub{font-size:12px}}
@@ -114,10 +138,11 @@ h1{font-size:clamp(27px,7.3vw,36px);margin:8px 0}h1 br{display:none}h1 br:after{
 #audio{inset:auto var(--margin) max(12px, env(safe-area-inset-bottom)) var(--margin);width:auto;transform:none;gap:10px;padding:12px}
 #audio #play{min-height:36px;width:36px}
 #audio #replay{width:25px}
-#stick{right:5%;bottom:21%;width:91px;height:91px}#stick div{inset:24px}
+#stick,#ritualPace{bottom:max(144px,21vh)}
+#task.hasStick~#audio{max-height:113px;overflow:auto}
 aside.panel{padding:18px}
 }
-@media(max-height:600px) and (min-width:701px){#minimap{display:none}#task{max-height:calc(100% - 95px)}#welcome{top:55%;max-height:calc(100% - 82px)}#audio{left:auto;right:84px;width:calc(100% - 395px);transform:none}#stick{bottom:32%;right:95px}#camera{bottom:10px}}
+@media(max-height:600px) and (min-width:701px){#minimap{display:none}#task{max-height:calc(100% - 95px)}#welcome{top:55%;max-height:calc(100% - 82px)}#audio{left:auto;right:84px;width:calc(100% - 395px);transform:none}#camera{bottom:10px}}
 
 #audio #tracks{width:auto;min-height:20px;color:#f1ca86;font-size:12px;font-weight:570;gap:7px}
 #tracks svg{width:15px;height:15px}
@@ -129,7 +154,7 @@ aside.panel{padding:18px}
 #feedback .main,[data-again]{margin-top:20px}
 #body [data-cue]{align-items:flex-start;font-size:14px;line-height:1.45;padding:16px 10px}
 #body [data-cue] svg{color:#225bd0}
-@media(max-height:705px) and (max-width:700px){#task{max-height:38%}#audio{padding:8px 12px}#sub{font-size:11px}#stick{bottom:22%}}
+@media(max-height:705px) and (max-width:700px){#task{max-height:38%}#audio{padding:8px 12px}#sub{font-size:11px}}
 @media(max-width:370px){#nav button{min-width:30px}#tools button{min-width:30px}}
 
 body #task.folded{display:flex;align-items:flex-start;gap:4px;padding:6px;border-radius:16px;overflow:visible}
@@ -139,8 +164,32 @@ body #task.folded{display:flex;align-items:flex-start;gap:4px;padding:6px;border
 #task.folded #fast{min-width:39px}
 #task.folded #fold{min-height:40px}
 #task.folded #second{margin:4px 0 0}
+
+@media(max-width:440px){
+ :root{--pad-size:84px;--pace-width:42px}
+}
+@media(max-width:365px){
+ :root{--pad-size:76px;--pad-left:max(env(safe-area-inset-left),12px);--pace-width:39px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #stick,#ritualPace{bottom:var(--pad-bottom)}
+ #task.hasStick:not(.folded){
+  display:grid;grid-template-columns:1fr 32px;gap:4px 6px;
+  max-height:calc(100% - 92px - var(--pad-bottom) - var(--pace-height));padding:6px 10px;
+  grid-template-rows:max-content max-content;overscroll-behavior:contain
+ }
+ #task.hasStick:not(.folded) #expanded{display:contents}
+ #task.hasStick #index{display:none}
+ #task.hasStick:not(.folded)>:first-child{grid-column:2;grid-row:1}
+ #task.hasStick #title{grid-row:1;grid-column:1;align-self:center;margin:0;font-size:18px}
+ #task.hasStick #actions{grid-row:2;grid-column:1/-1;margin:0}
+ #task.hasStick #act{min-height:36px;padding:7px;font-size:14px}
+ #task.hasStick #counter{grid-row:3;grid-column:1/-1;margin:0;font-size:12px}
+ #task.hasStick #meter{margin-top:4px}
+ #task.hasStick #brief,#task.hasStick #references{grid-column:1/-1;margin:0}
+}
 :root{--jade:#124b45;--sand:#ffdfa3;--edge:clamp(18px,3.7vw,76px)}
-.travelling #ritual,body:not(.travelling) #journey,.roam #film,.roam #ritual :is(header,#audio,#task,#camera,#minimap,#stick),body:not(.travelling) :is(#quality,#volumeTrip),#ritual #vr{display:none!important}
+.travelling #ritual,body:not(.travelling) #journey,.roam #film,.roam #ritual :is(header,#audio,#task,#camera,#minimap,#stick,#ritualPace),body:not(.travelling) :is(#quality,#volumeTrip),#ritual #vr{display:none!important}
 #journey,#tour,#vignette,#journeyWait,.overlay{position:fixed;inset:0;width:100%;height:100%}
 #journey{background:#132a30;color:white}
 #tour,.roam #scene,#joy,#lift button{touch-action:none}
@@ -201,9 +250,9 @@ body:not(.travelling) #lookHelp{top:calc(var(--margin) + 117px);left:var(--margi
 #mine{width:50%;height:39px}
 #confirmRead{margin-bottom:6px}
 #journeyWait{background:#102f31;color:#ffebbc;font:27px Lora}
-#joy,#lift{position:fixed;bottom:8%;z-index:5}
-#joy{left:7%;width:107px;height:107px;border-radius:50%;background:#071d29aa;border:1px solid #fffa;display:grid;place-items:center}
-#joy i{display:block;width:42px;height:42px;background:#fffded;border-radius:50%}
+#lift{position:fixed;bottom:8%;z-index:5}
+#joy{z-index:5;background:#071d29aa;border:1px solid #fffa}
+#joy i{display:block;width:38%;height:38%;background:#fffded;border-radius:50%}
 #lift{right:7%;display:grid;gap:11px}
 #lift button{font-size:24px;color:white;background:#0c2329d9;width:52px;height:52px;border-radius:50%}
 .roam #vignette{opacity:0}
@@ -359,15 +408,16 @@ body:not(.travelling) #lookHelp{top:calc(var(--margin) + 117px);left:var(--margi
 #medinaStarts button:hover{background:#1b4441}
 #medinaStarts svg{width:18px;height:18px}
 #joy svg,#joyHint{display:none}
-.inMedina #joy{--js:106px;width:var(--js);height:var(--js);touch-action:none;cursor:grab;
+.inMedina #joy{cursor:grab;
  color:#fff9e6;background:radial-gradient(circle,#132a30a8 0 46%,#0d2429c7 48% 100%);box-shadow:0 6px 20px #0002,inset 0 0 0 4px #ffffff0f;border:1px solid #ffefcf9c}
 .inMedina #joy:active{cursor:grabbing}
 .inMedina #joy svg{display:block;position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
 .inMedina #joy i{width:37%;height:37%;background:var(--sand);box-shadow:0 2px 6px #30291057,inset 0 2px 2px #fff9}
-.inMedina:not(.roam) #joy,.inMedina.onFoot #joy{left:auto;right:var(--edge);bottom:11%}
-.inMedina:not(.roam) #joy{bottom:var(--joystick-bottom,11%)}
+#walkPace{z-index:5;background:#0d272ded}
+.inMedina:not(.roam) :is(#joy,#walkPace){bottom:var(--guided-bottom,var(--pad-bottom))}
 .inMedina:not(.roam) #joyHint{display:block;position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:20px;padding:4px 11px;font-size:12px;background:#0d2429db}
 .inMedina #joy.held{right:auto;bottom:auto}
+.inMedina #joy.held+#walkPace{bottom:var(--guided-bottom,var(--pad-bottom))}
 @media(pointer:fine){.inMedina #joyHint:after{content:' · WASD'}}
 .inMedina #lookHelp,.inMedina #walkOverview{left:var(--edge);position:fixed;z-index:5;display:flex;align-items:flex-start;flex-direction:column;gap:10px;padding:0;box-shadow:none;background:none;color:white}
 .inMedina #lookHelp{top:auto;bottom:max(5.5vh,env(safe-area-inset-bottom));gap:7px;background:#0c272bec;padding:14px;border:1px solid #fff2;border-radius:21px;box-shadow:0 4px 20px #0002}
@@ -388,14 +438,12 @@ body:not(.travelling) #lookHelp{top:calc(var(--margin) + 117px);left:var(--margi
 #walkPlan[aria-expanded=true]{background:#ffffff1a}
 #walkSpeed{color:var(--sand);font-variant-numeric:tabular-nums}
 @media(max-width:850px){
- .inMedina #joy{--js:88px}
  .inMedina #walkOverview,.inMedina.roam:not(.onFoot) #lookHelp{top:68px}
  .inMedina #lookHelp,.inMedina #walkOverview{left:12px}
  .inMedina #lookHelp{bottom:max(24px,env(safe-area-inset-bottom));padding:10px;max-width:calc(100vw - 130px)}
  .inMedina #walkPlace .jlabel{font-size:10px}
  .inMedina #walkTitle{font-size:13px}
  .inMedina #follow{height:auto;min-height:43px;padding:7px 10px;font-size:13px}
- .inMedina.onFoot #joy{right:13px;bottom:max(32px,env(safe-area-inset-bottom))}
  #walkMap canvas{width:167px;height:97px}
  #walkTools{font-size:12px}#walkTools button{padding:0 8px}
  .inMedina.roam:not(.onFoot) #lookHelp{max-width:calc(100vw - 24px)}
@@ -406,14 +454,12 @@ body:not(.travelling) #lookHelp{top:calc(var(--margin) + 117px);left:var(--margi
  .inMedina #follow:after{display:none}
  .inMedina #follow{font-size:12px;padding:6px 8px}
  .inMedina #walkTitle{max-width:177px}
- .inMedina #joy{--js:81px}
  .inMedina #joyHint{font-size:11px}
 }
-@media(max-width:360px){#medinaStarts svg{display:none}.inMedina #joy{--js:72px}}
+@media(max-width:360px){#medinaStarts svg{display:none}}
 @media(max-height:600px){
  .inMedina #walkOverview{top:13px;flex-direction:column-reverse}
  .inMedina #walkMap canvas{width:135px;height:79px}
- .inMedina #joy{--js:76px}
  .inMedina #lookHelp{bottom:12px}
  .inMedina #walkTitle{font-size:13px}
  .inMedina #walkPlace .jlabel{display:none}
@@ -422,7 +468,6 @@ body:not(.travelling) #lookHelp{top:calc(var(--margin) + 117px);left:var(--margi
 }
 @media(max-height:600px) and (min-width:540px){
  .inMedina:not(.roam) #cue{width:min(60vw,455px);max-height:70vh;overflow:auto}
- .inMedina:not(.roam) #joy{bottom:14%}
 }
 @media(max-width:365px){
  .inMedina #jcontrols button{font-size:11px;padding-inline:5px}
@@ -495,7 +540,6 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
  .studying #jbuttons{margin-top:5px}
  .inMedina #walkOverview,.inMedina #lookHelp{left:var(--edge)}
  .inMedina #lookHelp{bottom:var(--bottom)}
- .inMedina.onFoot #joy,.inMedina:not(.roam) #joy{right:var(--edge)}
  .overlay{padding:8px var(--edge) var(--bottom)}
  .overlay article{max-height:calc(100dvh - var(--bottom) - 9px);padding:15px 20px;border-radius:19px}
  #recital article{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:18px;width:min(100%,920px);max-width:none;padding:14px 18px}
@@ -524,8 +568,6 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
  #ritual #sub{font-size:11px;line-height:1.3;max-height:56px;overflow:auto}
  #ritual #camera{inset:auto var(--edge) var(--bottom) auto}
  #ritual #minimap{display:none}
- #ritual #stick{bottom:41%;right:calc(var(--edge) + 55px);width:78px;height:78px}
- #ritual #stick div{inset:19px;width:38px;height:38px}
  body:not(.travelling) #lookHelp{top:110px;left:var(--edge)}
 }
 @media(orientation:landscape) and (max-height:600px){
@@ -651,7 +693,7 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
 #bookActions button:not(.go):hover,#freeRead button:not(.go):hover{background:#ffffff1a}
 #crossCourt,#bookZoom{color:var(--sand)}
 #walkNotice{left:50%;bottom:max(5.5vh,env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 15px;max-width:43%;width:max-content;text-align:center;pointer-events:none;font-size:14px}
-.usingBook :is(#lookHelp,#tourTools,#walkOverview,#joy,#lift,#walkNotice){display:none!important}
+.usingBook :is(#lookHelp,#tourTools,#walkOverview,#joy,.paceControl,#lift,#walkNotice){display:none!important}
 #freeRead{padding:15px 18px;left:var(--edge);bottom:max(5vh,env(safe-area-inset-bottom));width:min(410px,42vw);max-height:calc(100% - 35px);overflow:auto;font-size:14px}
 #freeRead select,#social select{background:#224a48;color:#ffedc8;border:1px solid #ffffff3d;border-radius:10px;font:inherit;font-weight:600;min-height:39px;padding:4px 7px;cursor:pointer}
 #freeRead :is(#standUp,#freePractice,#prevVerse,#nextVerse){background:#ffffff19;padding-inline:12px}
@@ -717,8 +759,54 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
  .inMedina #walkMap canvas{width:108px;height:63px}
  #opening h1 br{display:none}
 }
-.speaking :is(#tourTools,#lookHelp,#walkOverview,#joy,#lift,#bookActions,#walkNotice,#ritual header,#ritual #task,#ritual #audio,#ritual #camera,#ritual #minimap,#ritual #stick){visibility:hidden}
+.speaking :is(#tourTools,#lookHelp,#walkOverview,#joy,.paceControl,#lift,#bookActions,#walkNotice,#ritual header,#ritual #task,#ritual #audio,#ritual #camera,#ritual #minimap,#ritual #stick){visibility:hidden}
 @media (orientation:portrait){#social{margin:auto auto 3vh;max-height:53vh}}
+
+
+/* Keep the right side free for swiping, even after the lesson opens a walk. */
+.inMedina.onFoot #lookHelp{left:var(--pad-end);max-width:calc(100% - var(--pad-end) - var(--edge))}
+.inMedina.onFoot #walkNotice{left:50%;bottom:max(140px,24vh)}
+@media(min-width:701px),(orientation:landscape){
+ .inMedina:not(.roam) #cue{left:var(--pad-end);max-width:calc(100% - var(--pad-end) - var(--edge))}
+ .inMedina:not(.roam) #joyHint{top:auto;bottom:calc(100% + 6px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ body:not(.travelling) #task.hasStick:not(.folded){
+  max-height:calc(100% - 116px - var(--pad-bottom) - (var(--pad-size) + var(--pace-height))/2);
+  padding:6px 10px
+ }
+ .inMedina.onFoot #walkNotice{bottom:104px;max-width:50%}
+ .inMedina.onFoot #lookHelp{padding:8px 10px}
+ .inMedina:not(.roam) #cue{max-width:calc(100% - var(--pad-end) - max(17vw, var(--edge)))}
+}
+@media(orientation:landscape) and (max-height:340px){
+ #task.hasStick:not(.folded) #actions{grid-column:1;grid-row:1}
+ #task.hasStick:not(.folded) #counter{grid-row:2}
+ #task.hasStick:not(.folded) #title{grid-column:1/-1;grid-row:3;margin-top:7px}
+ .inMedina.onFoot #walkPlace{display:none}
+}
+@media(orientation:portrait) and (max-width:700px){
+ .inMedina.onFoot #lookHelp{bottom:var(--pad-bottom);padding:7px;gap:5px}
+ .inMedina.onFoot #walkTitle{font-size:12px;overflow-wrap:anywhere}
+ .inMedina.onFoot #walkNotice{bottom:178px}
+ .inMedina:not(.roam) #cue{max-height:calc(100% - 208px);overflow:auto}
+}
+
+/* Put the instructions beside the demonstration, clear of the left thumb. */
+@media(orientation:landscape){
+ .inMedina.studying:not(.roam) #cue{
+  left:auto;right:var(--edge);width:clamp(328px,44vw,455px);
+  max-width:calc(100% - var(--pad-end) - var(--edge))
+ }
+}
+@media(orientation:landscape) and (max-height:350px){
+ .inMedina.reading:not(.roam) #cue{max-height:calc(100% - 86px - var(--bottom))}
+ .inMedina.studying #jbuttons{gap:4px}
+ .inMedina.studying #jnext{padding-inline:5px}
+}
+@media(orientation:portrait),(max-width:770px){
+ .reading:not(.roam):has(#bookView[aria-pressed=true]) :is(#joy,#walkPace):not(:active,:focus-within){opacity:.15}
+}
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.be547aa08dd1d796.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -768,7 +856,11 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
 <div class="line" id="references"><button id="how"><i data-icon="book"></i> Памятка</button><button id="dua"><i data-icon="palms"></i> Дуа</button></div>
 </section>
 <button id="minimap" class="guided" title="Развернуть карту (M)"><canvas id="mini"></canvas><i data-icon="expand"></i></button>
-<div id="stick" hidden><div></div></div>
+<div id="stick" hidden aria-label="Движение"><div></div></div>
+<div id="ritualPace" class="paceControl" role="group" aria-label="Скорость движения" hidden>
+ <button id="paceUp" aria-label="Увеличить скорость">+</button>
+ <button id="paceDown" aria-label="Уменьшить скорость">−</button>
+</div>
 <div class="float" id="camera">
 <button id="perspective" class="guided" title="Сменить камеру (C)" data-icon="camera"></button>
 <button id="plus" title="Приблизить" data-icon="plus"></button><button id="minus" title="Отдалить" data-icon="minus"></button><button id="center" data-icon="target" title="Вернуть камеру"></button></div>
@@ -860,14 +952,19 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
  <div id="walkTools">
   <button id="walkPlan" hidden title="Схема площади (M)" aria-label="Схема площади" aria-controls="walkMap" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button>
   <button id="walkCamera" hidden title="Сменить ракурс (C)"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg><span></span></button>
-  <button id="walkSpeed" aria-label="Скорость ходьбы">Шаг ×1</button>
  </div>
 </div>
 <div id="joy" hidden role="button" aria-label="Идти с помощью джойстика" tabindex="0">
  <i></i>
  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="m44 14 6-5 6 5m30 30 5 6-5 6M44 86l6 5 6-5M14 44l-5 6 5 6"/></svg>
  <span id="joyHint">Идти</span>
-</div><div id="lift" hidden><button id="rise" aria-label="Подняться">↑</button><button id="sink" aria-label="Опуститься">↓</button></div>
+</div>
+<div id="walkPace" class="paceControl" role="group" aria-label="Скорость движения" hidden>
+ <button id="walkSpeed" aria-label="Увеличить скорость">+</button>
+ <output id="walkRate">×1</output>
+ <button id="walkSlower" aria-label="Уменьшить скорость">−</button>
+</div>
+<div id="lift" hidden><button id="rise" aria-label="Подняться">↑</button><button id="sink" aria-label="Опуститься">↓</button></div>
 <section id="bookActions" hidden aria-label="Коран в Медине">
  <button id="sitRead" hidden>Сесть и читать</button>
  <button id="shelfAction">К полке</button>
@@ -12735,7 +12832,7 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.5c8f8861b95762ba.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.e2636007352bba47.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
