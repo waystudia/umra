@@ -542,21 +542,6 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
  .inMedina #lookHelp{bottom:var(--bottom)}
  .overlay{padding:8px var(--edge) var(--bottom)}
  .overlay article{max-height:calc(100dvh - var(--bottom) - 9px);padding:15px 20px;border-radius:19px}
- #recital article{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:18px;width:min(100%,920px);max-width:none;padding:14px 18px}
- #rtext,#rtools{overflow:auto;overscroll-behavior:contain;max-height:calc(100vh - 39px - var(--bottom));padding-right:4px}
- #rtext .jlabel{font-size:10px;margin:0}
- #rname{font-size:21px;margin:3px 0}
- #rar{font-size:clamp(22px,3.3vw,31px);line-height:1.67;margin:9px 0}
- #rlatin{font-size:15px;line-height:1.4}
- #rmeaning{font-size:13px}
- #rlegend,#rstatus{font-size:12px;line-height:1.35;margin:7px 0}
- #rAudio{flex-wrap:wrap;margin:0 0 8px;padding:0 0 8px;gap:6px}
- #rAudio a{order:3;flex-basis:100%;font-size:11px;line-height:1.45}
- #rAudio button:first-child{flex:1}
- #confirmRead,#record{font-size:13px;padding:7px;min-height:38px}
- #rtools .line{gap:4px;flex-wrap:wrap;font-size:12px}
- #mine{width:100%;height:31px}
- #meterIn{margin:6px 0}
  #ritual header{inset:8px var(--edge) auto}
  #ritual #home{font-size:0!important;gap:0}
  body:not(.travelling) #tourTools{top:60px;left:var(--edge)}
@@ -576,17 +561,6 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
  .inMedina.studying:not(.roam) #jcontrols button{font-size:11px;padding-inline:4px}
  #rtext{scrollbar-width:thin}
  #rtext p:last-child{margin-bottom:0}
-}
-@media(orientation:portrait),(min-height:601px){
- #recital article{display:flex;flex-direction:column}
- #rtext{overflow:auto;min-height:125px;overscroll-behavior:contain}
- #rtools{flex-shrink:0}
-}
-@media(orientation:portrait) and (max-height:700px){
- #recital article{padding:14px}
- #rAudio a{font-size:11px}
- #rAudio button{padding:5px}
- #rstatus,#meterIn{margin:5px 0}
 }
 #rakaatStudy{display:flex;gap:7px;margin:9px 0}
 #rakaatStudy button{flex:1;color:var(--jade);font-size:13px;background:#124b4512;min-height:39px}
@@ -884,6 +858,98 @@ body.visiting[data-visit=clock] #journey,body.visiting[data-visit=arafat] #ritua
  #visitCaption{font-size:13px;max-height:18vh}
  #visitMenuBar button{font-size:13px;padding:0 9px}
 }
+
+/* Give the landscape camera a clear view beside the reading card. */
+body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#walkOverview,#walkNotice,#lookHelp,#walkPace,#joy,#lift){visibility:hidden!important}
+#recital{
+ --gap:max(12px,env(safe-area-inset-top));--foot:max(12px,env(safe-area-inset-bottom));
+ background:transparent;place-items:center start;padding:var(--gap) 0 var(--foot) max(2vw,env(safe-area-inset-left));
+}
+#recital article{
+ width:clamp(268px,39vw,396px);max-height:calc(100% - 2px);display:flex;flex-direction:column;
+ gap:10px;padding:11px 18px 16px;overflow:hidden;color:#102e2d;
+ border-radius:25px;border:1px solid #ffffffb8;background:#f2f7f4ef;
+ box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 6px #ffffff38,0 4px 28px #102c3330,0 1px 4px #102c331f
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #recital article{
+  background:linear-gradient(128deg,#fbfffde0,#f4faf5b3 70%,#edfaf3c4);
+  -webkit-backdrop-filter:saturate(145%) blur(22px);backdrop-filter:saturate(145%) blur(22px)
+ }
+}
+#rbar,#rActions,#rbook{display:flex;align-items:center;gap:5px;flex:none}
+#rbar{margin-right:-6px}
+#rbar .jlabel{flex:1;letter-spacing:.085em;font-size:10px;color:#225850;margin:0;line-height:1.25}
+#rbar button{min-height:35px;min-width:32px;border-radius:16px}
+#rbar button:hover,#rInfo[aria-expanded=true]{background:#fff8}
+#rAuto{padding:0 9px;font-size:12px;color:#344b49;background:#fff7;font-variant-numeric:tabular-nums}
+#rAuto[aria-pressed=true]{background:#1465581a;color:#08493c}
+#rAuto.counting{background:var(--jade);color:#fff}
+#rtext{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:3px}
+#rname{font-size:22px;line-height:1.15;letter-spacing:-.025em;margin:0}
+#rar{margin:9px 0;line-height:1.73;font-size:27px;text-wrap:pretty}
+#rlatin{font-size:15px;line-height:1.36;margin:0 0 6px}
+#rmeaning,#rlegend,#rstatus{font-size:13px;line-height:1.4;margin:0;color:#304c4b}
+#rNotes{margin-top:8px;border-top:1px solid #0f373426;padding:8px 0 1px}
+#rsrc{display:inline-block;margin-top:5px;color:var(--jade);font-size:13px}
+#rbook{justify-content:space-between;font-size:13px}
+#rSura{border:1px solid #fff8;border-radius:10px;background:#ffffff69;font:600 15px Onest,Arial;color:inherit;min-width:0;flex:1;height:36px}
+#rbook button{width:34px;background:#ffffff6b;font-size:18px}
+#rtools{flex:none}
+#rAudio{margin:0 0 10px;padding:0 0 7px;gap:8px;flex-wrap:nowrap}
+#rAudio a{color:#183f3b;text-decoration:none;font-size:12px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#rAudio button,#rActions button{border-radius:12px;min-height:39px;font-size:13px;padding:4px 10px}
+#rAudio button{background:#ffffff8c;color:#154b40}
+#rAudio button.rate{background:#17493f10;min-width:36px;padding:4px 7px}
+#rActions{gap:8px}
+#rActions #confirmRead,#rActions #record{flex:1;width:auto;margin:0;font-size:14px;min-height:43px}
+#rActions #record{background:#ffffff7a;color:#144b43;border:1px solid #fff7}
+#rActions #confirmRead{color:white;background:var(--jade)}
+#rActions #confirmRead:after{content:'→';font-weight:500}
+#rCapture{margin:4px 0 7px}
+#mine{width:100%;height:33px}
+#meterIn{background:#16493c1a;margin:0 0 5px}
+#rstatus{font-size:12px}
+@media(orientation:landscape) and (max-height:520px){
+ #recital{--gap:max(7px,env(safe-area-inset-top));--foot:max(8px,env(safe-area-inset-bottom))}
+ #recital article{border-radius:21px;padding:6px 13px 11px;gap:6px}
+ #rbar{gap:2px}
+ #rname{font-size:19px}
+ #rar{margin:5px 0;font-size:23px;line-height:1.57}
+ #rlatin{font-size:13px;margin-bottom:4px}
+ #rmeaning,#rlegend{font-size:12px}
+ #rAudio{margin-bottom:7px;gap:5px}
+ #rAudio a{font-size:11px}
+ #rAudio button,#rActions button{padding:4px 8px;min-height:35px;font-size:12px}
+ #rActions #record,#rActions #confirmRead{font-size:13px;min-height:37px}
+ #rstatus{font-size:11px;line-height:1.22}
+}
+@media(orientation:landscape) and (max-width:740px){
+ #rbar .jlabel{font-size:9px;letter-spacing:.025em}
+ #rAuto{padding:0 7px;font-size:11px}
+ #visitMenuBar button{padding-inline:6px}
+ #visitButtons button{font-size:12px;padding-inline:6px}
+ #visitTitle{font-size:17px}
+}
+@media(orientation:portrait) and (max-width:730px){
+ #recital{place-items:end center;padding-inline:12px}
+ #recital article{width:min(100%,436px);max-height:65%;gap:6px;padding:7px 14px 12px}
+ #rbar{gap:2px}
+ #rar{font-size:23px;line-height:1.56;margin:6px 0}
+ #rname{font-size:20px}
+ #rAudio{margin-bottom:7px}
+ #rActions #record,#rActions #confirmRead{font-size:13px;min-height:37px}
+ #visitButtons button{padding-inline:4px;font-size:11px}
+ #visitMenuBar button{padding-inline:6px}
+}
+@media(orientation:portrait) and (max-height:660px){
+ #recital article{max-height:79%}
+}
+#rlabel.moreText:after{content:' ↓';font-size:13px}
+#rtext.moreText{
+ -webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);
+ mask-image:linear-gradient(#000 calc(100% - 14px),transparent)
+}
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.be547aa08dd1d796.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1072,16 +1138,24 @@ body.visiting[data-visit=clock] #journey,body.visiting[data-visit=arafat] #ritua
 <div id="routes"></div>
 <p><span id="routeNote">Условный учебный маршрут через Аль-Мактум. Ориентируйтесь на свой билет и указатели.</span> Сцены можно пропускать. Перед поездкой обсудите обряды и произношение с наставником.</p>
 </article></div>
-<div id="recital" class="overlay" hidden><article>
-<div id="rtext"><div class="jlabel">Ваша очередь</div><h2 id="rname"></h2>
+<div id="recital" class="overlay" hidden><article role="dialog" aria-modal="true" aria-labelledby="rname">
+<div id="rbar">
+ <span class="jlabel" id="rlabel">Ваша очередь</span>
+ <button id="rAuto" type="button" aria-pressed="true" title="Автопереход через 3 секунды после чтения">Авто · 3 с</button>
+ <button id="rInfo" aria-expanded="false" aria-label="Пояснение и источник"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
+ <button id="skipRead" aria-label="Пропустить чтение" title="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+</div>
+<div id="rtext" tabindex="0">
+<h2 id="rname"></h2>
+<div id="rbook" hidden><select id="rSura" aria-label="Сура"><option value="1">Аль-Фатиха</option><option value="109">Аль-Кафирун</option><option value="112">Аль-Ихляс</option></select><button id="rBack" aria-label="Предыдущий аят">←</button><span id="rPosition"></span><button id="rForward" aria-label="Следующий аят">→</button></div>
 <p id="rar" lang="ar" dir="rtl"></p><p id="rlatin"></p><p id="rmeaning"></p>
-<p id="rlegend"></p></div>
+<div id="rNotes" hidden><p id="rlegend"></p><a id="rsrc" target="_blank" rel="noopener noreferrer">Источник ↗</a></div>
+</div>
 <div id="rtools">
 <div id="rAudio"></div>
-<div id="meterIn"><div id="level"></div></div>
-<div class="line"><button id="record"></button><audio id="mine" controls hidden></audio></div>
-<p id="rstatus" aria-live="polite"></p><button id="confirmRead" class="go"></button>
-<div class="line"><a id="rsrc" target="_blank" rel="noopener noreferrer">Источник ↗</a><button id="skipRead">Пропустить</button></div>
+<div id="rCapture" hidden><div id="meterIn"><div id="level"></div></div>
+<audio id="mine" controls hidden></audio><p id="rstatus" aria-live="polite"></p></div>
+<div id="rActions"><button id="record"></button><button id="confirmRead" class="go"></button></div>
 </div></article></div>
 <div id="journeyWait">Готовим путешествие…</div>
 
@@ -1091,6 +1165,7 @@ body.visiting[data-visit=clock] #journey,body.visiting[data-visit=arafat] #ritua
  <div id="visitMenuBar">
   <button id="visitAudio">Гид</button>
   <button id="visitLight">Закат</button>
+  <button id="visitDescent" hidden>Спуск</button>
   <button id="visitFly">Полёт</button>
   <button id="visitEnd" aria-label="Вернуться из экскурсии">Назад</button>
  </div>
@@ -1108,6 +1183,7 @@ body.visiting[data-visit=clock] #journey,body.visiting[data-visit=arafat] #ritua
   </div>
   <div id="visitButtons">
    <button id="visitFold" aria-label="Скрыть пояснение" aria-expanded="true">⌄</button>
+   <button id="visitQuran" hidden>Коран</button>
    <button id="visitRead">Зикр и дуа</button>
    <button id="visitGo">Начать подъём</button>
    <button id="visitNext">Дальше</button>
@@ -12945,7 +13021,7 @@ body.visiting[data-visit=clock] #journey,body.visiting[data-visit=arafat] #ritua
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.ec8b36182fd5e62a.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.76c0ddb6ba35c336.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
