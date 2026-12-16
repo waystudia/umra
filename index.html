@@ -950,6 +950,57 @@ body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#wal
  -webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);
  mask-image:linear-gradient(#000 calc(100% - 14px),transparent)
 }
+
+/* The map belongs to the plaza. The camera switch follows every walk. */
+body.onFoot:not(.inMedina) #walkOverview{position:fixed;right:var(--edge);bottom:max(18px,env(safe-area-inset-bottom));color:white;z-index:6}
+#panelBounds{position:fixed;pointer-events:none;visibility:hidden;inset:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+body button.panelGrip,#jbuttons .panelGrip,#rbar .panelGrip,#lookHelp .panelGrip,#audio .panelGrip,#visitButtons .panelGrip{
+ flex:none;align-self:center;display:grid;place-items:center;width:30px;height:36px;min-width:30px;min-height:32px;
+ padding:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ border-radius:12px;color:inherit;background:#ffffff17;pointer-events:auto
+}
+.panelGrip svg{width:19px;height:19px;pointer-events:none}
+#jbuttons .panelGrip,#visitButtons .panelGrip{background:#102b31d9;color:#fff2d4}
+#rbar .panelGrip,#task .panelGrip{color:#225850;background:#175c5312}
+#lookHelp .panelGrip{position:absolute;left:5px;top:4px}
+#lookHelp #walkPlace,#lookHelp #roamHint{padding-left:31px}
+#lookHelp:has(#walkPlace[hidden]) .panelGrip{position:static}
+#lookHelp:has(#walkPlace[hidden]) #roamHint{padding-left:0}
+#audio .panelGrip{height:27px;min-height:27px;width:24px;min-width:24px}
+#freeRead .panelGrip{width:24px;min-width:24px}
+#freeRead #chapter{min-width:0}
+#cue.repositioned:not(.compact){background:#0a282ee6;border-radius:16px;box-shadow:0 0 0 5px #0a282ee6}
+.dragging .panelGrip,.panelGrip:active{cursor:grabbing;outline:2px solid #deb66c}
+#cue.repositioned,#task.repositioned,#audio.repositioned,#lookHelp.repositioned,#visitFoot.repositioned{z-index:8}
+#jbuttons #jAuto{padding:0 9px;border-radius:13px;background:#102b31da;color:#fff;min-height:38px;font-size:12px;white-space:nowrap;min-width:61px;font-variant-numeric:tabular-nums}
+#jbuttons #jAuto[aria-pressed=true]{background:#175951;color:#ffefc8}
+#jbuttons #jnext{min-width:0;white-space:normal}
+@media(max-width:730px){
+ #jbuttons:has(#jAuto:not([hidden])){gap:4px}
+ #jbuttons:has(#jAuto:not([hidden])) #jnext{padding:6px 9px;line-height:1.15}
+ #visitMenuBar button{padding-inline:5px}
+ #visitButtons{gap:3px}
+ #visitButtons button{min-width:0}
+ #visitHeading{max-width:31vw}
+ #visitTitle{font-size:16px}
+}
+
+#dayPlay[aria-pressed=true],#freeAuto[aria-pressed=true]{color:#ffe9b5;background:#5683775c;border-radius:11px}
+#freeAuto{white-space:nowrap;padding-inline:5px;font-size:12px}
+#freeRead .line{gap:4px}
+#freeRead #chapter{flex:1}
+@media(orientation:landscape) and (max-height:340px){
+ .inMedina.onFoot #lookHelp{flex-direction:row;align-items:center;gap:5px}
+ .inMedina.onFoot #lookHelp .panelGrip{position:static}
+}
+@media(max-width:760px),(max-height:520px){
+ #freeRead .line button{padding-inline:5px}
+ #freeRead #chapter{font-size:12px;padding-inline:3px}
+ #jbuttons{gap:4px}
+ .studying #jbuttons .panelGrip{min-width:24px;width:24px}
+ .studying #jbuttons #jnext{padding-inline:5px}
+ .dayline{gap:4px}
+}
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.be547aa08dd1d796.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1070,7 +1121,7 @@ body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#wal
   <div id="dayAudio" hidden></div>
  </div>
  <div id="filmText"><p id="words"></p><p id="jnotes" hidden>Под полотнами показана учебная модель. Футболка в мужской ихрам не входит.</p></div>
- <div id="jbuttons"><button id="foldTrip" aria-controls="filmText jcontrols dayLesson" aria-expanded="true" aria-label="Свернуть задание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><button id="jprev" aria-label="Назад">←</button><button id="jnext" class="go"></button><button id="dayPractice" hidden>Запись</button><a id="daySource" hidden target="_blank" rel="noopener noreferrer" aria-label="Аят на Quran.com">↗</a></div>
+ <div id="jbuttons"><button id="foldTrip" aria-controls="filmText jcontrols dayLesson" aria-expanded="true" aria-label="Свернуть задание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><button id="jprev" aria-label="Назад">←</button><button id="jnext" class="go"></button><button id="jAuto" hidden aria-pressed="true" title="Автопереход к чтению через 3 секунды">Авто</button><button id="dayPractice" hidden>Запись</button><a id="daySource" hidden target="_blank" rel="noopener noreferrer" aria-label="Аят на Quran.com">↗</a></div>
  </section>
  <button id="resetLook" hidden>К исходному виду</button>
  <div id="lookTip">Потяните, чтобы осмотреться</div>
@@ -1119,7 +1170,7 @@ body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#wal
 </section>
 <div id="walkNotice" role="status" hidden></div>
 <section id="freeRead" hidden aria-label="Чтение Корана">
- <div class="line"><select id="chapter" aria-label="Выберите суру"></select><button id="bookZoom" aria-pressed="false">К книге</button><button id="standUp">Встать</button></div>
+ <div class="line"><select id="chapter" aria-label="Выберите суру"></select><button id="freeAuto" aria-pressed="true">Авто ✓</button><button id="bookZoom" aria-pressed="false">К книге</button><button id="standUp">Встать</button></div>
  <div id="freeVerse" lang="ar" dir="rtl"></div>
  <div id="freeAudio"></div>
  <div class="line"><button id="prevVerse" aria-label="Предыдущий аят">←</button><span id="verseIndex"></span><button id="nextVerse" aria-label="Следующий аят">→</button><button id="freePractice">Произнести</button></div>
@@ -1133,7 +1184,7 @@ body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#wal
 </dialog>
 <div class="overlay" id="routeMenu" hidden><article>
 <div class="line"><h2 id="routeTitle">Весь маршрут</h2><button id="menuExit" aria-label="Закрыть">✕</button></div>
-<button id="jhome">К выбору сценария</button>
+<button id="jhome">К выбору сценария</button> <button id="resetPanels" hidden>Вернуть панели на место</button>
 <div id="visitMenu"><button data-visit="arafat">Гора Арафат · хадж</button><button data-visit="clock">Часовая башня</button></div>
 <div id="routes"></div>
 <p><span id="routeNote">Условный учебный маршрут через Аль-Мактум. Ориентируйтесь на свой билет и указатели.</span> Сцены можно пропускать. Перед поездкой обсудите обряды и произношение с наставником.</p>
@@ -1163,6 +1214,7 @@ body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#wal
  <div id="visitGlass"></div>
  <div id="visitHeading"><div class="jlabel" id="visitArea"></div><h2 id="visitTitle"></h2><div id="trailMeter" role="progressbar" aria-label="Подъём" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
  <div id="visitMenuBar">
+  <button id="visitCamera" hidden title="Сменить ракурс (C)" aria-pressed="false"></button>
   <button id="visitAudio">Гид</button>
   <button id="visitLight">Закат</button>
   <button id="visitDescent" hidden>Спуск</button>
@@ -13021,7 +13073,7 @@ body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#wal
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.d7decc3d6cac1046.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.8fc6a29be2d0a8b4.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
