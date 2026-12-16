@@ -434,7 +434,7 @@ body:not(.travelling) #lookHelp{top:calc(var(--margin) + 117px);left:var(--margi
 #walkTools{display:flex;gap:2px;align-items:center;font-size:13px;padding:4px;border-radius:14px}
 #walkTools button{padding:0 10px;gap:6px}
 #walkTools button:hover{background:#fff2}
-#walkCamera svg,#walkPlan svg{width:17px;color:var(--sand)}
+#walkPlan svg{width:17px;color:var(--sand)}
 #walkPlan[aria-expanded=true]{background:#ffffff1a}
 #walkSpeed{color:var(--sand);font-variant-numeric:tabular-nums}
 @media(max-width:850px){
@@ -952,7 +952,15 @@ body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#wal
 }
 
 /* The map belongs to the plaza. The camera switch follows every walk. */
-body.onFoot:not(.inMedina) #walkOverview{position:fixed;right:var(--edge);bottom:max(18px,env(safe-area-inset-bottom));color:white;z-index:6}
+#walkLens{position:fixed;right:var(--edge);bottom:var(--bottom,max(18px,env(safe-area-inset-bottom)));flex-direction:column;color:var(--ink);z-index:5}
+#visitMenuBar #visitCamera{width:40px;min-width:36px;padding:0}
+@media(orientation:landscape) and (max-height:380px){
+ /* Keep the full book menu clear of the lens controls on short screens. */
+ .inMedina.onFoot #bookActions{right:calc(var(--edge) + 55px)}
+}
+@media(orientation:portrait) and (max-height:560px){
+ .inMedina.onFoot #bookActions{right:calc(var(--edge) + 55px)}
+}
 #panelBounds{position:fixed;pointer-events:none;visibility:hidden;inset:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 body button.panelGrip,#jbuttons .panelGrip,#rbar .panelGrip,#lookHelp .panelGrip,#audio .panelGrip,#visitButtons .panelGrip{
  flex:none;align-self:center;display:grid;place-items:center;width:30px;height:36px;min-width:30px;min-height:32px;
@@ -1149,7 +1157,12 @@ body button.panelGrip,#jbuttons .panelGrip,#rbar .panelGrip,#lookHelp .panelGrip
  <div id="walkMap" hidden><canvas width="416" height="242" aria-label="Схема площади с вашим положением"></canvas></div>
  <div id="walkTools">
   <button id="walkPlan" hidden title="Схема площади (M)" aria-label="Схема площади" aria-controls="walkMap" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button>
-  <button id="walkCamera" hidden title="Сменить ракурс (C)"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg><span></span></button>
+ </div>
+ <div id="walkLens" class="float" role="group" aria-label="Камера">
+  <button id="walkCamera" data-icon="camera" title="Сменить камеру (C)" aria-label="Камера за спиной" aria-keyshortcuts="C"></button>
+  <button id="walkPlus" data-icon="plus" title="Приблизить" aria-label="Приблизить"></button>
+  <button id="walkMinus" data-icon="minus" title="Отдалить" aria-label="Отдалить"></button>
+  <button id="walkCenter" data-icon="target" title="Вернуть камеру" aria-label="Вернуть камеру"></button>
  </div>
 </div>
 <div id="joy" hidden role="button" aria-label="Идти с помощью джойстика" tabindex="0">
@@ -1214,7 +1227,7 @@ body button.panelGrip,#jbuttons .panelGrip,#rbar .panelGrip,#lookHelp .panelGrip
  <div id="visitGlass"></div>
  <div id="visitHeading"><div class="jlabel" id="visitArea"></div><h2 id="visitTitle"></h2><div id="trailMeter" role="progressbar" aria-label="Подъём" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
  <div id="visitMenuBar">
-  <button id="visitCamera" hidden title="Сменить ракурс (C)" aria-pressed="false"></button>
+  <button id="visitCamera" hidden data-icon="camera" title="Сменить камеру (C)" aria-label="Камера за спиной" aria-keyshortcuts="C" aria-pressed="false"></button>
   <button id="visitAudio">Гид</button>
   <button id="visitLight">Закат</button>
   <button id="visitDescent" hidden>Спуск</button>
@@ -13073,7 +13086,7 @@ body button.panelGrip,#jbuttons .panelGrip,#rbar .panelGrip,#lookHelp .panelGrip
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.8fc6a29be2d0a8b4.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.c5a26a3aef7f381b.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
