@@ -1151,11 +1151,12 @@ body button.panelGrip,#jbuttons .panelGrip,#rbar .panelGrip,#lookHelp .panelGrip
  background:#0c3335;color:#fffcf2;border:0;text-align:center;padding:max(15px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 #stageIntro[open]{display:flex}
 #stageIntro::backdrop{background:#0c3335}
-#stageIntro>div{margin:auto;max-width:640px}
+#stageIntro>div{margin:auto;max-width:640px;min-width:0;overflow-wrap:anywhere}
 #stageMark{display:block;color:#f4ce88;width:clamp(54px,12vh,88px);height:auto;margin:0 auto clamp(12px,3.8vh,32px)}
 #stageNumber{color:#efd195;font-size:clamp(11px,1.4vw,14px);line-height:1.55;letter-spacing:.13em;text-transform:uppercase;font-weight:620}
 #stageIntro h2{color:inherit;font:540 clamp(32px,5.6vw,58px)/1.12 Lora,serif;letter-spacing:-.043em;margin:12px auto 16px;text-wrap:balance}
 #stageIntro p{font-size:clamp(16px,2.1vw,20px);line-height:1.5;color:#def0e9;max-width:520px;margin:0 auto;text-wrap:balance}
+#stageIntro #stageLesson{margin-top:16px;padding-top:14px;border-top:1px solid #efd19550;white-space:pre-line;text-wrap:pretty;color:#f8e6bf}
 .stageActions{margin:clamp(22px,5vh,38px) auto 0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .stageActions button{min-height:48px;min-width:155px;border-radius:14px;font-size:16px}
 #stageStart{gap:20px}
@@ -1562,7 +1563,7 @@ body.cityFilm #film #cue.compact{width:auto;padding:2px 7px;left:auto;right:calc
 body.cityFilm #cue.compact :is(#jcontrols,#filmTime){display:none}
 body.cityFilm #cue.compact #jbuttons{display:flex}
 .cityFilm #vignette{background:linear-gradient(0deg,#00161552,transparent 32%)}
-body.cityFilm #resetLook{top:calc(var(--hud-cut) + 54px);right:var(--hud-edge)}
+body.cityFilm #film #resetLook{top:calc(var(--hud-cut) + 54px);right:var(--hud-edge)}
 @media(orientation:landscape) and (max-height:600px){
  .cityHud{--unit:37px;--hud-top:8px;--hud-bottom:max(9px,env(safe-area-inset-bottom))}
  body.cityHud #ritual #task:not(.folded){grid-template-columns:minmax(0,1fr) 68px}
@@ -1883,6 +1884,1033 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
  #modes[data-size="2"] .toggle{font-size:1em;gap:.45em}
  #modes[data-size="2"] .assist-page h1{font-size:2.05em}
 }
+/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: none;
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: none;
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: none;
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+:root{--umra-nav:calc(65px + env(safe-area-inset-bottom))}
+#community{--forest:#003832;--gold:#ffda80;--paper:#fbf7f0;--stroke:#052e2721;color:#102624;font:450 15px/1.35 Onest,Arial,sans-serif}
+#communityView,#modes.with-tabs{position:fixed;inset:0 0 var(--umra-nav);overflow:auto}
+#communityView{background:var(--paper);overflow:hidden}
+#communityTabs{
+ display:flex;justify-content:center;position:fixed;bottom:0;left:0;right:0;
+ height:var(--umra-nav);padding:4px env(safe-area-inset-right) calc(4px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+ border-top:1px solid var(--stroke);background:var(--paper);color:#152522;z-index:11
+}
+#communityTabs button{flex:1;max-width:180px;font-size:12px;gap:4px;flex-direction:column;position:relative;font-weight:490;border-radius:13px}
+#communityTabs button[aria-current=page]{color:#005d50;font-weight:760}
+#communityTabs button[aria-current=page] svg{stroke-width:2.4}
+#communityTabs button.has-help:after{content:'';position:absolute;left:calc(50% + 10px);top:4px;background:#d6422c;width:9px;height:9px;border-radius:50%;border:2px solid var(--paper)}
+#communityToast{position:fixed;bottom:calc(var(--umra-nav) + 10px);z-index:2000;left:50%;transform:translateX(-50%);color:#fff;background:#062e2a;padding:14px 20px;width:min(92vw,440px);box-shadow:0 4px 20px #0002;border-radius:16px;text-align:center;pointer-events:none}
+#community :is(input,textarea){user-select:text;font-family:inherit}
+#community button:focus-visible{outline:2px solid #278478;outline-offset:-2px}
+#community .co-page{height:100%;overflow:auto;overscroll-behavior:contain;padding:max(20px,env(safe-area-inset-top)) max(16px,calc((100vw - 600px)/2)) 32px;overflow-wrap:anywhere}
+.co-page h1,.co-page h2{color:var(--forest);font:730 clamp(29px,5.6vw,36px)/1.1 Onest,sans-serif;letter-spacing:-.04em;margin:8px 0 22px}
+.co-page h2{font-size:clamp(18px,3vw,21px);margin:22px 0 14px}
+.co-page .co-primary{display:flex;width:100%;min-height:51px;gap:10px;font-size:17px;font-weight:670;background:var(--forest);color:white;border-radius:14px;padding:10px 12px}
+.co-page .co-gold{background:linear-gradient(115deg,#ffd375,#ffdf94);color:#0e241e}
+.co-page .co-row,.co-title,.co-line,.co-id{display:flex;align-items:center;gap:10px}
+.co-row{flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.co-row button{padding:0 13px;border:1px solid var(--stroke);min-height:40px}
+.co-title{justify-content:space-between}
+.co-title button{width:44px;height:44px;margin-bottom:12px}
+.co-title+h2,.co-page form h2{margin-top:0}
+.co-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 16px}
+.co-choices label{border:1px solid var(--stroke);border-radius:14px;padding:16px 3px 12px;text-align:center;color:var(--forest);font-size:clamp(12px,2.6vw,15px);cursor:pointer;position:relative}
+.co-choices svg{margin:0 auto 10px}
+.co-choices input{position:absolute;opacity:0;width:1px}
+.co-choices label:has(input:checked){background:#ffedc5;border-color:#dc9a15}
+.co-choices label:focus-within{outline:2px solid var(--forest)}
+.co-page small,.co-hint{display:block;color:#546961;font-size:13px;font-weight:420;line-height:1.45;margin:6px 0}
+.co-choices small{font-size:12px;margin:5px 0 0}
+.co-hint{margin:10px 0 16px}
+.co-page .co-input{display:block;width:100%;min-height:48px;font:450 16px/1.4 Onest,sans-serif;padding:12px 14px;background:#fffdf9;border:1px solid #00292040;border-radius:12px;color:#0c2723;resize:vertical}
+.co-input:focus{outline:2px solid #247a68}
+.co-page .co-card,.co-group{background:#fffcf6;border:1px solid var(--stroke);border-radius:17px;padding:16px;margin-bottom:15px;box-shadow:0 2px 6px #391c0007}
+.co-line b{font-size:17px}
+.co-line small{margin:2px 0}
+.co-card p{white-space:pre-line;user-select:text;margin:9px 0}
+.co-page .co-focus{border-color:#db971e}
+.co-page .co-auth{max-width:454px;margin:0 auto}
+.co-field{display:block;margin-top:21px}
+.co-field span{display:flex;align-items:center;gap:9px;font-weight:570;margin-bottom:9px}
+.co-wrap{position:relative}
+.co-wrap input:has(+button){padding-right:44px}
+.co-wrap button{position:absolute;right:3px;top:3px;width:42px;height:42px}
+.co-switch{display:flex;border-radius:13px;border:1px solid var(--stroke);background:#fffaf0;box-shadow:0 2px 5px #0001}
+.co-switch button{flex:1;height:44px;font-size:16px}
+.co-switch button[aria-pressed=true]{background:var(--forest);color:white;border-radius:12px}
+.co-page [role=alert]{color:#a6361f;margin:18px 0}
+.co-page .co-rowbtn{display:flex;gap:12px;justify-content:flex-start;min-height:48px;width:100%;text-align:left;font-size:16px;color:var(--forest)}
+.co-page .co-rowbtn span:first-of-type{flex:1}
+.co-rowbtn+button,.co-group small+button{border-top:1px solid var(--stroke);border-radius:0}
+.co-group{padding:8px 15px}
+.co-group>small{margin:0 0 12px 34px}
+.co-id{margin:24px 0}
+.co-id b{display:grid;place-items:center;flex-shrink:0;width:64px;height:64px;border-radius:50%;background:#c9e6d9;color:var(--forest);font-size:23px}
+.co-id h2,.co-id small{margin:3px 0}
+.co-id button{margin-left:auto;width:44px}
+.co-toggle{display:block;width:44px;padding:3px;border-radius:16px;background:#c4c6bf;flex:none}
+.co-toggle:before{display:block;content:'';width:21px;height:21px;border-radius:50%;box-shadow:0 1px 3px #162a2540;background:#fff}
+[aria-checked=true] .co-toggle{background:#118160}
+[aria-checked=true] .co-toggle:before{transform:translateX(17px)}
+#coPlaces{padding:10px}
+#community [data-do=logout]{color:#973c26}
+#community [data-do=admin]{font-weight:680}
+#community [data-do=admin] svg:first-child{color:#986411}
+.assist-page .lesson-note{font-size:1em;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line;background:#e6f0e9;border-radius:14px;padding:12px;margin-bottom:12px}
+.assist-page h1,.stage-links button span{overflow-wrap:anywhere}
+#modes.with-tabs .mode-cover{padding-bottom:max(14px,3.8vh)}
+#modes.with-tabs .mode-links{gap:10px}
+@media (max-width:374px){.co-choices{grid-template-columns:repeat(2,1fr)}.co-choices label{padding:10px 3px}.co-choices svg{margin-bottom:4px}}
+@media (max-height:520px) and (orientation:landscape){
+ :root{--umra-nav:calc(46px + env(safe-area-inset-bottom))}
+ #communityTabs button{flex-direction:row;gap:7px}
+ #modes.with-tabs .mode-cover{padding-block:8px}
+ #modes.with-tabs .mode-cover h1{font-size:min(6vw,10vh);margin:2vh 0 3vh}
+ #modes.with-tabs .mode-links button{min-height:3.7em;padding-block:.32em}
+ #modes.with-tabs .mode-links .mi:first-child{height:2.9em;width:2.9em}
+}
+@media (max-height:660px) and (orientation:portrait){
+ #modes.with-tabs .mode-cover{padding-top:2vh}
+ #modes.with-tabs .mode-cover h1{font-size:3.15em}
+ #modes.with-tabs .mode-links button{min-height:4.2em;padding-block:.4em}
+ #modes.with-tabs .mode-links .mi:first-child{width:2.9em;height:2.9em}
+}
+.um-map{
+ --cam:#003f37;--cam-bg:#fffaf3;--cam-shadow:0 2px 6px #352a2426,0 6px 21px #352a2410;
+ --cam-x:max(12px,env(safe-area-inset-left));--cam-y:max(12px,env(safe-area-inset-top));
+ position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;
+ background:#eee8da;color:#0c1e1b;font:500 15px/1.3 Onest,Arial,sans-serif
+}
+.um-map .um-canvas{position:absolute;inset:0;z-index:0;background:#eee8da;-webkit-touch-callout:none}
+.um-canvas .leaflet-tile-pane{filter:saturate(.68) sepia(.09) contrast(.86) brightness(1.09)}
+.um-canvas .leaflet-marker-icon{background:transparent;border:0}
+.um-map .um-credit{
+ position:absolute;bottom:115px;left:var(--cam-x);padding:2px 5px;
+ background:#fffef3ed;border-radius:4px;color:#254039;font:500 10px/1.2 Onest,sans-serif;text-decoration:none;z-index:4
+}
+.um-canvas .um-pin{display:grid;place-items:start center;filter:drop-shadow(0 2px 2px #30220d42)}
+.um-pin span{
+ display:grid;place-items:center;width:34px;height:34px;background:var(--cam);color:#fff8df;
+ border:2px solid white;transform:rotate(-45deg);border-radius:50% 50% 50% 4px
+}
+.um-pin span svg{transform:rotate(45deg);width:19px;height:19px}
+.um-pin.person span{background-color:#256c60;border-radius:50%}
+.um-pin.pending span{background-color:#ffce6b;color:#1c2119}
+.um-pin.help span{background-color:#db432b;color:#fff}
+.um-pin.landmark span{background-color:#151c1c;color:#ffd483}
+.um-canvas .um-dot{background:#1b83fa;border:2px solid white;border-radius:50%;box-shadow:0 0 0 12px #087eff33,0 1px 5px #0034}
+.um-canvas .um-label{
+ padding:3px 7px;border-radius:8px;box-shadow:none;background:#fff9edee;
+ border:0;font:600 14px Onest,sans-serif;color:#081d1a
+}
+.um-label:before{display:none}
+.um-top,.um-actions,.um-help,.um-foot,.um-sheet,.um-hint,.um-status{position:absolute}
+.um-top,.um-foot{left:var(--cam-x);width:min(450px,calc(100% - var(--cam-x) - max(12px,env(safe-area-inset-right))))}
+.um-top{top:var(--cam-y);z-index:3}
+.um-top form,.um-filters button,.um-actions button,.um-zoom,.um-foot,.um-sheet,.um-hint,.um-status,.um-search{
+ background:var(--cam-bg);box-shadow:var(--cam-shadow);border:1px solid #fff9
+}
+.um-top form{
+ display:flex;align-items:center;gap:12px;padding:0 15px;border-radius:28px;
+ background:#fffefb
+}
+.um-map .um-top input{
+ background:transparent;outline:0;box-shadow:none;color:#0c211f;border:0;font:inherit;
+ font-size:16px;flex:1;min-width:0;height:44px;padding:0
+}
+.um-map input::placeholder,.um-map textarea::placeholder{color:#777875}
+.um-top form:focus-within{outline:2px solid #2a7f69}
+.um-filters{display:flex;gap:7px;margin:9px auto 0}
+#community .um-filters button{
+ min-height:34px;border-radius:19px;padding:5px 13px;gap:6px;white-space:nowrap;
+ font:540 14px Onest,sans-serif;flex:auto
+}
+.um-filters [aria-pressed=true]:not([data-um]){background:var(--cam);color:#fff;border-color:transparent}
+.um-filters [data-um][aria-pressed=true]{color:var(--cam);background:#effcf2;border-color:#76a894}
+.um-actions{right:max(12px,env(safe-area-inset-right));bottom:84px;display:grid;gap:10px}
+.um-actions button,.um-zoom{border-radius:50%;width:46px;height:46px;display:grid;place-items:center}
+.um-zoom{height:88px;border-radius:24px;overflow:hidden}
+.um-zoom button{box-shadow:none;background:none;border:0;height:43px}
+.um-zoom button+button{border-top:1px solid #c6ccc4;border-radius:0}
+.um-help{
+ min-height:44px;bottom:66px;left:var(--cam-x);background:linear-gradient(140deg,#eb5135,#d83b28);
+ color:white;font:640 15px Onest,sans-serif;padding:0 17px;border-radius:24px;box-shadow:0 3px 10px #802b2442
+}
+.um-help:hover{background:#ba3522}
+.um-foot{bottom:8px;display:flex;justify-content:space-between;padding:1px 12px;border-radius:17px}
+.um-foot button{min-height:44px;white-space:nowrap;gap:5px;font:600 14px Onest,sans-serif}
+.um-foot button[role=switch]{font-size:13px;font-weight:470}
+.um-foot [role=switch] span{width:39px;height:23px;background:#a5aba7;border-radius:13px;padding:2px}
+.um-foot [role=switch] span:before{
+ content:"";display:block;width:19px;height:19px;background:white;border-radius:50%;
+ box-shadow:0 1px 3px #0003;transition:transform .14s
+}
+.um-foot [role=switch][aria-checked=true] span{background:#0d8150}
+.um-foot [role=switch][aria-checked=true] span:before{transform:translateX(16px)}
+.um-hint,.um-status{
+ bottom:14px;left:50%;transform:translateX(-50%);border-radius:16px;
+ display:flex;align-items:center;gap:8px;padding:5px 10px 5px 15px;white-space:nowrap;font-size:13px
+}
+.um-hint button{padding-inline:6px;background:#ffdd85}
+.um-hint button:last-child{background:none}
+.um-status{bottom:138px;left:var(--cam-x);transform:none;padding:6px 10px;max-width:230px;white-space:normal;pointer-events:none}
+.um-map.has-sheet :is(.um-actions,.um-foot,.um-help,.um-status),.um-map.picking :is(.um-foot,.um-help,.um-status){display:none}
+.um-map.picking .um-canvas{cursor:crosshair}
+.um-map.picking .um-credit{bottom:80px}
+.um-sheet,.um-search{
+ background:linear-gradient(125deg,#fffdfa,#fcf7ed);
+ overflow:auto;overscroll-behavior:contain;border-radius:23px;padding:14px 18px 18px
+}
+.um-sheet{
+ z-index:2;bottom:0;left:0;width:100%;max-height:calc(100% - 78px);
+ border-radius:24px 24px 0 0;box-shadow:0 -6px 28px #152b2424
+}
+.um-sheet:before{content:'';display:block;width:46px;height:4px;border-radius:4px;margin:-5px auto 3px;background:#b8b5b1}
+.um-search{margin-top:7px;max-height:min(350px,calc(100dvh - 260px));border-radius:18px}
+.um-map.has-sheet .um-top,.um-map.picking .um-top{display:none}
+.um-map.has-sheet .um-credit{top:9px;bottom:auto}
+.um-heading,.um-info{display:flex;align-items:center;gap:9px}
+.um-heading h2{flex:1;margin:0;font:680 23px/1.12 Onest,sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+.um-heading button{width:40px;margin-right:-7px}
+.um-map .um-sheet p,.um-info{font-size:14px;color:#48574e;line-height:1.45;margin:8px 0}
+.um-map .um-sheet .um-note{font-size:16px;color:#132723;white-space:pre-line;overflow-wrap:anywhere;user-select:text}
+.um-badge{display:inline-block;background:#d7efe5;color:#164c3c;padding:5px 12px;border-radius:9px;font-size:13px}
+.um-badge.pending{background:#ffe5a7;color:#714208}
+.um-map .um-create{display:grid;gap:12px;margin:7px 0 0}
+.um-create fieldset{border:0;min-width:0;padding:0;margin:0}
+.um-create label,.um-create legend{display:block;font:560 15px Onest,sans-serif;padding:0}
+.um-create legend{margin-bottom:6px}
+.um-map .um-create input[name=name],.um-map .um-create textarea{
+ display:block;width:100%;font:400 16px Onest,sans-serif;user-select:text;color:#0c1e1b;
+ padding:10px 12px;background:#fff9;border:1px solid #aeb1aa;border-radius:10px;margin-top:6px;resize:vertical
+}
+.um-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.um-kinds label{position:relative;cursor:pointer}
+.um-kinds input{position:absolute;opacity:0;width:1px;height:1px}
+.um-kinds span{
+ display:flex;align-items:center;flex-direction:column;justify-content:center;gap:3px;
+ border:1px solid #aeb1aa;border-radius:11px;min-height:61px;font:500 14px Onest,sans-serif
+}
+.um-kinds input:focus-visible+span{outline:2px solid var(--cam)}
+.um-kinds input:checked+span{background:#ffedc5;border-color:#df9808}
+.um-map .um-create p{margin:0;font-size:13px}
+.um-map .um-primary,.um-map .um-secondary{
+ display:flex;align-items:center;justify-content:center;color:#0b211d;
+ width:100%;border-radius:13px;min-height:46px;text-decoration:none;gap:6px;margin-top:10px;
+ background:linear-gradient(110deg,#ffcf67,#ffdc89);font:650 16px Onest,sans-serif
+}
+.um-map .um-create .um-primary{margin:0}
+.um-links{display:flex;gap:8px}
+.um-map .um-secondary{border:1px solid #abafa6;font:550 14px Onest,sans-serif;background:none}
+.um-map .um-row{
+ width:100%;display:flex;align-items:center;gap:10px;padding:10px 0;text-align:left;
+ border-top:1px solid #142d241a;border-radius:0
+}
+.um-row b{flex:1;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.um-row small{display:block;font-size:13px;font-weight:450;color:#4f615b}
+.um-row span{display:grid;place-items:center;width:35px;height:35px;background:#dcece1;color:var(--cam);border-radius:50%}
+.um-row.help span{background:#fbe2db;color:#cb351b}
+@media(min-width:820px){
+ .um-sheet{left:auto;right:15px;bottom:15px;width:390px;border-radius:23px;max-height:calc(100% - 30px)}
+ .um-actions{bottom:22px}
+ .um-map.has-sheet .um-top{display:block;width:min(450px,calc(100% - 440px))}
+ .um-map.has-sheet .um-credit{top:auto;bottom:12px}
+}
+@media(max-width:410px){
+ .um-map{--cam-x:8px}
+ #community .um-filters button{padding-inline:8px;font-size:13px}
+ .um-foot{padding-inline:8px}
+ .um-foot button{gap:3px;font-size:13px}
+ .um-foot button[role=switch]{font-size:12px}
+}
+@media(max-width:365px){
+ .um-filters{gap:4px}
+ #community .um-filters button{padding-inline:6px;font-size:12px;gap:4px}
+ .um-foot button{font-size:12px}
+ .um-foot button:first-child svg:last-child{display:none}
+ .um-foot [role=switch] span{width:35px}
+ .um-foot [role=switch][aria-checked=true] span:before{transform:translateX(12px)}
+ .um-help{font-size:14px}
+ .um-hint{padding:3px 6px;gap:4px;font-size:12px}
+}
+@media(max-height:520px) and (min-width:500px){
+ .um-map{--cam-y:7px}
+ .um-actions{bottom:13px;gap:6px}
+ .um-zoom{display:none}
+ .um-top,.um-foot{width:min(420px,calc(100% - 88px))}
+ .um-filters{margin-top:5px}
+ .um-sheet{max-height:calc(100% - 40px)}
+ .um-search{max-height:calc(100dvh - 210px)}
+ .um-map .um-credit{bottom:116px;left:auto;right:78px}
+ .um-map.has-sheet .um-credit{top:5px;bottom:auto}
+}
+
+@media(max-height:640px) and (max-width:819px){
+ .um-map .um-create{gap:7px;margin:0}
+ .um-map .um-create textarea{height:45px;padding:6px 9px;font-size:15px}
+ .um-map .um-create input[name=name]{height:38px}
+ .um-map .um-create p{font-size:12px;line-height:1.28}
+ .um-map .um-create .um-kinds span{min-height:51px;font-size:13px}
+ .um-map .um-sheet{padding-inline:13px;padding-bottom:12px}
+ .um-map .um-heading h2{font-size:21px}
+}
+@media(min-width:820px) and (max-height:520px){
+ .um-map.has-sheet .um-credit{top:auto;bottom:15px;left:var(--cam-x);right:auto}
+}
+@media(max-height:430px) and (max-width:499px){
+ .um-actions{bottom:70px}
+ .um-zoom{display:none}
+}
+.um-map.creating .um-top{display:none}
+@media(max-width:365px){
+ .um-foot button[role=switch]{font-size:11.5px}
+ .um-foot{padding-inline:6px;gap:4px}
+ .um-foot button:first-child{font-size:11.5px}
+}
+.ua-admin{
+ --ua-line:#15291f24;--ua-muted:#50625c;--ua-ink:#131f1d;--ua-card:#fffdf9;
+ width:100%;height:100%;overflow:auto;overscroll-behavior:contain;
+ padding:max(14px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) 30px max(15px,env(safe-area-inset-left));
+ background:var(--paper,#fbf7f0);color:var(--ua-ink);font:500 15px/1.35 Onest,Arial,sans-serif;
+}
+.ua-admin :is(.ua-layout,.ua-heading){max-width:1180px;margin:auto}
+.ua-admin .ua-heading,.ua-admin h1,.ua-admin button,.ua-admin .ua-row,.ua-admin .ua-stat,.ua-admin .ua-stat b,.ua-admin .ua-actions{
+ display:flex;align-items:center;gap:8px
+}
+.ua-admin button{font:600 14px/1.2 Onest,sans-serif;min-height:42px;padding:6px 12px;color:var(--forest,#003832);border-radius:11px;gap:6px}
+.ua-admin button:focus-visible,.ua-admin :is(input,textarea,select):focus-visible{outline:2px solid #006357;outline-offset:1px}
+.ua-admin :is(h1,h2,h3){margin:0;font:700 19px/1.24 Onest,sans-serif;letter-spacing:-.03em;color:var(--forest,#003832)}
+.ua-admin .ua-heading{margin-bottom:20px;gap:4px}
+.ua-admin .ua-heading button{width:38px;min-width:38px;padding:0}
+.ua-admin h1{font-size:clamp(20px,5.5vw,28px);letter-spacing:-.043em}
+.ua-admin .ua-layout{display:grid;grid-template-columns:1fr;gap:16px}
+.ua-admin :is(.ua-content,nav,aside){min-width:0}
+.ua-admin nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.ua-admin nav button{gap:5px;padding:9px 3px;border:1px solid var(--ua-line);background:#fffaf6;font-size:clamp(11px,3vw,14px)}
+.ua-admin nav button[aria-pressed=true]{color:white;background:var(--forest,#003832)}
+.ua-admin :is(.ua-search,.ua-editor input,.ua-editor textarea,.ua-editor select){
+ font:500 16px/1.4 Onest,sans-serif;border:1px solid #5b686450;background:var(--ua-card);
+ border-radius:11px;color:var(--ua-ink);width:100%;min-height:44px;padding:10px 12px;user-select:text
+}
+.ua-admin .ua-search{display:flex;align-items:center;gap:8px;color:var(--ua-muted)}
+.ua-admin .ua-search input{border:0;background:transparent;color:inherit;padding:0;min-width:0;min-height:0;outline:none;font:inherit;width:100%;user-select:text}
+.ua-admin .ua-search:focus-within{outline:2px solid #006357}
+.ua-admin .ua-filters{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 18px}
+.ua-admin .ua-filters button{border:1px solid var(--ua-line);border-radius:20px;font-size:12px;padding:6px 10px;min-height:36px}
+.ua-admin .ua-filters button[aria-pressed=true]{background:var(--gold,#ffda80);color:#15201d;border-color:transparent}
+.ua-admin .ua-list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.ua-admin .ua-list>h2{margin-bottom:3px}
+.ua-admin :is(article,.ua-editor,aside button){
+ border:1px solid var(--ua-line);padding:14px;background:var(--ua-card);border-radius:15px;box-shadow:0 2px 6px #927c580a
+}
+.ua-admin .ua-row{gap:12px;flex-wrap:wrap}
+.ua-admin .ua-row>div:nth-child(2){min-width:105px;flex:1}
+.ua-admin .ua-row h3{font-size:17px;overflow-wrap:anywhere;letter-spacing:-.018em;color:var(--ua-ink)}
+.ua-admin small{display:block;color:var(--ua-muted);font-size:13px;font-weight:450;margin-top:3px}
+.ua-admin :is(.ua-pin,.ua-avatar){display:grid;place-items:center;flex:none;width:47px;height:47px;border-radius:12px;background:#ffe9bb;color:var(--forest,#003832)}
+.ua-admin .ua-avatar{border-radius:50%;background:#c9e2d7;font-weight:650;font-size:17px}
+.ua-admin p{color:var(--ua-muted);font:450 14px/1.45 Onest,sans-serif;overflow-wrap:anywhere;margin:11px 0;white-space:pre-line}
+.ua-admin .ua-stat{color:var(--ua-muted);font-size:13px;margin:12px 0;gap:5px}
+.ua-admin .ua-stat b{color:#aa341e;gap:4px;margin-left:auto}
+.ua-admin .ua-actions{flex-wrap:wrap;gap:6px;margin-top:14px}
+.ua-admin .ua-actions button,.ua-admin article.ua-row button{font-size:13px;flex:auto;padding-inline:8px;background:#f2eee6}
+.ua-admin .ua-good{color:#00604f!important;background:#deefe6!important}
+.ua-admin .ua-warn{color:#ad3022!important;background:#ffede8!important}
+.ua-admin .ua-gold{color:#09221e!important;background:var(--gold,#ffda80)!important}
+.ua-admin .ua-empty{padding:42px 10px;display:grid;gap:12px;justify-items:center}
+.ua-admin .ua-empty svg{color:#52937d}
+.ua-admin .ua-editor label{display:block;margin-top:16px;font-weight:600}
+.ua-admin .ua-editor :is(input,select,textarea){display:block;margin-top:6px}
+.ua-admin .ua-editor textarea{resize:vertical;min-height:125px}
+.ua-admin .ua-editor .ua-actions button{min-height:46px;font-size:15px}
+.ua-admin .ua-editor .ua-actions button[type=submit]{flex:2}
+.ua-admin aside{display:none}
+.ua-admin .ua-modal{background:var(--ua-card);color:var(--ua-ink);width:min(380px,92vw);margin:auto;padding:21px;border-radius:18px;border:1px solid var(--ua-line)}
+.ua-admin .ua-modal::backdrop{background:#071d2966}
+.ua-admin .ua-modal form>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+@media(max-width:495px){
+ .ua-admin nav button{flex-direction:column}
+ .ua-admin .ua-filters button{padding-inline:7px;font-size:11.5px}
+}
+@media(max-width:375px){
+ .ua-admin h1 svg{display:none}
+ .ua-admin .ua-row{gap:8px}
+ .ua-admin .ua-row>button{width:100%}
+}
+@media(min-width:790px){
+ .ua-admin{padding:24px max(24px,env(safe-area-inset-right)) 48px max(24px,env(safe-area-inset-left))}
+ .ua-admin .ua-layout{grid-template-columns:185px minmax(0,1fr);gap:24px}
+ .ua-admin nav{display:flex;flex-direction:column;align-self:start;gap:8px;position:sticky;top:0}
+ .ua-admin nav button{justify-content:flex-start;background:none;padding:14px;border:0;align-items:center;gap:12px;font-size:16px}
+ .ua-admin nav button[aria-pressed=true]{background:var(--gold,#ffda80);color:var(--forest,#003832)}
+ .ua-admin .ua-editor{padding:20px}
+ .ua-admin article.ua-row button{flex:none;padding-inline:13px}
+}
+@media(min-width:990px){
+ .ua-admin .ua-layout{grid-template-columns:185px minmax(0,1fr) minmax(220px,25%)}
+ .ua-admin aside{display:grid;gap:10px;align-self:start}
+ .ua-admin aside button{display:flex;gap:13px;justify-content:flex-start;text-align:left;font-size:16px;padding:18px}
+ .ua-admin aside button svg:last-child{margin-left:auto}
+}
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.be547aa08dd1d796.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2116,7 +3144,7 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
  <select id="densityChoice"><option>Нет</option><option>Мало</option><option>Средне</option><option>Расширенный</option></select></div>
  <small>В расширенном режиме больше паломников. На телефоне движение может стать менее плавным.</small></div>
 </dialog>
-<dialog id="stageIntro" aria-labelledby="stageTitle" aria-describedby="stageGoal">
+<dialog id="stageIntro" aria-labelledby="stageTitle" aria-describedby="stageGoal stageLesson">
  <div>
   <svg id="stageMark" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
    <path d="M42 3 53 14H70V31L81 42 70 53V70H53L42 81 31 70H14V53L3 42 14 31V14H31Z" opacity=".58"/>
@@ -2127,6 +3155,7 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
   <div id="stageNumber"></div>
   <h2 id="stageTitle"></h2>
   <p id="stageGoal"></p>
+  <p id="stageLesson" hidden></p>
   <div id="routeVoice" hidden><button id="introListen"></button><button id="introBack">Сменить маршрут</button></div>
   <div class="stageActions">
    <button id="stageStart" class="go" autofocus>Начать <i data-icon="arrow"></i></button>
@@ -2196,7 +3225,7 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
   </div>
  </div>
 </section>
-</div><script src="./assets/pwa.0a040298972d1f0f.js"></script><script type="application/json" id="assets">{"fmt":"Звукограм","data":{"male-prepare":"./assets/male-prepare.f970552557aef7fc.mp3","male-miqat":"./assets/male-miqat.5fd9c908afcee44b.mp3","male-talbiya":"./assets/male-talbiya.9b80ba4b5c7e60b4.mp3","male-entry":"./assets/male-entry.c9ccdc65b036d93f.mp3","male-path":"./assets/male-path.b502f58b1172d81d.mp3","male-cloth":"./assets/male-cloth.6a2066e4e5c4350e.mp3","male-start":"./assets/male-start.a3b08b4ae4d25d5e.mp3","male-tawaf":"./assets/male-tawaf.52e3702037520b87.mp3","male-pace":"./assets/male-pace.dced2a15dc6bbff4.mp3","male-yemen":"./assets/male-yemen.b77f7365f2047030.mp3","male-next":"./assets/male-next.aee02c2ea66df136.mp3","male-four":"./assets/male-four.6c1b06f710ce5e8d.mp3","male-cover":"./assets/male-cover.243869bfda11f05a.mp3","male-maqam":"./assets/male-maqam.cdc7e3d7d56a81c0.mp3","male-pray":"./assets/male-pray.e7bcf663fdd3a944.mp3","male-water":"./assets/male-water.48b2d21e308364c2.mp3","male-safa":"./assets/male-safa.d2ca03213f3feeea.mp3","male-hill":"./assets/male-hill.1c5e1c0cacc23b15.mp3","male-sai":"./assets/male-sai.2f47bfc31e42521a.mp3","male-green":"./assets/male-green.93f7df4d5962b6a8.mp3","male-turn":"./assets/male-turn.acc81223a1e7d314.mp3","male-last":"./assets/male-last.5ffd779bdd6db08c.mp3","male-hair":"./assets/male-hair.1471bd3e132787cb.mp3","male-finish":"./assets/male-finish.b2a995039279543b.mp3","male-grozny":"./assets/male-grozny.d625899a296324cb.mp3","male-checkin":"./assets/male-checkin.ad1e4c175cb465d1.mp3","male-flight":"./assets/male-flight.e4e7f726f9a0fb95.mp3","male-dubai":"./assets/male-dubai.158fee8e4d5813c2.mp3","male-bus":"./assets/male-bus.10e3f198abeae5e8.mp3","male-hotel":"./assets/male-hotel.845a00e35c839949.mp3","male-medina":"./assets/male-medina.f3444a2edc579911.mp3","male-visit":"./assets/male-visit.7992c4fb0b16c470.mp3","male-izar":"./assets/male-izar.d77602088315dce2.mp3","male-rida":"./assets/male-rida.31b2958fd9695b81.mp3","male-ready":"./assets/male-ready.bf80b3d5db233fd4.mp3","male-highway":"./assets/male-highway.aa2dfd97725a4710.mp3","male-makkah":"./assets/male-makkah.5aedf1da5b63613e.mp3","male-checkout":"./assets/male-checkout.092b8fac9e9f81e3.mp3","male-backbus":"./assets/male-backbus.9ba5e5ccae2243f2.mp3","male-return":"./assets/male-return.1a3ce2821295f386.mp3","male-homecoming":"./assets/male-homecoming.367d8dde69512327.mp3","male-wudu":"./assets/male-wudu.21653c3c3d076792.mp3","male-fajr":"./assets/male-fajr.c5c6c3acd44a41bc.mp3","male-quranDawn":"./assets/male-quranDawn.9be5022526fb2a9d.mp3","male-dawn":"./assets/male-dawn.53659d9ff6ee2dd9.mp3","male-dhuhr":"./assets/male-dhuhr.3531795594e61167.mp3","male-asr":"./assets/male-asr.97b1af3778e8fc49.mp3","male-quran":"./assets/male-quran.2b9db8505ea32187.mp3","male-evening":"./assets/male-evening.a5a9eab91a3f6ec3.mp3","male-maghrib":"./assets/male-maghrib.ef24f00c2d924b99.mp3","male-isha":"./assets/male-isha.eb5cae771b74036a.mp3","male-night":"./assets/male-night.599a306403f6637c.mp3","male-arafatBase":"./assets/male-arafatBase.99f801bcbfef20b5.mp3","male-arafatTrail":"./assets/male-arafatTrail.4526416923ad0e17.mp3","male-arafatPlain":"./assets/male-arafatPlain.a5fd11cb5e91afc5.mp3","male-arafatTop":"./assets/male-arafatTop.8175dd7923c0b416.mp3","male-arafatDusk":"./assets/male-arafatDusk.189af689d2dbc55e.mp3","male-abraj":"./assets/male-abraj.1391277265d4100d.mp3","male-janaza":"./assets/male-janaza.76a621b264715450.mp3","male-introFull":"./assets/male-introFull.ae94891716b615c2.mp3","male-introMedina":"./assets/male-introMedina.7eb315d8f50d244f.mp3","male-introMecca":"./assets/male-introMecca.e8e0cdff48182507.mp3","male-introIhram":"./assets/male-introIhram.303b509c6444d3b6.mp3","male-sayTakbir":"./assets/male-sayTakbir.6626cbf316143201.mp3","male-sayMaqam":"./assets/male-sayMaqam.a720290a05b06385.mp3","male-sayWater":"./assets/male-sayWater.79bb90df50420c15.mp3","male-sayHill":"./assets/male-sayHill.7ba85489a4f99051.mp3","male-sayExit":"./assets/male-sayExit.31f8c0be4a77c6fd.mp3","male-sayReading":"./assets/male-sayReading.03c5bbfa7d99f3e3.mp3","male-sayPrayer":"./assets/male-sayPrayer.cbaf434b48d3528d.mp3","male-sayArafat":"./assets/male-sayArafat.f44e820498cf34fe.mp3","female-prepare":"./assets/female-prepare.70ece967ae4f07eb.mp3","female-miqat":"./assets/female-miqat.49384a66cc26488c.mp3","female-talbiya":"./assets/female-talbiya.e2562496da2d632f.mp3","female-entry":"./assets/female-entry.fc04bcf247e06d98.mp3","female-path":"./assets/female-path.e16df47f1ead818b.mp3","female-cloth":"./assets/female-cloth.4cec2920b3c14724.mp3","female-start":"./assets/female-start.cb97a27d91b27807.mp3","female-tawaf":"./assets/female-tawaf.f4cb8ea929d4e1e6.mp3","female-pace":"./assets/female-pace.bed9d86237c5dd57.mp3","female-yemen":"./assets/female-yemen.0c11930ee1b0f9ee.mp3","female-next":"./assets/female-next.fd9508504db23e1c.mp3","female-four":"./assets/female-four.2ecd9d218dac20dd.mp3","female-cover":"./assets/female-cover.ab781c8ea7f4d23c.mp3","female-maqam":"./assets/female-maqam.cc8a1e67ff709f52.mp3","female-pray":"./assets/female-pray.5c1e56c1aa4defdd.mp3","female-water":"./assets/female-water.3440f9cc0998d289.mp3","female-safa":"./assets/female-safa.c9cdef9902198f9b.mp3","female-hill":"./assets/female-hill.0e175bd8016e1b5d.mp3","female-sai":"./assets/female-sai.b87360f55da9edac.mp3","female-green":"./assets/female-green.fb1f923a36976f15.mp3","female-turn":"./assets/female-turn.637522c127f626a0.mp3","female-last":"./assets/female-last.04f1f784dd407cc1.mp3","female-hair":"./assets/female-hair.cf15ababe29cd027.mp3","female-finish":"./assets/female-finish.97c566d36d66325d.mp3","female-grozny":"./assets/female-grozny.054e5a3fb1d57b76.mp3","female-checkin":"./assets/female-checkin.187743392f68fbaa.mp3","female-flight":"./assets/female-flight.352958c4148180f0.mp3","female-dubai":"./assets/female-dubai.da8c4adeb5b2527c.mp3","female-bus":"./assets/female-bus.9cc65ae2f7019845.mp3","female-hotel":"./assets/female-hotel.6e695fa031135d86.mp3","female-medina":"./assets/female-medina.3d4a2402f35f8268.mp3","female-visit":"./assets/female-visit.15ed42fd3ca92c21.mp3","female-female":"./assets/female-female.3f1cdd57ccb82b2c.mp3","female-highway":"./assets/female-highway.9e648232ed92e411.mp3","female-makkah":"./assets/female-makkah.5b13fbb7fcc40577.mp3","female-checkout":"./assets/female-checkout.51af44107ac3c704.mp3","female-backbus":"./assets/female-backbus.591d8a03e7fd337f.mp3","female-return":"./assets/female-return.58098c05a637d590.mp3","female-homecoming":"./assets/female-homecoming.2ccaedb79abe0622.mp3","female-wudu":"./assets/female-wudu.fb9c77889fe87d74.mp3","female-fajr":"./assets/female-fajr.604101f6c2fa8c26.mp3","female-quranDawn":"./assets/female-quranDawn.7815fa9907ee43d2.mp3","female-dawn":"./assets/female-dawn.98869f6c608d83ca.mp3","female-dhuhr":"./assets/female-dhuhr.7345f442f42e5c4a.mp3","female-asr":"./assets/female-asr.e0cb02d73f370995.mp3","female-quran":"./assets/female-quran.9f85009f340161db.mp3","female-evening":"./assets/female-evening.2917265eec3a56ff.mp3","female-maghrib":"./assets/female-maghrib.daafbb10eea93dfb.mp3","female-isha":"./assets/female-isha.9b17971948c2b176.mp3","female-night":"./assets/female-night.8ae57681869e6d6b.mp3","female-arafatBase":"./assets/female-arafatBase.0d216670d5f7aa0f.mp3","female-arafatTrail":"./assets/female-arafatTrail.128bf584bb6a3cba.mp3","female-arafatPlain":"./assets/female-arafatPlain.d16f384fbb4a9202.mp3","female-arafatTop":"./assets/female-arafatTop.117cc94ce0b0529b.mp3","female-arafatDusk":"./assets/female-arafatDusk.8f547d86b6f2f200.mp3","female-abraj":"./assets/female-abraj.41cd8ac3b87daa33.mp3","female-janaza":"./assets/female-janaza.0268336f4ff59169.mp3","female-introFull":"./assets/female-introFull.30f770a9e370ad98.mp3","female-introMedina":"./assets/female-introMedina.f781001ba4577359.mp3","female-introMecca":"./assets/female-introMecca.f25f12c9ad8339da.mp3","female-introIhram":"./assets/female-introIhram.2f3f76992a3a6ecb.mp3","female-sayTakbir":"./assets/female-sayTakbir.f785766a5c7f7034.mp3","female-sayMaqam":"./assets/female-sayMaqam.fe523ad274af2df0.mp3","female-sayWater":"./assets/female-sayWater.87aed80dbde4db30.mp3","female-sayHill":"./assets/female-sayHill.5443d203b95c8dc2.mp3","female-sayExit":"./assets/female-sayExit.866c9cc7605b82e4.mp3","female-sayReading":"./assets/female-sayReading.1003f40830067868.mp3","female-sayPrayer":"./assets/female-sayPrayer.76c2752591ded727.mp3","female-sayArafat":"./assets/female-sayArafat.2be3b168708afaa2.mp3"},"lookup":{"male-prepare":"male-prepare","male-miqat":"male-miqat","male-talbiya":"male-talbiya","male-entry":"male-entry","male-path":"male-path","male-cloth":"male-cloth","male-start":"male-start","male-tawaf":"male-tawaf","male-pace":"male-pace","male-yemen":"male-yemen","male-next":"male-next","male-four":"male-four","male-cover":"male-cover","male-maqam":"male-maqam","male-pray":"male-pray","male-water":"male-water","male-safa":"male-safa","male-hill":"male-hill","male-sai":"male-sai","male-green":"male-green","male-turn":"male-turn","male-last":"male-last","male-hair":"male-hair","male-finish":"male-finish","male-grozny":"male-grozny","male-checkin":"male-checkin","male-flight":"male-flight","male-dubai":"male-dubai","male-bus":"male-bus","male-hotel":"male-hotel","male-medina":"male-medina","male-visit":"male-visit","male-izar":"male-izar","male-rida":"male-rida","male-ready":"male-ready","male-highway":"male-highway","male-makkah":"male-makkah","male-checkout":"male-checkout","male-backbus":"male-backbus","male-return":"male-return","male-homecoming":"male-homecoming","male-wudu":"male-wudu","male-fajr":"male-fajr","male-quranDawn":"male-quranDawn","male-dawn":"male-dawn","male-dhuhr":"male-dhuhr","male-asr":"male-asr","male-quran":"male-quran","male-evening":"male-evening","male-maghrib":"male-maghrib","male-isha":"male-isha","male-night":"male-night","male-arafatBase":"male-arafatBase","male-arafatTrail":"male-arafatTrail","male-arafatPlain":"male-arafatPlain","male-arafatTop":"male-arafatTop","male-arafatDusk":"male-arafatDusk","male-abraj":"male-abraj","male-janaza":"male-janaza","male-introFull":"male-introFull","male-introMedina":"male-introMedina","male-introMecca":"male-introMecca","male-introIhram":"male-introIhram","male-sayTakbir":"male-sayTakbir","male-sayMaqam":"male-sayMaqam","male-sayWater":"male-sayWater","male-sayHill":"male-sayHill","male-sayExit":"male-sayExit","male-sayReading":"male-sayReading","male-sayPrayer":"male-sayPrayer","male-sayArafat":"male-sayArafat","male-welcome":"male-grozny","female-prepare":"female-prepare","female-miqat":"female-miqat","female-talbiya":"female-talbiya","female-entry":"female-entry","female-path":"female-path","female-cloth":"female-cloth","female-start":"female-start","female-tawaf":"female-tawaf","female-pace":"female-pace","female-yemen":"female-yemen","female-next":"female-next","female-four":"female-four","female-cover":"female-cover","female-maqam":"female-maqam","female-pray":"female-pray","female-water":"female-water","female-safa":"female-safa","female-hill":"female-hill","female-sai":"female-sai","female-green":"female-green","female-turn":"female-turn","female-last":"female-last","female-hair":"female-hair","female-finish":"female-finish","female-grozny":"female-grozny","female-checkin":"female-checkin","female-flight":"female-flight","female-dubai":"female-dubai","female-bus":"female-bus","female-hotel":"female-hotel","female-medina":"female-medina","female-visit":"female-visit","female-female":"female-female","female-highway":"female-highway","female-makkah":"female-makkah","female-checkout":"female-checkout","female-backbus":"female-backbus","female-return":"female-return","female-homecoming":"female-homecoming","female-wudu":"female-wudu","female-fajr":"female-fajr","female-quranDawn":"female-quranDawn","female-dawn":"female-dawn","female-dhuhr":"female-dhuhr","female-asr":"female-asr","female-quran":"female-quran","female-evening":"female-evening","female-maghrib":"female-maghrib","female-isha":"female-isha","female-night":"female-night","female-arafatBase":"female-arafatBase","female-arafatTrail":"female-arafatTrail","female-arafatPlain":"female-arafatPlain","female-arafatTop":"female-arafatTop","female-arafatDusk":"female-arafatDusk","female-abraj":"female-abraj","female-janaza":"female-janaza","female-introFull":"female-introFull","female-introMedina":"female-introMedina","female-introMecca":"female-introMecca","female-introIhram":"female-introIhram","female-sayTakbir":"female-sayTakbir","female-sayMaqam":"female-sayMaqam","female-sayWater":"female-sayWater","female-sayHill":"female-sayHill","female-sayExit":"female-sayExit","female-sayReading":"female-sayReading","female-sayPrayer":"female-sayPrayer","female-sayArafat":"female-sayArafat","female-welcome":"female-grozny"},"sources":{"male-prepare":"Звукограм","male-miqat":"Звукограм","male-talbiya":"Звукограм","male-entry":"Звукограм","male-path":"Звукограм","male-cloth":"Звукограм","male-start":"Звукограм","male-tawaf":"Звукограм","male-pace":"Звукограм","male-yemen":"Звукограм","male-next":"Звукограм","male-four":"Звукограм","male-cover":"Звукограм","male-maqam":"Звукограм","male-pray":"Звукограм","male-water":"Звукограм","male-safa":"Звукограм","male-hill":"Звукограм","male-sai":"Звукограм","male-green":"Звукограм","male-turn":"Звукограм","male-last":"Звукограм","male-hair":"Звукограм","male-finish":"Звукограм","male-grozny":"Звукограм","male-checkin":"Звукограм","male-flight":"Звукограм","male-dubai":"Звукограм","male-bus":"Звукограм","male-hotel":"Звукограм","male-medina":"Звукограм","male-visit":"Звукограм","male-izar":"Звукограм","male-rida":"Звукограм","male-ready":"Звукограм","male-highway":"Звукограм","male-makkah":"Звукограм","male-checkout":"Звукограм","male-backbus":"Звукограм","male-return":"Звукограм","male-homecoming":"Звукограм","male-wudu":"Звукограм","male-fajr":"Звукограм","male-quranDawn":"Звукограм","male-dawn":"Звукограм","male-dhuhr":"Звукограм","male-asr":"Звукограм","male-quran":"Звукограм","male-evening":"Звукограм","male-maghrib":"Звукограм","male-isha":"Звукограм","male-night":"Звукограм","male-arafatBase":"Звукограм","male-arafatTrail":"Звукограм","male-arafatPlain":"Звукограм","male-arafatTop":"Звукограм","male-arafatDusk":"Звукограм","male-abraj":"Звукограм","male-janaza":"Звукограм","male-introFull":"Звукограм","male-introMedina":"Звукограм","male-introMecca":"Звукограм","male-introIhram":"Звукограм","male-sayTakbir":"Звукограм","male-sayMaqam":"Звукограм","male-sayWater":"Звукограм","male-sayHill":"Звукограм","male-sayExit":"Звукограм","male-sayReading":"Звукограм","male-sayPrayer":"Звукограм","male-sayArafat":"Звукограм","female-prepare":"Звукограм","female-miqat":"Звукограм","female-talbiya":"Звукограм","female-entry":"Звукограм","female-path":"Звукограм","female-cloth":"Звукограм","female-start":"Звукограм","female-tawaf":"Звукограм","female-pace":"Звукограм","female-yemen":"Звукограм","female-next":"Звукограм","female-four":"Звукограм","female-cover":"Звукограм","female-maqam":"Звукограм","female-pray":"Звукограм","female-water":"Звукограм","female-safa":"Звукограм","female-hill":"Звукограм","female-sai":"Звукограм","female-green":"Звукограм","female-turn":"Звукограм","female-last":"Звукограм","female-hair":"Звукограм","female-finish":"Звукограм","female-grozny":"Звукограм","female-checkin":"Звукограм","female-flight":"Звукограм","female-dubai":"Звукограм","female-bus":"Звукограм","female-hotel":"Звукограм","female-medina":"Звукограм","female-visit":"Звукограм","female-female":"Звукограм","female-highway":"Звукограм","female-makkah":"Звукограм","female-checkout":"Звукограм","female-backbus":"Звукограм","female-return":"Звукограм","female-homecoming":"Звукограм","female-wudu":"Звукограм","female-fajr":"Звукограм","female-quranDawn":"Звукограм","female-dawn":"Звукограм","female-dhuhr":"Звукограм","female-asr":"Звукограм","female-quran":"Звукограм","female-evening":"Звукограм","female-maghrib":"Звукограм","female-isha":"Звукограм","female-night":"Звукограм","female-arafatBase":"Звукограм","female-arafatTrail":"Звукограм","female-arafatPlain":"Звукограм","female-arafatTop":"Звукограм","female-arafatDusk":"Звукограм","female-abraj":"Звукограм","female-janaza":"Звукограм","female-introFull":"Звукограм","female-introMedina":"Звукограм","female-introMecca":"Звукограм","female-introIhram":"Звукограм","female-sayTakbir":"Звукограм","female-sayMaqam":"Звукограм","female-sayWater":"Звукограм","female-sayHill":"Звукограм","female-sayExit":"Звукограм","female-sayReading":"Звукограм","female-sayPrayer":"Звукограм","female-sayArafat":"Звукограм"},"arabic":{"accept":{"end":2872.601,"name":"Мишари Рашид аль-Афаси","notes":"Фрагмент аята 2:127, 2861.473–2872.601 с. Хафс от Асыма. MP3Quran.net.","sha256":"08a7660960672afdb8de261e0476ba6a6f85475b96b3370271d373f5e0d0920c","source":"https://www.mp3quran.net/eng/afs","start":2861.473,"text":"رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3","file":"./assets/accept.08a7660960672afd.mp3"},"back":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 62.38–69.31 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"46509600f3da0470379b8bc5f9d8b6003f513baada92543bc1e7a0f59ad53865","source":"https://islamhouse.com/ar/audios/263352/","text":"آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ","url":"https://www.hisnmuslim.com/audio/ar/207.mp3","file":"./assets/back.46509600f3da0470.mp3"},"begin":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 16–19.5 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"b4e5c8a31e78b1dfd893180b36644b48f18a1f24208149fac618a0660342ca48","source":"https://islamhouse.com/ar/audios/263352/","text":"أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ","url":"https://www.hisnmuslim.com/audio/ar/236.mp3","file":"./assets/begin.b4e5c8a31e78b1df.mp3"},"bismillah":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"5.810–7.490 с. Отдельное произнесение без заголовка и вводных слов. Сверено на слух и с записью IslamHouse № 006.","sha256":"4f4cfe5ef73c13e6127b0bae3942ffd0cffbadd2a21644b2fff95602ba6443df","source":"https://islamhouse.com/ar/audios/263352/","text":"بِسْمِ اللَّهِ","url":"https://www.hisnmuslim.com/audio/ar/9.mp3","file":"./assets/bismillah.4f4cfe5ef73c13e6.mp3"},"bow":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 5.19–8.14 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Пример одного произнесения. В сборнике указано повторение трижды.","reference":"https://sunnah.com/hisn:33","sha256":"82393cc49d7301bf90355bc98819f981cf65a0a342aff0392024921a6b4e453f","source":"https://islamhouse.com/ar/audios/263352/","text":"سُبْحَانَ رَبِّيَ الْعَظِيمِ","url":"https://www.hisnmuslim.com/audio/ar/33.mp3","file":"./assets/bow.82393cc49d7301bf.mp3"},"entry":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 23.48–27.24 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"3be6717370fe20a27e4cfa5e6db527532df58a14b1f8357307a06b2d2f27f2b4","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ","url":"https://www.hisnmuslim.com/audio/ar/20.mp3","file":"./assets/entry.3be6717370fe20a2.mp3"},"exit":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 11.86–15.41 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"c88ff45a6057838fb8c4a36ed9185e331266706b715c177247f8941e2efe6a8f","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ","url":"https://www.hisnmuslim.com/audio/ar/21.mp3","file":"./assets/exit.c88ff45a6057838f.mp3"},"forgive":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 6.92–11.46 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","reference":"https://sunnah.com/hisn:48","sha256":"a179360235e7297007911a245b926cf5f243c17fd6c6d38943f531beaa5fd3a6","source":"https://islamhouse.com/ar/audios/263352/","text":"رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي","url":"https://www.hisnmuslim.com/audio/ar/48.mp3","file":"./assets/forgive.a179360235e72970.mp3"},"funeral":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Начало мольбы за умершего мужчину, 5.84–9.39 с. Обрезано по паузам, громкость выровнена, фрагмент прослушан.","reference":"https://sunnah.com/muslim:963a","sha256":"d8a36cfbc39c5f3625922d4f14618ad4b22078466755a7970f978e850c35b00b","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ","url":"https://www.hisnmuslim.com/audio/ar/156.mp3","file":"./assets/funeral.d8a36cfbc39c5f36.mp3"},"hill1":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 32.36–42.19 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"a06ff0a89809b341f8f9049f154ac0ceea4910f235e5a33d3829b1b96b679edb","source":"https://islamhouse.com/ar/audios/263352/","text":"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","url":"https://www.hisnmuslim.com/audio/ar/236.mp3","file":"./assets/hill1.a06ff0a89809b341.mp3"},"hill2":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 42.22–52.8 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"ee45cc7aa6501f65a0ffb4edec1bb714e0e4c1994214c34debd387f93025c57c","source":"https://islamhouse.com/ar/audios/263352/","text":"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ","url":"https://www.hisnmuslim.com/audio/ar/236.mp3","file":"./assets/hill2.ee45cc7aa6501f65.mp3"},"maqam":{"end":2794.33,"name":"Мишари Рашид аль-Афаси","notes":"Фрагмент аята 2:125, 2788.054–2794.330 с. Хафс от Асыма. MP3Quran.net.","sha256":"75572437c638124e2a0740ed2408b96445ae13ceb55980b690ccf3334f379b61","source":"https://www.mp3quran.net/eng/afs","start":2788.054,"text":"وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3","file":"./assets/maqam.75572437c638124e.mp3"},"miqat":{"name":"Абдул-Азиз ибн Баз","notes":"Фрагмент 92.88–94.01 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Сайт допускает цитирование с обязательным указанием источника.","sha256":"03b412681a3f64eafcbc3ee46c289663f2d2b04e0b09f19808b51159a9d3be12","source":"https://binbaz.org.sa/fatwas/16127/%D9%85%D8%A7-%D9%8A%D9%81%D8%B9%D9%84-%D9%85%D9%86-%D8%A7%D8%B1%D8%A7%D8%AF-%D8%A7%D9%84%D8%AD%D8%AC-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9","text":"لَبَّيْكَ عُمْرَةً","url":"https://files.zadapps.info/binbaz.org.sa/fatawa/nour_3la_aldarb/nour_768/nour_76815.mp3","file":"./assets/miqat.03b412681a3f64ea.mp3"},"prostrate":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 4.77–8.02 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Пример одного произнесения. В сборнике указано повторение трижды.","reference":"https://sunnah.com/hisn:41","sha256":"46068b069ce3f6b458256690530ebd6b1a751c5f263c63736dc4512f31f9f60b","source":"https://islamhouse.com/ar/audios/263352/","text":"سُبْحَانَ رَبِّيَ الأَعْلَى","url":"https://www.hisnmuslim.com/audio/ar/41.mp3","file":"./assets/prostrate.46068b069ce3f6b4.mp3"},"q-1-1":{"end":12.34,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:1, 6.305–12.340 с. Хафс от Асыма. MP3Quran.net. Только басмала.","sha256":"a57fbad4ec1ac7db8f123da829db0734a47ed382b21fbcaf3ade7ff8416aaa4d","source":"https://www.mp3quran.net/eng/afs","start":6.305,"text":"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-1.a57fbad4ec1ac7db.mp3"},"q-1-2":{"end":17.875,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:2, 12.340–17.875 с. Хафс от Асыма. MP3Quran.net.","sha256":"51497c11f9c31d92add7e4479a08e8005b2fc0fe7056eb070c6987a346c6c756","source":"https://www.mp3quran.net/eng/afs","start":12.34,"text":"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-2.51497c11f9c31d92.mp3"},"q-1-3":{"end":22.437,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:3, 17.875–22.437 с. Хафс от Асыма. MP3Quran.net.","sha256":"b43fd5dcb772d2d2fdb47cd365527b20dea7b0c7f99b310a9d0905c0bed7fef8","source":"https://www.mp3quran.net/eng/afs","start":17.875,"text":"الرَّحْمَٰنِ الرَّحِيمِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-3.b43fd5dcb772d2d2.mp3"},"q-1-4":{"end":26.968,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:4, 22.437–26.968 с. Хафс от Асыма. MP3Quran.net.","sha256":"e4ceeee10a0362f7d406668aabad85456eff53c2e5fa3d59ef38d2ea3e54b2d6","source":"https://www.mp3quran.net/eng/afs","start":22.437,"text":"مَالِكِ يَوْمِ الدِّينِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-4.e4ceeee10a0362f7.mp3"},"q-1-5":{"end":33.62,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:5, 26.968–33.620 с. Хафс от Асыма. MP3Quran.net.","sha256":"47f57e5df269d08f69ab8148d991dba8e2d33ec20985dd319ef86c2482e08ca4","source":"https://www.mp3quran.net/eng/afs","start":26.968,"text":"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-5.47f57e5df269d08f.mp3"},"q-1-6":{"end":39.205,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:6, 33.620–39.205 с. Хафс от Асыма. MP3Quran.net.","sha256":"36e0efa4218cb526eea7cdb03a45ede5352001dc7747ed3e76d6192e072b5b17","source":"https://www.mp3quran.net/eng/afs","start":33.62,"text":"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-6.36e0efa4218cb526.mp3"},"q-1-7":{"end":51.919,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:7, 39.205–51.919 с. Хафс от Асыма. MP3Quran.net.","sha256":"468c2d842f20e143c27b1afb83e12d0b5e4454cd98249f36329744b7802c4e93","source":"https://www.mp3quran.net/eng/afs","start":39.205,"text":"صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-7.468c2d842f20e143.mp3"},"q-109-1":{"end":14.923,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:1, 7.012–14.923 с. Хафс от Асыма. MP3Quran.net. Начинается с «قُلْ», без предшествующей басмалы.","sha256":"1843bc14955a19b3c135aa9390d09ae508310791282140407443c55d745b89e6","source":"https://www.mp3quran.net/eng/afs","start":7.012,"text":"قُلْ يَا أَيُّهَا الْكَافِرُونَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-1.1843bc14955a19b3.mp3"},"q-109-2":{"end":22.803,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:2, 14.923–22.803 с. Хафс от Асыма. MP3Quran.net.","sha256":"1bea5d2a9297813878ea716e58c546f8b547f2f5596535d8d008f71d56bb891c","source":"https://www.mp3quran.net/eng/afs","start":14.923,"text":"لَا أَعْبُدُ مَا تَعْبُدُونَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-2.1bea5d2a92978138.mp3"},"q-109-3":{"end":31.449,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:3, 22.803–31.449 с. Хафс от Асыма. MP3Quran.net.","sha256":"e6ffd28a1e228e40588a58f65b86ccfb61a1aa35e0f18ff987b9955c51eb5a88","source":"https://www.mp3quran.net/eng/afs","start":22.803,"text":"وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-3.e6ffd28a1e228e40.mp3"},"q-109-4":{"end":38.484,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:4, 31.449–38.484 с. Хафс от Асыма. MP3Quran.net.","sha256":"dbda29ff7da336fc7e301d2106906b162d58e08452220014b0006e2e7b4d71b0","source":"https://www.mp3quran.net/eng/afs","start":31.449,"text":"وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-4.dbda29ff7da336fc.mp3"},"q-109-5":{"end":47.32,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:5, 38.484–47.320 с. Хафс от Асыма. MP3Quran.net.","sha256":"ca3969eb4177fc78c2e686dc1b25ba45f201d86ad5d5c3632650a3103d443a8f","source":"https://www.mp3quran.net/eng/afs","start":38.484,"text":"وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-5.ca3969eb4177fc78.mp3"},"q-109-6":{"end":53.379,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:6, 47.320–53.379 с. Хафс от Асыма. MP3Quran.net.","sha256":"f5c33fe36634c3f920d3435bf65462a0514b5d8fcf37c4c270bbd115c7b2237a","source":"https://www.mp3quran.net/eng/afs","start":47.32,"text":"لَكُمْ دِينُكُمْ وَلِيَ دِينِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-6.f5c33fe36634c3f9.mp3"},"q-112-1":{"end":10.24,"name":"Мишари Рашид аль-Афаси","notes":"Аят 112:1, 7.106–10.240 с. Хафс от Асыма. MP3Quran.net. Начинается с «قُلْ», без предшествующей басмалы.","sha256":"cd812bf7006aa656dbd71abdbc722c978d2bfdb93f47472584a3b592d41e223b","source":"https://www.mp3quran.net/eng/afs","start":7.106,"text":"قُلْ هُوَ اللَّهُ أَحَدٌ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/112.mp3","file":"./assets/q-112-1.cd812bf7006aa656.mp3"},"q-112-2":{"end":12.912,"name":"Мишари Рашид аль-Афаси","notes":"Аят 112:2, 10.240–12.912 с. Хафс от Асыма. MP3Quran.net.","sha256":"d2a14b8decd353a6c08d4165242cc5f38ec4de91faa3f93e7b88e63ee59ab3da","source":"https://www.mp3quran.net/eng/afs","start":10.24,"text":"اللَّهُ الصَّمَدُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/112.mp3","file":"./assets/q-112-2.d2a14b8decd353a6.mp3"},"q-112-3":{"end":16.004,"name":"Мишари Рашид аль-Афаси","notes":"Аят 112:3, 12.912–16.004 с. Хафс от Асыма. MP3Quran.net.","sha256":"756085604331c950b05e4bfc93cb565aa2016a57a218c02776640a0ea5a14aee","source":"https://www.mp3quran.net/eng/afs","start":12.912,"text":"لَمْ يَلِدْ وَلَمْ يُولَدْ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/112.mp3","file":"./assets/q-112-3.756085604331c950.mp3"},"q-112-4":{"end":20.58,"name":"Мишари Рашид аль-Афаси","notes":"Аят 112:4, 16.004–20.580 с. Хафс от Асыма. MP3Quran.net.","sha256":"19d456cc982c06b1f563d4d50d09d258be53c55da588d8dd5d4db0a55971c2bb","source":"https://www.mp3quran.net/eng/afs","start":16.004,"text":"وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/112.mp3","file":"./assets/q-112-4.19d456cc982c06b1.mp3"},"rise":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 0.16–3.03 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Первая часть формулы после выпрямления.","reference":"https://sunnah.com/hisn:39","sha256":"f7b8e046c9d2a36348acc14ac847b47884bdf2b8ba4c230c70f08538d250473f","source":"https://islamhouse.com/ar/audios/263352/","text":"رَبَّنَا وَلَكَ الْحَمْدُ","url":"https://www.hisnmuslim.com/audio/ar/39.mp3","file":"./assets/rise.f7b8e046c9d2a363.mp3"},"road":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 33.07–38.86 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"67fa5b46c05869ab782c3ecf67f3a00294c847ad6f7e84e97ff1a7393d153132","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ","url":"https://www.hisnmuslim.com/audio/ar/207.mp3","file":"./assets/road.67fa5b46c05869ab.mp3"},"safa":{"end":3610.507,"name":"Мишари Рашид аль-Афаси","notes":"Фрагмент аята 2:158, 3601.950–3610.507 с. Хафс от Асыма. MP3Quran.net.","sha256":"fba62fa1c9cb10f1f68d78037527276578ad3f5c2f0c1c78b506584ad8010e9a","source":"https://www.mp3quran.net/eng/afs","start":3601.95,"text":"إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3","file":"./assets/safa.fba62fa1c9cb10f1.mp3"},"salam":{"name":"Абдул-Азиз ибн Баз","notes":"66.185–68.091 с. Второе произнесение в ответе № 17208, границы по паузам и тексту публикации. Сверено на слух. Сайт разрешает мусульманам передачу материала с указанием источника.","sha256":"64f4df4c9499ec93efa885ed7a03f7e43f02587731343c2b3ae96775ef952d05","source":"https://binbaz.org.sa/fatwas/17208/%D9%86%D8%B5%D9%8A%D8%AD%D8%A9-%D9%84%D9%85%D9%86-%D9%8A%D9%82%D9%88%D9%84-%D8%A7%D8%B4%D9%87%D8%AF-%D8%A7%D9%86-%D9%85%D8%AD%D9%85%D8%AF%D8%A7-%D9%8A%D8%A7-%D8%B1%D8%B3%D9%88%D9%84-%D8%A7%D9%84%D9%84%D9%87","text":"السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ","url":"https://files.zadapps.info/binbaz.org.sa/fatawa/nour_3la_aldarb/nour_854/nour_85401.mp3","file":"./assets/salam.64f4df4c9499ec93.mp3"},"salawat":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 9.26–37.32 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","reference":"https://sunnah.com/hisn:53","sha256":"ffcf91bda2656d71815b26d00ddfab142e59fc07d72c8f199cca4941c6cb667a","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ","url":"https://www.hisnmuslim.com/audio/ar/53.mp3","file":"./assets/salawat.ffcf91bda2656d71.mp3"},"takbir":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"0.000–1.930 с. Полностью, одна фраза. Сверено на слух и с записью IslamHouse № 123 с 9,42 с.","sha256":"dcc9f59f9213a77c226dd659cbdf23c12b23ce1b674d2a067d31d8ae2810d86c","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُ أَكْبَرُ","url":"https://www.hisnmuslim.com/audio/ar/241.mp3","file":"./assets/takbir.dcc9f59f9213a77c.mp3"},"talbiya":{"name":"Сулейман аш-Шувайхи · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 4.25–16.185 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"9ee6a45e52312c9c3c384b3f0ee1a0b1f4064c1c683ba820d83e91979007940d","source":"https://islamhouse.com/ar/audios/2799103/","text":"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ","url":"https://d1.islamhouse.com/data/ar/ih_sounds/chain_01/Hisn_Almuslim/Hisn_Almuslim_AlShwehi/ar_116_Hisn_Almuslim_Alshwehi.mp3","file":"./assets/talbiya.9ee6a45e52312c9c.mp3"},"tashahhud":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 6.945–33.32 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","reference":"https://sunnah.com/hisn:52","sha256":"3e2c1b5d75aef7383b357c4f2309512e26a84e220c66cccbe3763c110471b574","source":"https://islamhouse.com/ar/audios/263352/","text":"التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ","url":"https://www.hisnmuslim.com/audio/ar/52.mp3","file":"./assets/tashahhud.3e2c1b5d75aef738.mp3"},"taslim":{"name":"Абдул-Азиз ибн Баз","notes":"Фрагмент 21.43–23.75 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Сайт допускает цитирование с обязательным указанием источника.","sha256":"03bde64b9f51c32ddf779d7491c4d6920a8e2402522b3f19097e97b003b7e95a","source":"https://binbaz.org.sa/fatwas/16794/%D8%B5%D9%81%D8%A9-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85-%D9%81%D9%8A-%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9","text":"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ","url":"https://files.zadapps.info/binbaz.org.sa/fatawa/nour_3la_aldarb/nour_597/59716.mp3","file":"./assets/taslim.03bde64b9f51c32d.mp3"},"water":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"26.545–28.280 с. Одно из трёх отдельных произнесений хвалы в молитве при посадке в транспорт. Сверено на слух и с записью IslamHouse № 096.","sha256":"060ef266568d2ffb9fa0bfa2a852f5295fabed90a9717d42ca0e2d50251f513a","source":"https://islamhouse.com/ar/audios/263352/","text":"الْحَمْدُ لِلَّهِ","url":"https://www.hisnmuslim.com/audio/ar/206.mp3","file":"./assets/water.060ef266568d2ffb.mp3"},"yemen":{"end":4774.585,"name":"Мишари Рашид аль-Афаси","notes":"Фрагмент аята 2:201, 4761.237–4774.585 с. Хафс от Асыма. MP3Quran.net.","sha256":"0d5347c23b94364cc39d3645889ba00c28832db119d557766f8a58bedacc2205","source":"https://www.mp3quran.net/eng/afs","start":4761.237,"text":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3","file":"./assets/yemen.0d5347c23b94364c.mp3"}},"external":true}</script>
+</div><script src="./assets/pwa.d3fdf0ef38b27f2a.js"></script><script type="application/json" id="assets">{"fmt":"Звукограм","data":{"male-prepare":"./assets/male-prepare.f970552557aef7fc.mp3","male-miqat":"./assets/male-miqat.5fd9c908afcee44b.mp3","male-talbiya":"./assets/male-talbiya.9b80ba4b5c7e60b4.mp3","male-entry":"./assets/male-entry.c9ccdc65b036d93f.mp3","male-path":"./assets/male-path.b502f58b1172d81d.mp3","male-cloth":"./assets/male-cloth.6a2066e4e5c4350e.mp3","male-start":"./assets/male-start.a3b08b4ae4d25d5e.mp3","male-tawaf":"./assets/male-tawaf.52e3702037520b87.mp3","male-pace":"./assets/male-pace.dced2a15dc6bbff4.mp3","male-yemen":"./assets/male-yemen.b77f7365f2047030.mp3","male-next":"./assets/male-next.aee02c2ea66df136.mp3","male-four":"./assets/male-four.6c1b06f710ce5e8d.mp3","male-cover":"./assets/male-cover.243869bfda11f05a.mp3","male-maqam":"./assets/male-maqam.cdc7e3d7d56a81c0.mp3","male-pray":"./assets/male-pray.e7bcf663fdd3a944.mp3","male-water":"./assets/male-water.48b2d21e308364c2.mp3","male-safa":"./assets/male-safa.d2ca03213f3feeea.mp3","male-hill":"./assets/male-hill.1c5e1c0cacc23b15.mp3","male-sai":"./assets/male-sai.2f47bfc31e42521a.mp3","male-green":"./assets/male-green.93f7df4d5962b6a8.mp3","male-turn":"./assets/male-turn.acc81223a1e7d314.mp3","male-last":"./assets/male-last.5ffd779bdd6db08c.mp3","male-hair":"./assets/male-hair.1471bd3e132787cb.mp3","male-finish":"./assets/male-finish.b2a995039279543b.mp3","male-grozny":"./assets/male-grozny.d625899a296324cb.mp3","male-checkin":"./assets/male-checkin.ad1e4c175cb465d1.mp3","male-flight":"./assets/male-flight.e4e7f726f9a0fb95.mp3","male-dubai":"./assets/male-dubai.158fee8e4d5813c2.mp3","male-bus":"./assets/male-bus.10e3f198abeae5e8.mp3","male-hotel":"./assets/male-hotel.845a00e35c839949.mp3","male-medina":"./assets/male-medina.f3444a2edc579911.mp3","male-visit":"./assets/male-visit.7992c4fb0b16c470.mp3","male-izar":"./assets/male-izar.d77602088315dce2.mp3","male-rida":"./assets/male-rida.31b2958fd9695b81.mp3","male-ready":"./assets/male-ready.bf80b3d5db233fd4.mp3","male-highway":"./assets/male-highway.aa2dfd97725a4710.mp3","male-makkah":"./assets/male-makkah.5aedf1da5b63613e.mp3","male-checkout":"./assets/male-checkout.092b8fac9e9f81e3.mp3","male-backbus":"./assets/male-backbus.9ba5e5ccae2243f2.mp3","male-return":"./assets/male-return.1a3ce2821295f386.mp3","male-homecoming":"./assets/male-homecoming.367d8dde69512327.mp3","male-wudu":"./assets/male-wudu.21653c3c3d076792.mp3","male-fajr":"./assets/male-fajr.c5c6c3acd44a41bc.mp3","male-quranDawn":"./assets/male-quranDawn.9be5022526fb2a9d.mp3","male-dawn":"./assets/male-dawn.53659d9ff6ee2dd9.mp3","male-dhuhr":"./assets/male-dhuhr.3531795594e61167.mp3","male-asr":"./assets/male-asr.97b1af3778e8fc49.mp3","male-quran":"./assets/male-quran.2b9db8505ea32187.mp3","male-evening":"./assets/male-evening.a5a9eab91a3f6ec3.mp3","male-maghrib":"./assets/male-maghrib.ef24f00c2d924b99.mp3","male-isha":"./assets/male-isha.eb5cae771b74036a.mp3","male-night":"./assets/male-night.599a306403f6637c.mp3","male-arafatBase":"./assets/male-arafatBase.99f801bcbfef20b5.mp3","male-arafatTrail":"./assets/male-arafatTrail.4526416923ad0e17.mp3","male-arafatPlain":"./assets/male-arafatPlain.a5fd11cb5e91afc5.mp3","male-arafatTop":"./assets/male-arafatTop.8175dd7923c0b416.mp3","male-arafatDusk":"./assets/male-arafatDusk.189af689d2dbc55e.mp3","male-abraj":"./assets/male-abraj.1391277265d4100d.mp3","male-janaza":"./assets/male-janaza.76a621b264715450.mp3","male-introFull":"./assets/male-introFull.ae94891716b615c2.mp3","male-introMedina":"./assets/male-introMedina.7eb315d8f50d244f.mp3","male-introMecca":"./assets/male-introMecca.e8e0cdff48182507.mp3","male-introIhram":"./assets/male-introIhram.303b509c6444d3b6.mp3","male-sayTakbir":"./assets/male-sayTakbir.6626cbf316143201.mp3","male-sayMaqam":"./assets/male-sayMaqam.a720290a05b06385.mp3","male-sayWater":"./assets/male-sayWater.79bb90df50420c15.mp3","male-sayHill":"./assets/male-sayHill.7ba85489a4f99051.mp3","male-sayExit":"./assets/male-sayExit.31f8c0be4a77c6fd.mp3","male-sayReading":"./assets/male-sayReading.03c5bbfa7d99f3e3.mp3","male-sayPrayer":"./assets/male-sayPrayer.cbaf434b48d3528d.mp3","male-sayArafat":"./assets/male-sayArafat.f44e820498cf34fe.mp3","female-prepare":"./assets/female-prepare.70ece967ae4f07eb.mp3","female-miqat":"./assets/female-miqat.49384a66cc26488c.mp3","female-talbiya":"./assets/female-talbiya.e2562496da2d632f.mp3","female-entry":"./assets/female-entry.fc04bcf247e06d98.mp3","female-path":"./assets/female-path.e16df47f1ead818b.mp3","female-cloth":"./assets/female-cloth.4cec2920b3c14724.mp3","female-start":"./assets/female-start.cb97a27d91b27807.mp3","female-tawaf":"./assets/female-tawaf.f4cb8ea929d4e1e6.mp3","female-pace":"./assets/female-pace.bed9d86237c5dd57.mp3","female-yemen":"./assets/female-yemen.0c11930ee1b0f9ee.mp3","female-next":"./assets/female-next.fd9508504db23e1c.mp3","female-four":"./assets/female-four.2ecd9d218dac20dd.mp3","female-cover":"./assets/female-cover.ab781c8ea7f4d23c.mp3","female-maqam":"./assets/female-maqam.cc8a1e67ff709f52.mp3","female-pray":"./assets/female-pray.5c1e56c1aa4defdd.mp3","female-water":"./assets/female-water.3440f9cc0998d289.mp3","female-safa":"./assets/female-safa.c9cdef9902198f9b.mp3","female-hill":"./assets/female-hill.0e175bd8016e1b5d.mp3","female-sai":"./assets/female-sai.b87360f55da9edac.mp3","female-green":"./assets/female-green.fb1f923a36976f15.mp3","female-turn":"./assets/female-turn.637522c127f626a0.mp3","female-last":"./assets/female-last.04f1f784dd407cc1.mp3","female-hair":"./assets/female-hair.cf15ababe29cd027.mp3","female-finish":"./assets/female-finish.97c566d36d66325d.mp3","female-grozny":"./assets/female-grozny.054e5a3fb1d57b76.mp3","female-checkin":"./assets/female-checkin.187743392f68fbaa.mp3","female-flight":"./assets/female-flight.352958c4148180f0.mp3","female-dubai":"./assets/female-dubai.da8c4adeb5b2527c.mp3","female-bus":"./assets/female-bus.9cc65ae2f7019845.mp3","female-hotel":"./assets/female-hotel.6e695fa031135d86.mp3","female-medina":"./assets/female-medina.3d4a2402f35f8268.mp3","female-visit":"./assets/female-visit.15ed42fd3ca92c21.mp3","female-female":"./assets/female-female.3f1cdd57ccb82b2c.mp3","female-highway":"./assets/female-highway.9e648232ed92e411.mp3","female-makkah":"./assets/female-makkah.5b13fbb7fcc40577.mp3","female-checkout":"./assets/female-checkout.51af44107ac3c704.mp3","female-backbus":"./assets/female-backbus.591d8a03e7fd337f.mp3","female-return":"./assets/female-return.58098c05a637d590.mp3","female-homecoming":"./assets/female-homecoming.2ccaedb79abe0622.mp3","female-wudu":"./assets/female-wudu.fb9c77889fe87d74.mp3","female-fajr":"./assets/female-fajr.604101f6c2fa8c26.mp3","female-quranDawn":"./assets/female-quranDawn.7815fa9907ee43d2.mp3","female-dawn":"./assets/female-dawn.98869f6c608d83ca.mp3","female-dhuhr":"./assets/female-dhuhr.7345f442f42e5c4a.mp3","female-asr":"./assets/female-asr.e0cb02d73f370995.mp3","female-quran":"./assets/female-quran.9f85009f340161db.mp3","female-evening":"./assets/female-evening.2917265eec3a56ff.mp3","female-maghrib":"./assets/female-maghrib.daafbb10eea93dfb.mp3","female-isha":"./assets/female-isha.9b17971948c2b176.mp3","female-night":"./assets/female-night.8ae57681869e6d6b.mp3","female-arafatBase":"./assets/female-arafatBase.0d216670d5f7aa0f.mp3","female-arafatTrail":"./assets/female-arafatTrail.128bf584bb6a3cba.mp3","female-arafatPlain":"./assets/female-arafatPlain.d16f384fbb4a9202.mp3","female-arafatTop":"./assets/female-arafatTop.117cc94ce0b0529b.mp3","female-arafatDusk":"./assets/female-arafatDusk.8f547d86b6f2f200.mp3","female-abraj":"./assets/female-abraj.41cd8ac3b87daa33.mp3","female-janaza":"./assets/female-janaza.0268336f4ff59169.mp3","female-introFull":"./assets/female-introFull.30f770a9e370ad98.mp3","female-introMedina":"./assets/female-introMedina.f781001ba4577359.mp3","female-introMecca":"./assets/female-introMecca.f25f12c9ad8339da.mp3","female-introIhram":"./assets/female-introIhram.2f3f76992a3a6ecb.mp3","female-sayTakbir":"./assets/female-sayTakbir.f785766a5c7f7034.mp3","female-sayMaqam":"./assets/female-sayMaqam.fe523ad274af2df0.mp3","female-sayWater":"./assets/female-sayWater.87aed80dbde4db30.mp3","female-sayHill":"./assets/female-sayHill.5443d203b95c8dc2.mp3","female-sayExit":"./assets/female-sayExit.866c9cc7605b82e4.mp3","female-sayReading":"./assets/female-sayReading.1003f40830067868.mp3","female-sayPrayer":"./assets/female-sayPrayer.76c2752591ded727.mp3","female-sayArafat":"./assets/female-sayArafat.2be3b168708afaa2.mp3"},"lookup":{"male-prepare":"male-prepare","male-miqat":"male-miqat","male-talbiya":"male-talbiya","male-entry":"male-entry","male-path":"male-path","male-cloth":"male-cloth","male-start":"male-start","male-tawaf":"male-tawaf","male-pace":"male-pace","male-yemen":"male-yemen","male-next":"male-next","male-four":"male-four","male-cover":"male-cover","male-maqam":"male-maqam","male-pray":"male-pray","male-water":"male-water","male-safa":"male-safa","male-hill":"male-hill","male-sai":"male-sai","male-green":"male-green","male-turn":"male-turn","male-last":"male-last","male-hair":"male-hair","male-finish":"male-finish","male-grozny":"male-grozny","male-checkin":"male-checkin","male-flight":"male-flight","male-dubai":"male-dubai","male-bus":"male-bus","male-hotel":"male-hotel","male-medina":"male-medina","male-visit":"male-visit","male-izar":"male-izar","male-rida":"male-rida","male-ready":"male-ready","male-highway":"male-highway","male-makkah":"male-makkah","male-checkout":"male-checkout","male-backbus":"male-backbus","male-return":"male-return","male-homecoming":"male-homecoming","male-wudu":"male-wudu","male-fajr":"male-fajr","male-quranDawn":"male-quranDawn","male-dawn":"male-dawn","male-dhuhr":"male-dhuhr","male-asr":"male-asr","male-quran":"male-quran","male-evening":"male-evening","male-maghrib":"male-maghrib","male-isha":"male-isha","male-night":"male-night","male-arafatBase":"male-arafatBase","male-arafatTrail":"male-arafatTrail","male-arafatPlain":"male-arafatPlain","male-arafatTop":"male-arafatTop","male-arafatDusk":"male-arafatDusk","male-abraj":"male-abraj","male-janaza":"male-janaza","male-introFull":"male-introFull","male-introMedina":"male-introMedina","male-introMecca":"male-introMecca","male-introIhram":"male-introIhram","male-sayTakbir":"male-sayTakbir","male-sayMaqam":"male-sayMaqam","male-sayWater":"male-sayWater","male-sayHill":"male-sayHill","male-sayExit":"male-sayExit","male-sayReading":"male-sayReading","male-sayPrayer":"male-sayPrayer","male-sayArafat":"male-sayArafat","male-welcome":"male-grozny","female-prepare":"female-prepare","female-miqat":"female-miqat","female-talbiya":"female-talbiya","female-entry":"female-entry","female-path":"female-path","female-cloth":"female-cloth","female-start":"female-start","female-tawaf":"female-tawaf","female-pace":"female-pace","female-yemen":"female-yemen","female-next":"female-next","female-four":"female-four","female-cover":"female-cover","female-maqam":"female-maqam","female-pray":"female-pray","female-water":"female-water","female-safa":"female-safa","female-hill":"female-hill","female-sai":"female-sai","female-green":"female-green","female-turn":"female-turn","female-last":"female-last","female-hair":"female-hair","female-finish":"female-finish","female-grozny":"female-grozny","female-checkin":"female-checkin","female-flight":"female-flight","female-dubai":"female-dubai","female-bus":"female-bus","female-hotel":"female-hotel","female-medina":"female-medina","female-visit":"female-visit","female-female":"female-female","female-highway":"female-highway","female-makkah":"female-makkah","female-checkout":"female-checkout","female-backbus":"female-backbus","female-return":"female-return","female-homecoming":"female-homecoming","female-wudu":"female-wudu","female-fajr":"female-fajr","female-quranDawn":"female-quranDawn","female-dawn":"female-dawn","female-dhuhr":"female-dhuhr","female-asr":"female-asr","female-quran":"female-quran","female-evening":"female-evening","female-maghrib":"female-maghrib","female-isha":"female-isha","female-night":"female-night","female-arafatBase":"female-arafatBase","female-arafatTrail":"female-arafatTrail","female-arafatPlain":"female-arafatPlain","female-arafatTop":"female-arafatTop","female-arafatDusk":"female-arafatDusk","female-abraj":"female-abraj","female-janaza":"female-janaza","female-introFull":"female-introFull","female-introMedina":"female-introMedina","female-introMecca":"female-introMecca","female-introIhram":"female-introIhram","female-sayTakbir":"female-sayTakbir","female-sayMaqam":"female-sayMaqam","female-sayWater":"female-sayWater","female-sayHill":"female-sayHill","female-sayExit":"female-sayExit","female-sayReading":"female-sayReading","female-sayPrayer":"female-sayPrayer","female-sayArafat":"female-sayArafat","female-welcome":"female-grozny"},"sources":{"male-prepare":"Звукограм","male-miqat":"Звукограм","male-talbiya":"Звукограм","male-entry":"Звукограм","male-path":"Звукограм","male-cloth":"Звукограм","male-start":"Звукограм","male-tawaf":"Звукограм","male-pace":"Звукограм","male-yemen":"Звукограм","male-next":"Звукограм","male-four":"Звукограм","male-cover":"Звукограм","male-maqam":"Звукограм","male-pray":"Звукограм","male-water":"Звукограм","male-safa":"Звукограм","male-hill":"Звукограм","male-sai":"Звукограм","male-green":"Звукограм","male-turn":"Звукограм","male-last":"Звукограм","male-hair":"Звукограм","male-finish":"Звукограм","male-grozny":"Звукограм","male-checkin":"Звукограм","male-flight":"Звукограм","male-dubai":"Звукограм","male-bus":"Звукограм","male-hotel":"Звукограм","male-medina":"Звукограм","male-visit":"Звукограм","male-izar":"Звукограм","male-rida":"Звукограм","male-ready":"Звукограм","male-highway":"Звукограм","male-makkah":"Звукограм","male-checkout":"Звукограм","male-backbus":"Звукограм","male-return":"Звукограм","male-homecoming":"Звукограм","male-wudu":"Звукограм","male-fajr":"Звукограм","male-quranDawn":"Звукограм","male-dawn":"Звукограм","male-dhuhr":"Звукограм","male-asr":"Звукограм","male-quran":"Звукограм","male-evening":"Звукограм","male-maghrib":"Звукограм","male-isha":"Звукограм","male-night":"Звукограм","male-arafatBase":"Звукограм","male-arafatTrail":"Звукограм","male-arafatPlain":"Звукограм","male-arafatTop":"Звукограм","male-arafatDusk":"Звукограм","male-abraj":"Звукограм","male-janaza":"Звукограм","male-introFull":"Звукограм","male-introMedina":"Звукограм","male-introMecca":"Звукограм","male-introIhram":"Звукограм","male-sayTakbir":"Звукограм","male-sayMaqam":"Звукограм","male-sayWater":"Звукограм","male-sayHill":"Звукограм","male-sayExit":"Звукограм","male-sayReading":"Звукограм","male-sayPrayer":"Звукограм","male-sayArafat":"Звукограм","female-prepare":"Звукограм","female-miqat":"Звукограм","female-talbiya":"Звукограм","female-entry":"Звукограм","female-path":"Звукограм","female-cloth":"Звукограм","female-start":"Звукограм","female-tawaf":"Звукограм","female-pace":"Звукограм","female-yemen":"Звукограм","female-next":"Звукограм","female-four":"Звукограм","female-cover":"Звукограм","female-maqam":"Звукограм","female-pray":"Звукограм","female-water":"Звукограм","female-safa":"Звукограм","female-hill":"Звукограм","female-sai":"Звукограм","female-green":"Звукограм","female-turn":"Звукограм","female-last":"Звукограм","female-hair":"Звукограм","female-finish":"Звукограм","female-grozny":"Звукограм","female-checkin":"Звукограм","female-flight":"Звукограм","female-dubai":"Звукограм","female-bus":"Звукограм","female-hotel":"Звукограм","female-medina":"Звукограм","female-visit":"Звукограм","female-female":"Звукограм","female-highway":"Звукограм","female-makkah":"Звукограм","female-checkout":"Звукограм","female-backbus":"Звукограм","female-return":"Звукограм","female-homecoming":"Звукограм","female-wudu":"Звукограм","female-fajr":"Звукограм","female-quranDawn":"Звукограм","female-dawn":"Звукограм","female-dhuhr":"Звукограм","female-asr":"Звукограм","female-quran":"Звукограм","female-evening":"Звукограм","female-maghrib":"Звукограм","female-isha":"Звукограм","female-night":"Звукограм","female-arafatBase":"Звукограм","female-arafatTrail":"Звукограм","female-arafatPlain":"Звукограм","female-arafatTop":"Звукограм","female-arafatDusk":"Звукограм","female-abraj":"Звукограм","female-janaza":"Звукограм","female-introFull":"Звукограм","female-introMedina":"Звукограм","female-introMecca":"Звукограм","female-introIhram":"Звукограм","female-sayTakbir":"Звукограм","female-sayMaqam":"Звукограм","female-sayWater":"Звукограм","female-sayHill":"Звукограм","female-sayExit":"Звукограм","female-sayReading":"Звукограм","female-sayPrayer":"Звукограм","female-sayArafat":"Звукограм"},"arabic":{"accept":{"end":2872.601,"name":"Мишари Рашид аль-Афаси","notes":"Фрагмент аята 2:127, 2861.473–2872.601 с. Хафс от Асыма. MP3Quran.net.","sha256":"08a7660960672afdb8de261e0476ba6a6f85475b96b3370271d373f5e0d0920c","source":"https://www.mp3quran.net/eng/afs","start":2861.473,"text":"رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3","file":"./assets/accept.08a7660960672afd.mp3"},"back":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 62.38–69.31 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"46509600f3da0470379b8bc5f9d8b6003f513baada92543bc1e7a0f59ad53865","source":"https://islamhouse.com/ar/audios/263352/","text":"آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ","url":"https://www.hisnmuslim.com/audio/ar/207.mp3","file":"./assets/back.46509600f3da0470.mp3"},"begin":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 16–19.5 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"b4e5c8a31e78b1dfd893180b36644b48f18a1f24208149fac618a0660342ca48","source":"https://islamhouse.com/ar/audios/263352/","text":"أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ","url":"https://www.hisnmuslim.com/audio/ar/236.mp3","file":"./assets/begin.b4e5c8a31e78b1df.mp3"},"bismillah":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"5.810–7.490 с. Отдельное произнесение без заголовка и вводных слов. Сверено на слух и с записью IslamHouse № 006.","sha256":"4f4cfe5ef73c13e6127b0bae3942ffd0cffbadd2a21644b2fff95602ba6443df","source":"https://islamhouse.com/ar/audios/263352/","text":"بِسْمِ اللَّهِ","url":"https://www.hisnmuslim.com/audio/ar/9.mp3","file":"./assets/bismillah.4f4cfe5ef73c13e6.mp3"},"bow":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 5.19–8.14 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Пример одного произнесения. В сборнике указано повторение трижды.","reference":"https://sunnah.com/hisn:33","sha256":"82393cc49d7301bf90355bc98819f981cf65a0a342aff0392024921a6b4e453f","source":"https://islamhouse.com/ar/audios/263352/","text":"سُبْحَانَ رَبِّيَ الْعَظِيمِ","url":"https://www.hisnmuslim.com/audio/ar/33.mp3","file":"./assets/bow.82393cc49d7301bf.mp3"},"entry":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 23.48–27.24 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"3be6717370fe20a27e4cfa5e6db527532df58a14b1f8357307a06b2d2f27f2b4","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ","url":"https://www.hisnmuslim.com/audio/ar/20.mp3","file":"./assets/entry.3be6717370fe20a2.mp3"},"exit":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 11.86–15.41 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"c88ff45a6057838fb8c4a36ed9185e331266706b715c177247f8941e2efe6a8f","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ","url":"https://www.hisnmuslim.com/audio/ar/21.mp3","file":"./assets/exit.c88ff45a6057838f.mp3"},"forgive":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 6.92–11.46 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","reference":"https://sunnah.com/hisn:48","sha256":"a179360235e7297007911a245b926cf5f243c17fd6c6d38943f531beaa5fd3a6","source":"https://islamhouse.com/ar/audios/263352/","text":"رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي","url":"https://www.hisnmuslim.com/audio/ar/48.mp3","file":"./assets/forgive.a179360235e72970.mp3"},"funeral":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Начало мольбы за умершего мужчину, 5.84–9.39 с. Обрезано по паузам, громкость выровнена, фрагмент прослушан.","reference":"https://sunnah.com/muslim:963a","sha256":"d8a36cfbc39c5f3625922d4f14618ad4b22078466755a7970f978e850c35b00b","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ","url":"https://www.hisnmuslim.com/audio/ar/156.mp3","file":"./assets/funeral.d8a36cfbc39c5f36.mp3"},"hill1":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 32.36–42.19 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"a06ff0a89809b341f8f9049f154ac0ceea4910f235e5a33d3829b1b96b679edb","source":"https://islamhouse.com/ar/audios/263352/","text":"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","url":"https://www.hisnmuslim.com/audio/ar/236.mp3","file":"./assets/hill1.a06ff0a89809b341.mp3"},"hill2":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 42.22–52.8 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"ee45cc7aa6501f65a0ffb4edec1bb714e0e4c1994214c34debd387f93025c57c","source":"https://islamhouse.com/ar/audios/263352/","text":"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ","url":"https://www.hisnmuslim.com/audio/ar/236.mp3","file":"./assets/hill2.ee45cc7aa6501f65.mp3"},"maqam":{"end":2794.33,"name":"Мишари Рашид аль-Афаси","notes":"Фрагмент аята 2:125, 2788.054–2794.330 с. Хафс от Асыма. MP3Quran.net.","sha256":"75572437c638124e2a0740ed2408b96445ae13ceb55980b690ccf3334f379b61","source":"https://www.mp3quran.net/eng/afs","start":2788.054,"text":"وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3","file":"./assets/maqam.75572437c638124e.mp3"},"miqat":{"name":"Абдул-Азиз ибн Баз","notes":"Фрагмент 92.88–94.01 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Сайт допускает цитирование с обязательным указанием источника.","sha256":"03b412681a3f64eafcbc3ee46c289663f2d2b04e0b09f19808b51159a9d3be12","source":"https://binbaz.org.sa/fatwas/16127/%D9%85%D8%A7-%D9%8A%D9%81%D8%B9%D9%84-%D9%85%D9%86-%D8%A7%D8%B1%D8%A7%D8%AF-%D8%A7%D9%84%D8%AD%D8%AC-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9","text":"لَبَّيْكَ عُمْرَةً","url":"https://files.zadapps.info/binbaz.org.sa/fatawa/nour_3la_aldarb/nour_768/nour_76815.mp3","file":"./assets/miqat.03b412681a3f64ea.mp3"},"prostrate":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 4.77–8.02 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Пример одного произнесения. В сборнике указано повторение трижды.","reference":"https://sunnah.com/hisn:41","sha256":"46068b069ce3f6b458256690530ebd6b1a751c5f263c63736dc4512f31f9f60b","source":"https://islamhouse.com/ar/audios/263352/","text":"سُبْحَانَ رَبِّيَ الأَعْلَى","url":"https://www.hisnmuslim.com/audio/ar/41.mp3","file":"./assets/prostrate.46068b069ce3f6b4.mp3"},"q-1-1":{"end":12.34,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:1, 6.305–12.340 с. Хафс от Асыма. MP3Quran.net. Только басмала.","sha256":"a57fbad4ec1ac7db8f123da829db0734a47ed382b21fbcaf3ade7ff8416aaa4d","source":"https://www.mp3quran.net/eng/afs","start":6.305,"text":"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-1.a57fbad4ec1ac7db.mp3"},"q-1-2":{"end":17.875,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:2, 12.340–17.875 с. Хафс от Асыма. MP3Quran.net.","sha256":"51497c11f9c31d92add7e4479a08e8005b2fc0fe7056eb070c6987a346c6c756","source":"https://www.mp3quran.net/eng/afs","start":12.34,"text":"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-2.51497c11f9c31d92.mp3"},"q-1-3":{"end":22.437,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:3, 17.875–22.437 с. Хафс от Асыма. MP3Quran.net.","sha256":"b43fd5dcb772d2d2fdb47cd365527b20dea7b0c7f99b310a9d0905c0bed7fef8","source":"https://www.mp3quran.net/eng/afs","start":17.875,"text":"الرَّحْمَٰنِ الرَّحِيمِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-3.b43fd5dcb772d2d2.mp3"},"q-1-4":{"end":26.968,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:4, 22.437–26.968 с. Хафс от Асыма. MP3Quran.net.","sha256":"e4ceeee10a0362f7d406668aabad85456eff53c2e5fa3d59ef38d2ea3e54b2d6","source":"https://www.mp3quran.net/eng/afs","start":22.437,"text":"مَالِكِ يَوْمِ الدِّينِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-4.e4ceeee10a0362f7.mp3"},"q-1-5":{"end":33.62,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:5, 26.968–33.620 с. Хафс от Асыма. MP3Quran.net.","sha256":"47f57e5df269d08f69ab8148d991dba8e2d33ec20985dd319ef86c2482e08ca4","source":"https://www.mp3quran.net/eng/afs","start":26.968,"text":"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-5.47f57e5df269d08f.mp3"},"q-1-6":{"end":39.205,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:6, 33.620–39.205 с. Хафс от Асыма. MP3Quran.net.","sha256":"36e0efa4218cb526eea7cdb03a45ede5352001dc7747ed3e76d6192e072b5b17","source":"https://www.mp3quran.net/eng/afs","start":33.62,"text":"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-6.36e0efa4218cb526.mp3"},"q-1-7":{"end":51.919,"name":"Мишари Рашид аль-Афаси","notes":"Аят 1:7, 39.205–51.919 с. Хафс от Асыма. MP3Quran.net.","sha256":"468c2d842f20e143c27b1afb83e12d0b5e4454cd98249f36329744b7802c4e93","source":"https://www.mp3quran.net/eng/afs","start":39.205,"text":"صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3","file":"./assets/q-1-7.468c2d842f20e143.mp3"},"q-109-1":{"end":14.923,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:1, 7.012–14.923 с. Хафс от Асыма. MP3Quran.net. Начинается с «قُلْ», без предшествующей басмалы.","sha256":"1843bc14955a19b3c135aa9390d09ae508310791282140407443c55d745b89e6","source":"https://www.mp3quran.net/eng/afs","start":7.012,"text":"قُلْ يَا أَيُّهَا الْكَافِرُونَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-1.1843bc14955a19b3.mp3"},"q-109-2":{"end":22.803,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:2, 14.923–22.803 с. Хафс от Асыма. MP3Quran.net.","sha256":"1bea5d2a9297813878ea716e58c546f8b547f2f5596535d8d008f71d56bb891c","source":"https://www.mp3quran.net/eng/afs","start":14.923,"text":"لَا أَعْبُدُ مَا تَعْبُدُونَ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-2.1bea5d2a92978138.mp3"},"q-109-3":{"end":31.449,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:3, 22.803–31.449 с. Хафс от Асыма. MP3Quran.net.","sha256":"e6ffd28a1e228e40588a58f65b86ccfb61a1aa35e0f18ff987b9955c51eb5a88","source":"https://www.mp3quran.net/eng/afs","start":22.803,"text":"وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-3.e6ffd28a1e228e40.mp3"},"q-109-4":{"end":38.484,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:4, 31.449–38.484 с. Хафс от Асыма. MP3Quran.net.","sha256":"dbda29ff7da336fc7e301d2106906b162d58e08452220014b0006e2e7b4d71b0","source":"https://www.mp3quran.net/eng/afs","start":31.449,"text":"وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-4.dbda29ff7da336fc.mp3"},"q-109-5":{"end":47.32,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:5, 38.484–47.320 с. Хафс от Асыма. MP3Quran.net.","sha256":"ca3969eb4177fc78c2e686dc1b25ba45f201d86ad5d5c3632650a3103d443a8f","source":"https://www.mp3quran.net/eng/afs","start":38.484,"text":"وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-5.ca3969eb4177fc78.mp3"},"q-109-6":{"end":53.379,"name":"Мишари Рашид аль-Афаси","notes":"Аят 109:6, 47.320–53.379 с. Хафс от Асыма. MP3Quran.net.","sha256":"f5c33fe36634c3f920d3435bf65462a0514b5d8fcf37c4c270bbd115c7b2237a","source":"https://www.mp3quran.net/eng/afs","start":47.32,"text":"لَكُمْ دِينُكُمْ وَلِيَ دِينِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/109.mp3","file":"./assets/q-109-6.f5c33fe36634c3f9.mp3"},"q-112-1":{"end":10.24,"name":"Мишари Рашид аль-Афаси","notes":"Аят 112:1, 7.106–10.240 с. Хафс от Асыма. MP3Quran.net. Начинается с «قُلْ», без предшествующей басмалы.","sha256":"cd812bf7006aa656dbd71abdbc722c978d2bfdb93f47472584a3b592d41e223b","source":"https://www.mp3quran.net/eng/afs","start":7.106,"text":"قُلْ هُوَ اللَّهُ أَحَدٌ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/112.mp3","file":"./assets/q-112-1.cd812bf7006aa656.mp3"},"q-112-2":{"end":12.912,"name":"Мишари Рашид аль-Афаси","notes":"Аят 112:2, 10.240–12.912 с. Хафс от Асыма. MP3Quran.net.","sha256":"d2a14b8decd353a6c08d4165242cc5f38ec4de91faa3f93e7b88e63ee59ab3da","source":"https://www.mp3quran.net/eng/afs","start":10.24,"text":"اللَّهُ الصَّمَدُ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/112.mp3","file":"./assets/q-112-2.d2a14b8decd353a6.mp3"},"q-112-3":{"end":16.004,"name":"Мишари Рашид аль-Афаси","notes":"Аят 112:3, 12.912–16.004 с. Хафс от Асыма. MP3Quran.net.","sha256":"756085604331c950b05e4bfc93cb565aa2016a57a218c02776640a0ea5a14aee","source":"https://www.mp3quran.net/eng/afs","start":12.912,"text":"لَمْ يَلِدْ وَلَمْ يُولَدْ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/112.mp3","file":"./assets/q-112-3.756085604331c950.mp3"},"q-112-4":{"end":20.58,"name":"Мишари Рашид аль-Афаси","notes":"Аят 112:4, 16.004–20.580 с. Хафс от Асыма. MP3Quran.net.","sha256":"19d456cc982c06b1f563d4d50d09d258be53c55da588d8dd5d4db0a55971c2bb","source":"https://www.mp3quran.net/eng/afs","start":16.004,"text":"وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/112.mp3","file":"./assets/q-112-4.19d456cc982c06b1.mp3"},"rise":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 0.16–3.03 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Первая часть формулы после выпрямления.","reference":"https://sunnah.com/hisn:39","sha256":"f7b8e046c9d2a36348acc14ac847b47884bdf2b8ba4c230c70f08538d250473f","source":"https://islamhouse.com/ar/audios/263352/","text":"رَبَّنَا وَلَكَ الْحَمْدُ","url":"https://www.hisnmuslim.com/audio/ar/39.mp3","file":"./assets/rise.f7b8e046c9d2a363.mp3"},"road":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 33.07–38.86 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"67fa5b46c05869ab782c3ecf67f3a00294c847ad6f7e84e97ff1a7393d153132","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ","url":"https://www.hisnmuslim.com/audio/ar/207.mp3","file":"./assets/road.67fa5b46c05869ab.mp3"},"safa":{"end":3610.507,"name":"Мишари Рашид аль-Афаси","notes":"Фрагмент аята 2:158, 3601.950–3610.507 с. Хафс от Асыма. MP3Quran.net.","sha256":"fba62fa1c9cb10f1f68d78037527276578ad3f5c2f0c1c78b506584ad8010e9a","source":"https://www.mp3quran.net/eng/afs","start":3601.95,"text":"إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3","file":"./assets/safa.fba62fa1c9cb10f1.mp3"},"salam":{"name":"Абдул-Азиз ибн Баз","notes":"66.185–68.091 с. Второе произнесение в ответе № 17208, границы по паузам и тексту публикации. Сверено на слух. Сайт разрешает мусульманам передачу материала с указанием источника.","sha256":"64f4df4c9499ec93efa885ed7a03f7e43f02587731343c2b3ae96775ef952d05","source":"https://binbaz.org.sa/fatwas/17208/%D9%86%D8%B5%D9%8A%D8%AD%D8%A9-%D9%84%D9%85%D9%86-%D9%8A%D9%82%D9%88%D9%84-%D8%A7%D8%B4%D9%87%D8%AF-%D8%A7%D9%86-%D9%85%D8%AD%D9%85%D8%AF%D8%A7-%D9%8A%D8%A7-%D8%B1%D8%B3%D9%88%D9%84-%D8%A7%D9%84%D9%84%D9%87","text":"السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ","url":"https://files.zadapps.info/binbaz.org.sa/fatawa/nour_3la_aldarb/nour_854/nour_85401.mp3","file":"./assets/salam.64f4df4c9499ec93.mp3"},"salawat":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 9.26–37.32 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","reference":"https://sunnah.com/hisn:53","sha256":"ffcf91bda2656d71815b26d00ddfab142e59fc07d72c8f199cca4941c6cb667a","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ","url":"https://www.hisnmuslim.com/audio/ar/53.mp3","file":"./assets/salawat.ffcf91bda2656d71.mp3"},"takbir":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"0.000–1.930 с. Полностью, одна фраза. Сверено на слух и с записью IslamHouse № 123 с 9,42 с.","sha256":"dcc9f59f9213a77c226dd659cbdf23c12b23ce1b674d2a067d31d8ae2810d86c","source":"https://islamhouse.com/ar/audios/263352/","text":"اللَّهُ أَكْبَرُ","url":"https://www.hisnmuslim.com/audio/ar/241.mp3","file":"./assets/takbir.dcc9f59f9213a77c.mp3"},"talbiya":{"name":"Сулейман аш-Шувайхи · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 4.25–16.185 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","sha256":"9ee6a45e52312c9c3c384b3f0ee1a0b1f4064c1c683ba820d83e91979007940d","source":"https://islamhouse.com/ar/audios/2799103/","text":"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ","url":"https://d1.islamhouse.com/data/ar/ih_sounds/chain_01/Hisn_Almuslim/Hisn_Almuslim_AlShwehi/ar_116_Hisn_Almuslim_Alshwehi.mp3","file":"./assets/talbiya.9ee6a45e52312c9c.mp3"},"tashahhud":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"Фрагмент 6.945–33.32 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух.","reference":"https://sunnah.com/hisn:52","sha256":"3e2c1b5d75aef7383b357c4f2309512e26a84e220c66cccbe3763c110471b574","source":"https://islamhouse.com/ar/audios/263352/","text":"التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ","url":"https://www.hisnmuslim.com/audio/ar/52.mp3","file":"./assets/tashahhud.3e2c1b5d75aef738.mp3"},"taslim":{"name":"Абдул-Азиз ибн Баз","notes":"Фрагмент 21.43–23.75 с. Отделён по паузам, громкость выровнена. Текст и границы сверены на слух. Сайт допускает цитирование с обязательным указанием источника.","sha256":"03bde64b9f51c32ddf779d7491c4d6920a8e2402522b3f19097e97b003b7e95a","source":"https://binbaz.org.sa/fatwas/16794/%D8%B5%D9%81%D8%A9-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85-%D9%81%D9%8A-%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9","text":"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ","url":"https://files.zadapps.info/binbaz.org.sa/fatawa/nour_3la_aldarb/nour_597/59716.mp3","file":"./assets/taslim.03bde64b9f51c32d.mp3"},"water":{"name":"Хамад ад-Дурайхим · «Крепость мусульманина», IslamHouse","notes":"26.545–28.280 с. Одно из трёх отдельных произнесений хвалы в молитве при посадке в транспорт. Сверено на слух и с записью IslamHouse № 096.","sha256":"060ef266568d2ffb9fa0bfa2a852f5295fabed90a9717d42ca0e2d50251f513a","source":"https://islamhouse.com/ar/audios/263352/","text":"الْحَمْدُ لِلَّهِ","url":"https://www.hisnmuslim.com/audio/ar/206.mp3","file":"./assets/water.060ef266568d2ffb.mp3"},"yemen":{"end":4774.585,"name":"Мишари Рашид аль-Афаси","notes":"Фрагмент аята 2:201, 4761.237–4774.585 с. Хафс от Асыма. MP3Quran.net.","sha256":"0d5347c23b94364cc39d3645889ba00c28832db119d557766f8a58bedacc2205","source":"https://www.mp3quran.net/eng/afs","start":4761.237,"text":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3","file":"./assets/yemen.0d5347c23b94364c.mp3"}},"external":true}</script>
 <script type="application/json" id="site">{
  "spawn": [
   -17,
@@ -14027,7 +15056,7 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.8b2f9921d932bee2.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.8b317d9fcf0b9b82.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
