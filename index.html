@@ -422,18 +422,12 @@ body:not(.travelling) #lookHelp{top:calc(var(--margin) + 117px);left:var(--margi
 #medinaStarts #startWalk{flex:1.16}
 #medinaStarts button:hover{background:#1b4441}
 #medinaStarts svg{width:18px;height:18px}
-#joy svg,#joyHint{display:none}
+#joy svg{display:none}
 .inMedina #joy{cursor:grab;
  color:#fff9e6;background:radial-gradient(circle,#132a30a8 0 46%,#0d2429c7 48% 100%);box-shadow:0 6px 20px #0002,inset 0 0 0 4px #ffffff0f;border:1px solid #ffefcf9c}
 .inMedina #joy:active{cursor:grabbing}
 .inMedina #joy svg{display:block;position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
 .inMedina #joy i{width:37%;height:37%;background:var(--sand);box-shadow:0 2px 6px #30291057,inset 0 2px 2px #fff9}
-#walkPace{z-index:5;background:#0d272ded}
-.inMedina:not(.roam) :is(#joy,#walkPace){bottom:var(--guided-bottom,var(--pad-bottom))}
-.inMedina:not(.roam) #joyHint{display:block;position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:20px;padding:4px 11px;font-size:12px;background:#0d2429db}
-.inMedina #joy.held{right:auto;bottom:auto}
-.inMedina #joy.held+#walkPace{bottom:var(--guided-bottom,var(--pad-bottom))}
-@media(pointer:fine){.inMedina #joyHint:after{content:' · WASD'}}
 .inMedina #lookHelp,.inMedina #walkOverview{left:var(--edge);position:fixed;z-index:5;display:flex;align-items:flex-start;flex-direction:column;gap:10px;padding:0;box-shadow:none;background:none;color:white}
 .inMedina #lookHelp{top:auto;bottom:max(5.5vh,env(safe-area-inset-bottom));gap:7px;background:#0c272bec;padding:14px;border:1px solid #fff2;border-radius:21px;box-shadow:0 4px 20px #0002}
 .inMedina #walkPlace{padding:0 5px}
@@ -469,7 +463,6 @@ body:not(.travelling) #lookHelp{top:calc(var(--margin) + 117px);left:var(--margi
  .inMedina #follow:after{display:none}
  .inMedina #follow{font-size:12px;padding:6px 8px}
  .inMedina #walkTitle{max-width:177px}
- .inMedina #joyHint{font-size:11px}
 }
 @media(max-width:360px){#medinaStarts svg{display:none}}
 @media(max-height:600px){
@@ -757,7 +750,6 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
 .inMedina.onFoot #walkNotice{left:50%;bottom:max(140px,24vh)}
 @media(min-width:701px),(orientation:landscape){
  .inMedina:not(.roam) #cue{left:var(--pad-end);max-width:calc(100% - var(--pad-end) - var(--edge))}
- .inMedina:not(.roam) #joyHint{top:auto;bottom:calc(100% + 6px)}
 }
 @media(orientation:landscape) and (max-height:600px){
  body:not(.travelling) #task.hasStick:not(.folded){
@@ -794,7 +786,6 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
  .inMedina.studying #jnext{padding-inline:5px}
 }
 @media(orientation:portrait),(max-width:770px){
- .reading:not(.roam):has(#bookView[aria-pressed=true]) :is(#joy,#walkPace):not(:active,:focus-within){opacity:.15}
 }
 
 /* Short visits can be opened from home or while a lesson is paused. */
@@ -809,7 +800,7 @@ body:not(.intro) #rotateHint,body:not(.travelling) #rotateHint{display:none}
  #opening #shortcuts #visitLinks button{font-size:clamp(10px,1.72vw,12px);padding-inline:0}
  #visitLinks svg{display:none}
 }
-body.visiting :is(#opening,#film,#tourTools,#vignette,#joy,#lookHelp,#walkOverview,#walkPace,#bookActions,#walkNotice,#lift,#rotateHint),
+body.visiting :is(#opening,#film,#tourTools,#vignette,#joy,#lookHelp,#walkOverview,#bookActions,#walkNotice,#lift,#rotateHint),
 body.visiting #ritual>:not(#scene){display:none!important}
 body.visiting[data-visit=clock] #ritual,body.visiting[data-visit=clock] #scene,
 body.visiting[data-visit=arafat] #journey{display:block!important}
@@ -875,7 +866,7 @@ body.visiting[data-visit=clock] #journey,body.visiting[data-visit=arafat] #ritua
 }
 
 /* Give the landscape camera a clear view beside the reading card. */
-body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#walkOverview,#walkNotice,#lookHelp,#walkPace,#joy,#lift){visibility:hidden!important}
+body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#walkOverview,#walkNotice,#lookHelp,#joy,#lift){visibility:hidden!important}
 #recital{
  --gap:max(12px,env(safe-area-inset-top));--foot:max(12px,env(safe-area-inset-bottom));
  background:transparent;place-items:center start;padding:var(--gap) 0 var(--foot) max(2vw,env(safe-area-inset-left));
@@ -1224,9 +1215,6 @@ body button.panelGrip,#jbuttons .panelGrip,#rbar .panelGrip,#lookHelp .panelGrip
  #stagePreference,#routeMenu #visitMenu button{font-size:13px}
 }
 /* Both free exploration and the route are available with a fine pointer. */
-.atStop #minimap{display:none}
-.atStop #joyHint{display:block;position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:#0d2429e8;color:#fff4d6;font-size:11px;padding:4px 10px;border-radius:15px;pointer-events:none}
-#joy.held{right:auto;bottom:auto}
 :is(#ritual #stick,body:not(.travelling) #joy){color:#fff9e6;cursor:grab;background:radial-gradient(circle,#132a30a8 0 46%,#0d2429c7 48% 100%);box-shadow:0 6px 20px #0002,inset 0 0 0 4px #ffffff0f;border:1px solid #ffefcf9c}
 #ritual #stick>div,body:not(.travelling) #joy i{background:var(--sand)}
 #stick svg,body:not(.travelling) #joy svg{display:block;position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
@@ -1521,7 +1509,7 @@ body.cityHud #tourTools #nearby{width:auto;padding-inline:8px;font-size:12px}
 #hudOptions #jprev:after{content:'Назад'}
 body:is(.readingCard,.visiting,.speaking) :is(#hudTools,#hudOptions,#cityZoom),
 body.roam :is(#cityZoom,#hudTools,#hudOptions){display:none!important}
-.cityHud #ritual header,.cityFilm :is(#jtitle,#jlocation,#joyHint),.cityHud #joyHint{display:none}
+.cityHud #ritual header,.cityFilm :is(#jtitle,#jlocation){display:none}
 .cityFilm #sceneName{inset:var(--hud-cut) auto auto var(--hud-edge);max-width:43vw;width:auto}
 .cityFilm #sceneName button{pointer-events:auto}
 .cityFilm #cityAction{
@@ -1613,7 +1601,7 @@ body.cityFilm #resetLook{top:calc(var(--hud-cut) + 54px);right:var(--hud-edge)}
  .cityFilm #cityAction #jAuto{font-size:11px;padding:0 6px}
  .cityHud #ritual #mapTab{top:calc(var(--hud-top) + 48px)}
 }
-body:not(.cityFilm) #hudTools :is(#cityCamera,#cityMap),body.cityHud #joyHint{display:none}
+body:not(.cityFilm) #hudTools :is(#cityCamera,#cityMap){display:none}
 #hudOptions #settings:after{content:'Вид'}
 #hudOptions #controls:after{content:'Помощь'}
 #hudOptions #fullTrip:after{content:'На весь экран'}
@@ -1638,7 +1626,6 @@ body.cityHud #ritual #task:not(.folded) #index{gap:2px}
 }
 /* The free-walk controls used to share the header's left corner. */
 body.cityFilm.inMedina #walkOverview,body.cityFilm.inMedina.roam:not(.onFoot) #lookHelp{top:var(--hud-cut);left:var(--hud-edge)}
-body.cityHud.inMedina:not(.roam) #joyHint{display:none}
 @media (orientation:portrait) and (max-width:700px){
  body.cityFilm.inMedina #walkOverview,body.cityFilm.inMedina.roam:not(.onFoot) #lookHelp{top:calc(var(--hud-cut) + 40px)}
 }
@@ -1649,6 +1636,28 @@ body.cityHud.inMedina:not(.roam) #joyHint{display:none}
   max-height:calc(100% - var(--dock-top) - var(--dock-height,108px) - 20px)
  }
 }
+
+#hudOptions #ritualPace{
+ position:static;transform:none;width:auto;height:auto;grid-column:1/-1;
+ grid-template: auto 42px / 1fr 1fr 1fr;align-items:stretch
+}
+#hudOptions #ritualPace::before{content:'Скорость движения';grid-column:1/-1;text-align:center;padding:7px;font-size:12px}
+#hudOptions #paceDown{grid-area:2/1}
+#hudOptions #fast{grid-area:2/2}
+#hudOptions #paceUp{grid-area:2/3}
+@media(min-width:850px){
+ body.cityHud:not(.demo) #tourTools #walkMode{width:auto;padding-inline:8px}
+ body.cityHud:not(.demo) #tourTools #walkMode span{display:inline;font-size:12px}
+}
+
+#walkChoice{
+ margin:auto;width:min(330px,90vw);border:1px solid #fff3;border-radius:20px;
+ padding:20px;background:#082925;color:#fff4df;font:500 16px/1.45 Onest
+}
+#walkChoice::backdrop{background:#071d2970}
+#walkChoice p{margin:0 0 16px}
+#walkChoice button{width:100%;min-height:44px}
+#walkChoice #enterWalk{background:#f9d38c;color:#082925}
 /* The home screen and on-site guide work independently of the 3D viewport. */
 #modes,#modeDialog{
  --forest:#003832;--dark:#061c19;--ivory:#fbf7f0;--accent:#ffda80;
@@ -1832,6 +1841,15 @@ body.cityHud.inMedina:not(.roam) #joyHint{display:none}
 #modeDialog #pwaSlot button{font-size:.94em;background:var(--forest);color:#fff;padding-inline:12px;opacity:1}
 #modeHome{display:none}
 .intro.travelling #modeHome,body.demo #tourTools #modeHome{display:flex;color:#ffe0a2;white-space:nowrap;order:-6}
+.intro.travelling:not(.demo) #tourTools #modeHome{
+ position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));
+ padding:0 14px 0 8px;min-height:44px;background:#0d2429ed;border-radius:15px;
+ font:600 14px Onest;gap:3px;box-shadow:0 2px 9px #0002
+}
+.intro.travelling #rotateHint{left:max(108px,calc(env(safe-area-inset-left) + 99px))}
+.intro.travelling #rotateHint small{left:-90px}
+@media(max-width:350px){.intro.travelling #rotateHint{left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 50px)}
+ .intro.travelling #rotateHint small{left:0}}
 body.demo #tourTools #modeHome{width:auto;padding-inline:6px;gap:0}
 body.demo #tourTools :is(.tripMenu,#hudNext,#nearby,#crowdMode){display:none}
 body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none}
@@ -1841,7 +1859,7 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
 }
 @media (max-width:370px) and (orientation:portrait){
  .intro.travelling #tourTools button{padding-inline:4px}
- .intro.travelling #tourTools #modeHome{padding-inline:1px}
+
 }
 @media (min-width:700px) and (min-height:600px){
  .assist-page{padding-top:32px;padding-bottom:48px}
@@ -2042,7 +2060,7 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
 <button id="fullTrip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
 <button class="tripMenu" aria-label="Список сцен"><i data-icon="list"></i><span id="hudLabel">Маршрут</span><span id="hudCount"></span></button>
 <button id="hudNext" data-icon="right" title="Следующий этап" aria-label="Следующий этап"></button>
-<button id="walkMode" title="Пешком" aria-label="Пешком"><i data-icon="walk"></i><span>Пешком</span></button><button id="flyMode" title="Полёт" aria-label="Полёт"><i data-icon="fly"></i><span>Полёт</span></button>
+<button id="walkMode" title="Свободное управление" aria-label="Свободное управление"><i data-icon="walk"></i><span>Свободно</span></button><button id="flyMode" title="Полёт" aria-label="Полёт"><i data-icon="fly"></i><span>Полёт</span></button>
 <button id="quality" title="Детализация в поездке"></button><button id="volumeTrip" title="Голос"></button>
 </div>
 <div id="hudTools" hidden>
@@ -2050,6 +2068,11 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
  <button id="cityCamera" title="Перейти к камере игрока" aria-label="Перейти к камере игрока" data-icon="camera"></button>
  <button id="hudGear" data-icon="gear" title="Настройки и действия" aria-label="Настройки и действия" aria-expanded="false" aria-controls="hudOptions"></button>
 </div>
+<dialog id="walkChoice" aria-labelledby="walkReason">
+ <p id="walkReason"></p>
+ <button id="enterWalk">Свободное управление</button>
+ <button id="stayGuided">Остаться с гидом</button>
+</dialog>
 <div id="hudOptions" hidden><button id="hudStart">К маршрутам</button></div>
 <div id="cityZoom"><button id="cityPlus" data-icon="plus" aria-label="Приблизить"></button><button id="cityMinus" data-icon="minus" aria-label="Отдалить"></button><button id="cityReset" data-icon="target" aria-label="Исходный вид"></button></div>
 <section id="lookHelp" hidden>
@@ -2072,12 +2095,6 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
 <div id="joy" hidden role="button" aria-label="Идти с помощью джойстика" tabindex="0">
  <i></i>
  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="m44 14 6-5 6 5m30 30 5 6-5 6M44 86l6 5 6-5M14 44l-5 6 5 6"/></svg>
- <span id="joyHint">Идти</span>
-</div>
-<div id="walkPace" class="paceControl" role="group" aria-label="Скорость движения" hidden>
- <button id="walkSpeed" aria-label="Увеличить скорость">+</button>
- <output id="walkRate">×1</output>
- <button id="walkSlower" aria-label="Уменьшить скорость">−</button>
 </div>
 <div id="lift" hidden><button id="rise" aria-label="Подняться">↑</button><button id="sink" aria-label="Опуститься">↓</button></div>
 <section id="bookActions" hidden aria-label="Коран в Медине">
@@ -14010,7 +14027,7 @@ body.demo:not(.cityHud) #tourTools :is(#walkMode,#flyMode,#quality){display:none
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.831c49158871ac32.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.8b2f9921d932bee2.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
