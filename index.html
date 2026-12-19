@@ -1869,23 +1869,49 @@ body.cityFilm.inMedina #walkOverview,body.cityFilm.inMedina.roam:not(.onFoot) #l
 #advanceStep{background:#ffdc95;color:#102624}
 #seeDemo{border:var(--rule);padding:.47em}
 #changeCount{font-size:.84em;text-decoration:underline;text-underline-offset:.22em}
-#modeDialog{width:min(94vw,440px);padding:21px;background:var(--ivory);border:none;border-radius:22px;font-size:17px}
-#modeDialog::backdrop{background:#001b19a6}
-.sheet-top{display:flex;align-items:center;justify-content:space-between}
-#modeClose{min-width:44px}
-#modeDialog h2{font-size:1.56em}
-#modeDialog p{font-size:.9em;margin-top:12px}
-.mode-pick{display:flex;background:#ebece3;padding:4px;gap:4px;border-radius:14px}
+#modeDialog,#pwaHelp{
+ --inset:clamp(14px,4.6vw,23px);
+ width:min(440px,calc(100vw - 24px));max-width:none;max-height:calc(100% - 32px);
+ margin:auto;padding:0 var(--inset) var(--inset);overflow:auto;overscroll-behavior:contain;
+ background:var(--umra-ground);color:var(--umra-text);color-scheme:dark;
+ border:1px solid #efdfb835;border-radius:20px;font:450 16px/1.36 Onest,sans-serif;
+ scrollbar-width:thin;scrollbar-color:#476464 transparent
+}
+#modeDialog::backdrop,#pwaHelp::backdrop{background:#010e10ba}
+.sheet-top{
+ position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;
+ gap:8px;padding:12px 0 10px;background:var(--umra-ground);border-bottom:1px solid #efdfb82e
+}
+#modeClose{min-width:44px;background:#102e31;border-radius:13px;color:var(--umra-gold)}
+#modeDialog button:focus-visible,#pwaHelp button:focus-visible{outline:2px solid var(--umra-gold);outline-offset:-2px}
+#modeDialog h2,#pwaHelp h2{font:400 clamp(24px,7.7vw,32px)/1.2 Prata,Lora,serif;letter-spacing:-.043em;margin:0;overflow-wrap:anywhere}
+#modeDialog h3{font:610 16px/1.25 Onest,sans-serif;letter-spacing:-.022em;margin:18px 0 9px}
+#modeDialog p{color:#c3d2cb;font-size:14px;margin:12px 0 0;line-height:1.43}
+#modeDialog .full-art+p{color:inherit;font-size:16px}
+#offlineInfo+p+p{border-top:1px solid #efdfb82e;padding-top:12px}
+.mode-pick{display:flex;background:#102e31;padding:4px;gap:3px;border-radius:14px}
 .mode-pick button{flex:1;padding:3px;font-size:.9em}
-.mode-pick [aria-pressed=true]{color:white;background:var(--forest)}
+#modeDialog .mode-pick:not(.correct) button{font-size:clamp(13px,3.8vw,15px);line-height:1.22}
+.mode-pick [aria-pressed=true]{color:#102624;background:var(--umra-gold)}
 .mode-pick.profile{margin:0 0 .45em;font-size:.95em;background:#ffffff0b}
 .mode-pick.profile [aria-pressed=true]{color:#102624;background:#ffdfa3}
 #modes .assist-page .lesson-note{background:#153633}
 .mode-pick.correct{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0}
 .mode-pick.correct button{font-size:1.25em}
-.sheet-save{border-radius:13px}
-#modeDialog #pwaSlot{flex-wrap:wrap}
-#modeDialog #pwaSlot button{font-size:.94em;background:var(--forest);color:#fff;padding-inline:12px;opacity:1}
+.sheet-save{border-radius:12px;background:var(--umra-gold)}
+#modeDialog #pwaSlot{flex-wrap:wrap;margin:0;gap:8px}
+#modeDialog #pwaSlot button{
+ flex:1 0 auto;font-size:clamp(13px,3.8vw,15px);gap:5px;background:#102e31;color:var(--umra-gold);
+ border-radius:12px;padding:4px 8px;opacity:1;position:relative;overflow:hidden
+}
+#modeDialog #pwaSlot #pwaInstall{background:var(--umra-gold);color:#102624}
+#modeDialog #pwaSlot[data-phase=ready] #pwaProgress{color:#b4ebd3}
+@media(max-height:650px){
+ #modeDialog h3{margin:13px 0 7px}
+ #modeDialog p{font-size:13px;margin-top:10px}
+ #offlineInfo+p+p{padding-top:10px}
+ .sheet-top{padding:9px 0}
+}
 #modeHome{display:none}
 .intro.travelling #modeHome,body.demo #tourTools #modeHome{display:flex;color:#ffe0a2;white-space:nowrap;order:-6}
 .intro.travelling:not(.demo) #tourTools #modeHome{
@@ -3067,11 +3093,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #opening #pwaProgress:disabled{cursor:default;opacity:1}
 #pwaSlot:is([data-phase=loading],[data-phase=starting]) #pwaProgress:after{content:'';position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,#ffdfa3 var(--pwa-percent),#cfe7dd35 var(--pwa-percent))}
 #opening #pwaSlot[data-phase=error] #pwaProgress{color:#ffdfa3;border-color:#ffdfa386}
-#pwaHelp{background:#fffdf7;color:#183934;width:min(92vw,405px);padding:23px;border:0;border-radius:20px;box-shadow:0 18px 65px #001e286e}
-#pwaHelp::backdrop{background:#02161ebe}
-#pwaHelp h2{font:550 25px/1.12 Lora;margin:0 0 10px}
-#pwaHelp p{font-size:15px;line-height:1.55;font-weight:450;margin:0 0 15px}
-#pwaHelp button{width:100%;background:#124b45;color:#fffaf2;min-height:42px}
+#pwaHelp{width:min(92vw,405px);padding-top:var(--inset)}
+#pwaHelp p{font:450 15px/1.5 Onest,sans-serif;color:#c3d2cb;margin:14px 0 18px}
+#pwaHelp button{width:100%;background:var(--umra-gold);color:#102624;min-height:46px;border-radius:12px}
 @media (max-width:680px){#opening #pwaSlot button{font-size:11px;padding-inline:6px}}
 </style><meta name="robots" content="noindex"></head>
 <body class="intro travelling"><main id="modes" hidden></main><dialog id="modeDialog"></dialog><div id="training" hidden><div id="ritual">
@@ -15198,7 +15222,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.1d6d1460bdd0b16e.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.cc09f18836ff61af.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
