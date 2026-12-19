@@ -199,11 +199,12 @@ body #task.folded{display:flex;align-items:flex-start;gap:4px;padding:6px;border
  #task.hasStick:not(.folded) #legPicker{grid-column:1/-1;grid-row:4;margin:0;padding:1px}
  #task.hasStick:not(.folded) #legPicker button{min-height:31px}
 }
-.sprintCue,.pulling::after{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:20px;background:#082524f5;color:#ffdc97;font:650 12px/1.3 system-ui;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px #0003}
-.sprintCue{display:none;bottom:calc(100% + 6px);align-items:center;gap:8px;padding:4px 8px}
+.sprintCue,:is(#joy,#stick,#visitStick).pulling::after{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);border-radius:18px;background:#082524f5;color:#ffdc97;font:650 12px/1 system-ui;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px #0003}
+.sprintCue{display:none;bottom:calc(100% + 4px);flex-direction:column-reverse;padding:3px;z-index:2}
 .pulling .sprintCue{display:flex}
-.sprintCue strong{background:#ffdc97;color:#102928;text-align:center;border-radius:14px;min-width:44px;padding:3px}
-:is(#joy,#stick,#visitStick).pulling::after{content:'− Медленнее';top:calc(100% + 5px);padding:3px 9px}
+.sprintCue strong{display:grid;place-items:center;width:34px;height:clamp(16px,4vh,23px);border-radius:14px}
+.sprintCue .current{background:#ffdc97;color:#102928}
+:is(#joy,#stick,#visitStick).pulling::after{content:'−';top:calc(100% + 4px);padding:1px 9px;font-size:17px}
 :is(#joy,#stick,#visitStick).sprinting{box-shadow:0 0 0 3px #ffdc94,inset 0 16px 18px #fbc56942}
 :root{--jade:#124b45;--sand:#ffdfa3;--edge:clamp(18px,3.7vw,76px)}
 .travelling #ritual,body:not(.travelling) #journey,.roam #film,.roam #ritual :is(header,#audio,#task,#camera,#minimap,#stick,#ritualPace),body:not(.travelling) :is(#quality,#volumeTrip),#ritual #vr{display:none!important}
@@ -1466,6 +1467,35 @@ body:not(.travelling) #ritual #camera{bottom:var(--bottom,var(--margin));top:aut
  #journey #scenarios [aria-pressed=false] small{display:none}
  #journey #opening #startTrip{min-height:41px}
 }
+
+/* Each word remains a single Arabic shaping run, including vowel marks. */
+#rar span{white-space:nowrap}
+#rar[data-mode] span{
+ color:#113b36;
+ background:linear-gradient(to left,#007b47 var(--spoken,0%),#113b36 var(--spoken,0%));
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+@property --spoken{syntax:'<percentage>';inherits:false;initial-value:0%}
+@media(prefers-reduced-motion:no-preference){
+ #rar[data-mode=speech] span{transition:--spoken .32s linear}
+}
+#rar[data-mode=speech] span.matched{box-shadow:inset 0 -.14em #50cf913d}
+#rar .pending{border-bottom:2px solid #009461}
+#rar .missed{border-bottom:2px dashed #b35a18}
+@media (forced-colors:active){#rar[data-mode] span{-webkit-text-fill-color:currentColor}}
+#rActions #checkVoice{flex:1;background:#daefe5;color:#064435;border:1px solid #19685046;min-height:43px}
+#rActions :is(#record,#checkVoice,#confirmRead){font-size:clamp(12px,1.35vw,14px);padding-inline:4px;min-width:0}
+#rActions #confirmRead:after{display:none}
+#speechPrompt,#speechResult{margin:0 0 8px;padding:8px 10px;background:#dcefe5;color:#103e36;border-radius:12px;font-size:13px;line-height:1.35}
+#recital.checking #rAudio{display:none}
+#recital.checking #checkVoice{flex:1.65;color:white;background:#096147}
+#recital.checking #confirmRead{background:#ffffff8c;color:#154b40}
+@media(max-height:520px),(max-width:380px){
+ #rActions{gap:4px}
+ #rActions :is(#record,#checkVoice,#confirmRead){min-height:37px;font-size:12px}
+ #speechPrompt,#speechResult{font-size:12px;line-height:1.25;padding:6px;margin-bottom:5px}
+}
+#recital:not(:has([data-explaining=true])) #rPrompt{display:none}
 /* A single cockpit for guided journeys in either city. */
 #cityZoom,#cityAction,#hudNext,#hudCount,#tourTools :is(#walkMode,#flyMode) i{display:none}
 .cityHud{
@@ -3352,7 +3382,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div id="rAudio"></div>
 <div id="rCapture" hidden><div id="meterIn"><div id="level"></div></div>
 <audio id="mine" controls hidden></audio><p id="rstatus" aria-live="polite"></p></div>
-<div id="rActions"><button id="record"></button><button id="confirmRead" class="go"></button></div>
+<p id="speechPrompt" hidden>Браузер может отправить голос в службу распознавания. Сверяем арабские слова по порядку. Произношение и таджвид не оцениваются.</p>
+<p id="speechResult" role="status" hidden></p>
+<div id="rActions"><button id="record"></button><button id="checkVoice" type="button">Проверить</button><button id="confirmRead" class="go"></button></div>
 </div></article></div>
 <div id="journeyWait">Готовим путешествие…</div>
 
@@ -15219,7 +15251,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.27b4b238b1403fea.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.d3abd0e1a0abc01a.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
