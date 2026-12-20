@@ -877,7 +877,7 @@ body.readingCard :is(#ritual>:not(canvas),#film,#visit,#tourTools,#vignette,#wal
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  #recital article{
-  background:linear-gradient(128deg,#fbfffde0,#f4faf5b3 70%,#edfaf3c4);
+  background:linear-gradient(128deg,#fbfffdf5,#f4faf5df 70%,#edfaf3e6);
   -webkit-backdrop-filter:saturate(145%) blur(22px);backdrop-filter:saturate(145%) blur(22px)
  }
 }
@@ -1168,9 +1168,10 @@ body button.panelGrip,#jbuttons .panelGrip,#rbar .panelGrip,#lookHelp .panelGrip
 }
 @media(max-height:345px){#stageMark{display:none}}
 @media(max-width:500px){
- .stageActions{flex-direction:column;gap:7px}
- .stageActions button{width:min(100%,236px)}
- #stageSteps{border:0}
+ .stageActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:370px}
+ .stageActions button{min-width:0;font-size:14px;line-height:1.15;gap:6px;padding:7px}
+ .stageActions #stageStart{gap:7px}
+ .stageActions svg{width:17px}
 }
 #routeMenu article{width:min(100%,590px);padding:0;scroll-padding-top:72px}
 #routeMenu article>.line{padding:16px 21px 8px;position:sticky;top:0;z-index:1;background:#fffdf7}
@@ -1469,12 +1470,20 @@ body:not(.travelling) #ritual #camera{bottom:var(--bottom,var(--margin));top:aut
 }
 
 /* Each word remains a single Arabic shaping run, including vowel marks. */
-#rar span{white-space:nowrap}
+#rar span{white-space:nowrap;position:relative}
 #rar[data-mode] span{
  color:#113b36;
- background:linear-gradient(to left,#007b47 var(--spoken,0%),#113b36 var(--spoken,0%));
+ background:linear-gradient(to left,#00804a var(--spoken,0%),#113b36 var(--spoken,0%));
  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent
 }
+#rar .readingNow::before{
+ content:'';position:absolute;inset:-.08em -.09em;border-radius:.23em;background:#18b87125;pointer-events:none
+}
+#rar:is([data-mode=sample],[data-mode=tempo]) span::after{
+ --spoken:inherit;content:'';position:absolute;right:0;bottom:-.08em;width:var(--spoken,0%);height:.09em;border-radius:1em;
+ background:#00845155;pointer-events:none
+}
+#rar:is([data-mode=sample],[data-mode=tempo]) .readingNow::after{background:#008451}
 @property --spoken{syntax:'<percentage>';inherits:false;initial-value:0%}
 @media(prefers-reduced-motion:no-preference){
  #rar[data-mode=speech] span{transition:--spoken .32s linear}
@@ -1686,6 +1695,75 @@ body.cityFilm.inMedina #walkOverview,body.cityFilm.inMedina.roam:not(.onFoot) #l
 #walkChoice p{margin:0 0 16px}
 #walkChoice button{width:100%;min-height:44px}
 #walkChoice #enterWalk{background:#f9d38c;color:#082925}
+
+/* The same primary action stays within thumb reach when the task is moved
+   or folded. Reserve the strip beside it for the camera controls. */
+#ritual:has(> #act){
+ --act-edge:max(var(--pad-left),var(--hud-edge) + var(--unit) + 77px - var(--pad-size)/2);
+ --act-bottom:max(var(--pad-bottom),49px + env(safe-area-inset-bottom))
+}
+#ritual:has(> #act) #stick{bottom:var(--act-bottom)}
+#ritual>#act{
+ position:fixed;right:var(--act-edge);bottom:var(--act-bottom);z-index:5;
+ width:var(--pad-size);height:var(--pad-size);padding:0;border-radius:50%;
+ border:1px solid #fff1c8b3;background:#0b302df2;
+ color:#122f2a;box-shadow:0 5px 16px #041e2738,inset 0 0 0 4px #ffffff0f;
+ touch-action:manipulation
+}
+#ritual>#act::before{
+ content:'';position:absolute;inset:10%;border-radius:50%;
+ background:linear-gradient(160deg,#ffe6af,#f5c56e);
+ box-shadow:inset 0 2px 1px #fff3cc,0 3px 6px #041e2780
+}
+#ritual>#act svg{position:relative;width:38%;height:38%;color:inherit;stroke-width:2.2}
+#ritual>#act[data-symbol=pause] svg{stroke-width:4}
+#ritual>#act span{
+ position:absolute;top:calc(100% - 6px);left:50%;transform:translateX(-50%);
+ width:max-content;max-width:138px;min-width:76px;padding:6px 11px;
+ border:var(--hud-border);border-radius:15px;background:var(--hud);box-shadow:0 3px 10px #041e2733;
+ color:var(--cream);font:650 13px/1.16 Onest,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance
+}
+#ritual>#act:active{transform:scale(.94)}
+#ritual>#act:active::before{background:#eeb752}
+#ritual>#act:focus-visible{outline:3px solid white;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+ body:not(.readingCard,.roam,.travelling):not(:has(#stageIntro[open])) #ritual>#act.prompt::after{
+  content:'';position:absolute;inset:-1px;border-radius:50%;border:3px solid #ffe4a0;
+  animation:actionHint 1.65s ease-out 3;pointer-events:none
+ }
+ @keyframes actionHint{from{transform:scale(.98);opacity:.95}to{transform:scale(1.33);opacity:0}}
+}
+body:is(.roam,.speaking,.intro) #ritual>#act{display:none}
+#ritual #actions:empty{display:none}
+body.cityHud #ritual:has(> #act) #task.folded:has(#counter[hidden]){width:auto}
+body.cityHud #ritual:has(> #act) #task.folded:has(#counter[hidden]) #fold{padding:0 9px;gap:8px}
+body.cityHud #ritual:has(> #act) #task.folded:has(#counter[hidden]) #fold::before{
+ content:'Задание';color:var(--cream);font-size:14px
+}
+body.cityHud #ritual:has(> #act) #task.folded:has(#counter[hidden]) #expanded{display:none}
+body.cityHud #ritual:has(> #act) #task.folded #counter:not([hidden]){margin:0 8px;font-size:13px}
+@media(orientation:landscape),(min-width:701px){
+ .cityHud #ritual:has(> #act) #audio{
+  --right:calc(var(--act-edge) + var(--pad-size)/2 + 77px);
+  --pad-end:calc(var(--pad-left) + var(--pad-size) + 16px)
+ }
+}
+@media(orientation:landscape) and (max-height:600px){
+ body.cityHud #ritual:has(> #act) #task:not(.folded) #title{
+  display:block;grid-area:1/1;align-self:center;margin:0
+ }
+ body.cityHud #ritual:has(> #act) #task:not(.folded){
+  max-height:calc(100% - var(--dock-top) - max(var(--dock-height,108px) + 20px,var(--act-bottom) + var(--pad-size) + 10px))
+ }
+}
+@media(orientation:landscape) and (max-height:450px){
+ body.cityHud:not(.travelling):not(.plan) #ritual.mapOpen:has(> #act) #task:not(.repositioned){
+  top:var(--dock-top);right:calc(var(--drawer) + 46px + env(safe-area-inset-right))
+ }
+}
+@media(orientation:portrait) and (max-width:700px){
+ #ritual:has(> #act){--act-bottom:calc(var(--pad-bottom) + 32px)}
+}
 /* The home screen and on-site guide work independently of the 3D viewport. */
 #modes,#modeDialog{
  --forest:#003832;--dark:#061c19;--ivory:#fbf7f0;--accent:#ffda80;
@@ -3351,8 +3429,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <p id="stageLesson" hidden></p>
   <div id="routeVoice"><button id="introListen"></button><button id="introBack">Сменить маршрут</button></div>
   <div class="stageActions">
-   <button id="stageStart" class="go" autofocus>Начать <i data-icon="arrow"></i></button>
    <button id="stageSteps"><i data-icon="list"></i> Выбрать шаг</button>
+   <button id="stageStart" class="go" autofocus>Начать <i data-icon="arrow"></i></button>
   </div>
  </div>
 </dialog>
@@ -15251,7 +15329,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.cfe089463ce1ec2c.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.eebe1d307e579829.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
