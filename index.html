@@ -206,6 +206,20 @@ body #task.folded{display:flex;align-items:flex-start;gap:4px;padding:6px;border
 .sprintCue .current{background:#ffdc97;color:#102928}
 :is(#joy,#stick,#visitStick).pulling::after{content:'−';top:calc(100% + 4px);padding:1px 9px;font-size:17px}
 :is(#joy,#stick,#visitStick).sprinting{box-shadow:0 0 0 3px #ffdc94,inset 0 16px 18px #fbc56942}
+#masaaLevels{
+ position:fixed;z-index:5;top:var(--hud-cut,calc(var(--margin) + 60px));left:var(--hud-edge,var(--margin));
+ display:flex;align-items:center;justify-content:center;gap:7px;min-height:var(--unit,40px);padding:0 12px;
+ border:var(--hud-border,1px solid #fff3cb5c);border-radius:13px;
+ background:var(--hud,#082925f2);color:var(--cream,#fff2d6);box-shadow:0 3px 14px #06120d22;
+ font-size:13px;font-weight:625;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+#masaaLevels svg{width:15px;height:15px;color:var(--sand,#f9d38c)}
+#masaaLevels:focus-within{outline:2px solid #f9d38c;outline-offset:2px}
+#masaaLevel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;touch-action:manipulation}
+body:is(.plan,.speaking,.visiting,.intro,.readingCard,.travelling) #masaaLevels{display:none}
+@media(orientation:portrait) and (max-width:700px){
+ .cityHud #masaaLevels{top:calc(var(--hud-top) + 45px);left:calc(var(--hud-edge) + 126px);padding:0 9px}
+}
 :root{--jade:#124b45;--sand:#ffdfa3;--edge:clamp(18px,3.7vw,76px)}
 .travelling #ritual,body:not(.travelling) #journey,.roam #film,.roam #ritual :is(header,#audio,#task,#camera,#minimap,#stick,#ritualPace),body:not(.travelling) :is(#quality,#volumeTrip),#ritual #vr{display:none!important}
 #journey,#tour,#vignette,#journeyWait,.overlay{position:fixed;inset:0;width:100%;height:100%}
@@ -15329,7 +15343,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.8bdcbe5f8bec7c0d.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.247bb82537ed8256.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
