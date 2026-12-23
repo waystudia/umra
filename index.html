@@ -1494,7 +1494,6 @@ body:not(.travelling) #ritual #camera{bottom:var(--bottom,var(--margin));top:aut
 #journey #scenarios button[aria-pressed=true],#journey #scenarios button:hover{color:#ffda8c}
 #journey #opening #startTrip{border-radius:8px;min-height:48px;justify-content:space-between;padding-inline:20px;background:#ffda93;color:#162721}
 #journey #opening #startTrip:hover{background:#ffebb4}
-#journey #opening #loadTrip{background:none;color:#fcdea7;border:0;font-size:14px;margin-top:4px;padding:0;justify-content:flex-start}
 #journey #opening #shortcuts{
  position:fixed;right:max(3vw,env(safe-area-inset-right));bottom:max(2.5vh,env(safe-area-inset-bottom));display:flex;flex-direction:column;
  align-items:flex-end;gap:3px;color:#fff;text-shadow:0 1px 5px #071714
@@ -1521,7 +1520,6 @@ body:not(.travelling) #ritual #camera{bottom:var(--bottom,var(--margin));top:aut
  #journey #scenarios small{font-size:11px;margin-top:1px}
  #journey #scenarios svg{width:22px;height:22px}
  #journey #opening #startTrip{min-height:39px;font-size:14px}
- #journey #opening #loadTrip{margin:0;min-height:32px;font-size:12px}
  #journey #opening #shortcuts{gap:3px;bottom:max(8px,env(safe-area-inset-bottom))}
  #journey #opening #shortcuts button{font-size:12px;padding-inline:6px;min-height:34px}
 }
@@ -1543,7 +1541,6 @@ body:not(.travelling) #ritual #camera{bottom:var(--bottom,var(--margin));top:aut
  #journey #opening #shortcuts{position:static;width:100%;align-items:center;gap:0;padding:5px 0 0}
  #journey #opening #shortcuts :is(#medinaStarts,#visitLinks,#pwaSlot) button{font-size:12px;min-height:34px;padding:3px 6px;border:none;background:none}
  #journey #opening #shortcuts #visitLinks{background:none}
- #journey #opening #loadTrip{min-height:32px;margin:0}
  .intro.travelling #tourTools{right:9px;top:max(10px,env(safe-area-inset-top))}
  .intro.travelling #tourTools button{padding-inline:7px}
 }
@@ -1591,6 +1588,39 @@ body:not(.travelling) #ritual #camera{bottom:var(--bottom,var(--margin));top:aut
  #speechPrompt,#speechResult{font-size:12px;line-height:1.25;padding:6px;margin-bottom:5px}
 }
 #recital:not(:has([data-explaining=true])) #rPrompt{display:none}
+
+/* Keep both actions in thumb reach even in a short landscape viewport. */
+#tripActions{display:flex;gap:8px;align-items:stretch}
+#journey #opening #loadTrip{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 5px;flex:1;min-width:0;
+ margin:0;padding:9px 13px;border-radius:10px;color:#112925;background:#ffda93;
+ text-align:left;font:670 16px/1.15 Onest,Arial,sans-serif
+}
+#journey #opening #loadTrip:hover{background:#ffebb4}
+#resumePoint{font-size:12px;line-height:1.2;font-weight:510;overflow-wrap:anywhere}
+#loadTrip svg{grid-column:2;grid-row:1/3;height:19px;width:19px}
+#journey #opening #loadTrip:not([hidden])+#startTrip{
+ width:auto;min-width:72px;padding:0 12px;color:#ffdfa3;font-size:14px;
+ background:#0b211fd6;border:1px solid #ffdfa363;border-radius:10px;justify-content:center
+}
+#journey #opening #loadTrip:not([hidden])+#startTrip:hover{background:#154944}
+#journey #scenarios button[data-saved]:after{
+ display:block;content:'';margin-left:auto;flex:none;width:11px;height:15px;
+ background:#ffda93;border:0;border-radius:2px;box-shadow:none;
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)
+}
+@media (max-height:430px) and (orientation:landscape){
+ #journey #opening h1{display:none}
+ #journey #opening{padding-top:56px}
+ #journey #opening #loadTrip{font-size:15px;padding:7px 10px}
+ #journey #opening #loadTrip:not([hidden])+#startTrip{padding:0 9px;font-size:13px}
+ #journey #scenarios button{min-height:clamp(35px,11.8vh,49px)}
+}
+@media (max-height:360px) and (orientation:landscape){
+ #journey #opening #select{margin-bottom:1px}
+ #journey #scenarios{margin-bottom:5px}
+ #journey #opening #resumePoint{font-size:11px}
+}
 /* A single cockpit for guided journeys in either city. */
 #cityZoom,#cityAction,#hudNext,#hudCount,#tourTools :is(#walkMode,#flyMode) i{display:none}
 .cityHud{
@@ -3489,8 +3519,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <span><b>Одежда для ихрама</b><small id="dressSummary">Изар и рида за три шага</small></span>
    </button>
   </div>
-  <button id="startTrip" class="go">Начать путешествие <span aria-hidden="true">→</span></button>
-  <button id="loadTrip" hidden></button>
+  <div id="tripActions">
+   <button id="loadTrip" hidden><span>Продолжить</span><small id="resumePoint"></small><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.8Q5 2 6.7 3L17 9Q18.6 10 17 11L6.7 17Q5 18 5 16Z"/></svg></button>
+   <button id="startTrip" class="go">Начать путешествие <span aria-hidden="true">→</span></button>
+  </div>
  </div>
  <div id="shortcuts">
   <div id="medinaStarts">
@@ -15556,7 +15588,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.26be5e3dc31cebbd.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.7299dcb5dd31bcb1.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
