@@ -1204,47 +1204,102 @@ body button.panelGrip,#jbuttons .panelGrip,#rbar .panelGrip,#lookHelp .panelGrip
  .stageActions #stageStart{gap:7px}
  .stageActions svg{width:17px}
 }
-#routeMenu article{width:min(100%,590px);padding:0;scroll-padding-top:72px}
-#routeMenu article>.line{padding:16px 21px 8px;position:sticky;top:0;z-index:1;background:#fffdf7}
-#routeMenu h2{font-size:clamp(22px,3vw,30px);margin:0}
-#menuExit{width:40px;height:40px;flex:none;border-radius:50%;background:#eef1e9}
-#routeMenu :is(.routeActions,#stagePreference,#visitMenu,#routes,article>p){margin-inline:22px}
-.routeActions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.routeActions button{font-size:14px}
-#stagePreference{display:flex;align-items:center;font-size:14px;min-height:40px;gap:9px;cursor:pointer}
-#stagePreference input{width:19px;height:19px;margin:0;accent-color:var(--jade);flex:none}
-#routeMenu #visitMenu{margin-block:10px 16px}
-#visitMenu button{min-height:40px}
-#routeMenu article>p{font-size:13px;margin-block:0 20px}
-#routes h3,#routes h4{font:650 11px/1.5 Onest,Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#966321}
-#routes h3{margin:18px 0 6px}
-#routes section{border-top:1px solid #1639341c}
-#routes section.selected{background:#e8f2ed;border-radius:14px;border:0}
-#routes section>div{display:flex;align-items:center;gap:6px;padding:4px 6px}
-#routes button{font-size:15px;line-height:1.25;min-width:0;text-align:left;border-radius:10px}
-#routes [data-expand]{flex:1;min-height:44px;gap:12px;justify-content:flex-start;padding:4px 6px}
-#routes [data-expand] svg{width:17px;margin-left:auto}
-#routes [data-expand][aria-expanded=true] svg{transform:rotate(180deg)}
-#routes b{font-size:12px;color:#946526;font-weight:540;font-variant-numeric:tabular-nums}
-#routes .selected [data-expand]{color:#0a6457;font-weight:680}
-#routes small{font-size:11px;font-weight:530}
-#routes [data-scene]{width:40px;height:40px;color:var(--jade);background:#14443e0d;flex:none;border-radius:50%}
-#routes [data-scene] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#routes [data-scene] svg{width:16px;height:16px}
-#routes .parts{flex-wrap:wrap;padding:4px 10px 14px;gap:5px}
-#routes h4{flex-basis:100%;margin:7px 0 0}
-#routes [data-part]{min-height:39px;background:#fffefa;border:1px solid #18434326;font-size:13px;padding:7px 11px;color:#173f3d}
-#routes .leg{flex:1 1 11%;font-size:15px;padding-inline:0}
-#routes [aria-current=step]{background:var(--jade);color:#fff}
-@media (hover:hover) and (pointer:fine){#routes button:hover:not([aria-current]){background:#d9e8e2}}
-@media(max-width:540px),(max-height:430px){
- #routeMenu article{scroll-padding-top:59px}
- #routeMenu article>.line{padding:9px 13px 6px}
- #routeMenu :is(.routeActions,#stagePreference,#visitMenu,#routes,article>p){margin-inline:13px}
- #routes [data-expand]{gap:7px}
- #routes small{display:none}
- #stagePreference,#routeMenu #visitMenu button{font-size:13px}
+#routeMenu{
+ --pad:20px;--rule:#e3fff11e;--highlight:#ffdb97;--split:55%;
+ padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+ grid-template:100% / 100%;background:#02171799
 }
+#routeMenu article{
+ display:flex;flex-direction:column;overflow:hidden;width:min(100%,890px);height:min(100%,670px);max-height:100%;
+ padding:0;background:#081f20;color:#fff9eb;border:1px solid var(--rule);border-radius:23px
+}
+.routeHead{display:flex;align-items:center;gap:6px;padding:11px var(--pad);border-bottom:1px solid var(--rule)}
+#routeMenu h2{flex:1;font:650 clamp(18px,2.7vw,25px)/1.1 Onest,Arial,sans-serif;letter-spacing:-.04em;margin:0;text-align:center;text-wrap:balance;color:inherit}
+#jhome{color:var(--highlight);font-size:14px;min-height:44px}
+#jhome:before,#routes [data-part]:not(.leg):after{content:'';width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(-135deg);margin-left:3px}
+#routeOptions,#menuExit{width:44px;height:44px;flex:none;border-radius:50%;background:#edfdec13}
+.routeBody{position:relative;flex:1;min-height:0}
+.routeIndex,#routes .parts{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#fff4 transparent;scroll-padding:8px}
+.routeIndex{height:100%;width:var(--split);padding:0 var(--pad) var(--pad)}
+#routeMenu h3,#routes h4,.partHeading small{font:620 12px/1.3 Onest,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--highlight)}
+#routeMenu h3{margin:19px 0 10px}
+.routeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-flow:row dense}
+#routes section{display:contents}
+.routeCard{position:relative;min-width:0}
+#routes [data-expand]{
+ display:flex;flex-direction:column;align-items:start;justify-content:space-between;text-align:left;
+ position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-height:clamp(115px,15vw,150px);
+ gap:26px;padding:11px 12px 13px;border-radius:15px;background:#1a3b3a;color:#fffaf0;box-shadow:inset 0 0 0 1px var(--rule)
+}
+#routes [data-expand] small{font-size:12px;font-weight:650;line-height:1.5;color:var(--highlight);background:#051f21df;padding:3px 8px;border-radius:7px}
+#routes [data-expand] span{font-weight:655;font-size:clamp(15px,1.9vw,18px);line-height:1.12;letter-spacing:-.025em;text-shadow:0 1px 5px #000b;text-wrap:balance;overflow-wrap:anywhere}
+#routes .selected small{color:#102a29;background:var(--highlight)}
+#routes [aria-expanded=true]{outline:3px solid var(--highlight);outline-offset:-3px;color:var(--highlight)}
+#routes .stage-art:after{background:linear-gradient(0deg,#021314fa,#031717a8 28%,transparent 72%)}
+#routes .routeMedina{background:var(--medina) center 38% / cover}
+#routes .routeMedina:before{display:none}
+#routes .routeSheet:before{width:410%;width:max(410%,462cqh);aspect-ratio:3/2}
+#routes .roadSheet:before{background-image:url(./assets/courtyard.770d7a91fe3241f4.webp)}
+#routes .daySheet:before{background-image:url(./assets/courtyard.2a63f1510034403c.webp)}
+#routes [data-scene]{position:absolute;top:3px;right:3px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#061d1edb 54%,transparent 57%);color:white}
+#routes [data-scene] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#routes svg{width:16px;height:16px}
+#routes .parts{
+ position:absolute;inset:0 0 0 var(--split);padding:var(--pad);border-left:1px solid var(--rule);
+ background:#102f2e;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:6px
+}
+.partHeading{flex:1 1 152px;min-width:0}
+.partHeading strong{display:block;font:650 22px/1.12 Onest,Arial,sans-serif;letter-spacing:-.035em;margin:6px 0}
+#routes .partHeading small{background:none;color:var(--highlight)}
+#routes .partStart{background:var(--highlight);color:#082922;min-height:44px;font-size:14px;font-weight:660;padding:0 13px;border-radius:12px;gap:6px}
+#routes h4{flex-basis:100%;margin:16px 0 3px;color:#b8d2cc}
+#routes [data-part]{
+ min-height:46px;min-width:0;padding:8px 13px;flex:1 1 100%;justify-content:space-between;text-align:left;font-size:15px;
+ background:#fff1;border-radius:11px;line-height:1.24
+}
+#routes [data-part]:not(.leg):after{transform:rotate(45deg);margin:0 3px 0 auto;opacity:.65;flex:none}
+#routes .leg{flex:1 1 11%;justify-content:center;padding-inline:0;font-size:16px}
+#routes [aria-current=step]{background:var(--highlight);color:#0a2e2a}
+.routeExtras{margin-top:22px;border-top:1px solid var(--rule);font-size:14px}
+#routeMenu #visitMenu{margin:0 0 10px}
+#routeMenu #visitMenu button{min-height:46px;background:#fff1;color:inherit;padding:5px}
+#returnToStage,#resetPanels{color:var(--highlight);min-height:44px}
+#stagePreference{display:flex;align-items:center;min-height:44px;gap:9px;cursor:pointer}
+#stagePreference input{width:19px;height:19px;margin:0;accent-color:var(--highlight);flex:none}
+#routeMenu .routeExtras p{font-size:13px;margin:10px 0;color:#b1c9c5;line-height:1.45}
+#routes [data-expand]:focus-visible{outline:3px solid white;outline-offset:1px}
+@media (hover:hover) and (pointer:fine){
+ #routes [data-expand]:hover{outline:2px solid #fff4cb;outline-offset:-2px}
+ #routes [data-part]:hover:not([aria-current]),#menuExit:hover{background:#ffffff26}
+ #routes [data-scene]:hover{color:var(--highlight)}
+}
+@media(max-width:780px),(max-height:440px){
+ #routeMenu{--pad:12px}
+ .routeHead{padding-block:5px}
+ .routeGrid{gap:9px}
+ #routes [data-expand]{min-height:110px;padding:10px;gap:20px}
+ .partHeading strong{font-size:19px}
+ #routes h4{margin-top:10px}
+ #routes .parts{gap:5px}
+ #routes [data-part]{min-height:43px;font-size:14px}
+}
+@media(max-width:539px),(max-width:639px) and (orientation:portrait){
+ #routeMenu{--split:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+ #routeMenu article{height:100%;border:0;border-radius:0}
+ .routeHead{gap:3px}
+ #jhome{font-size:13px;gap:4px}
+ #routes .parts{position:static;grid-column:1/-1;border:1px solid var(--rule);border-radius:15px;overflow:visible}
+ #routes [data-expand]{min-height:clamp(115px,34vw,165px)}
+ #routes [data-expand] span{font-size:16px}
+ #routeMenu h3{margin-top:13px}
+}
+@media(max-width:639px){
+ #routes [data-expand] small{font-size:11px;padding:3px 6px}
+ #routes .partStart{font-size:13px;padding:0 10px}
+ .partHeading{flex-basis:130px}
+ #routeMenu h2{font-size:17px}
+}
+#routes .routeGrid:has(section:only-child){grid-template-columns:100%}
 /* Both free exploration and the route are available with a fine pointer. */
 :is(#ritual #stick,body:not(.travelling) #joy){color:#fff9e6;cursor:grab;background:radial-gradient(circle,#132a30a8 0 46%,#0d2429c7 48% 100%);box-shadow:0 6px 20px #0002,inset 0 0 0 4px #ffffff0f;border:1px solid #ffefcf9c}
 #ritual #stick>div,body:not(.travelling) #joy i{background:var(--sand)}
@@ -3596,12 +3651,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
  </div>
 </dialog>
 <div class="overlay" id="routeMenu" hidden><article role="dialog" aria-modal="true" aria-labelledby="routeTitle">
-<div class="line"><h2 id="routeTitle">Весь маршрут</h2><button id="menuExit" aria-label="Закрыть">✕</button></div>
-<div class="routeActions"><button id="jhome">К выбору сценария</button><button id="resetPanels" hidden>Вернуть панели на место</button></div>
-<label id="stagePreference"><input type="checkbox" id="stageToggle"> Показывать цель перед каждым этапом</label>
-<div id="visitMenu"><button data-visit="arafat">Гора Арафат · хадж</button><button data-visit="clock">Часовая башня</button></div>
+<div class="routeHead">
+<button id="jhome" aria-label="К выбору сценария">Сценарии</button>
+<h2 id="routeTitle">Весь маршрут</h2>
+<button id="routeOptions" aria-label="Дополнительные места и настройки" title="Дополнительные места и настройки" aria-controls="routeExtras">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button>
+<button id="menuExit" aria-label="Закрыть"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="routeBody"><div class="routeIndex">
 <div id="routes"></div>
+<footer class="routeExtras" id="routeExtras" tabindex="-1">
+<h3>Дополнительные места</h3>
+<div id="visitMenu"><button data-visit="arafat">Гора Арафат · хадж</button><button data-visit="clock">Часовая башня</button></div>
+<label id="stagePreference"><input type="checkbox" id="stageToggle"> Показывать цель перед каждым этапом</label>
+<button id="resetPanels" hidden>Вернуть панели на место</button>
 <p><span id="routeNote">Условный учебный маршрут через Аль-Мактум. Ориентируйтесь на свой билет и указатели.</span> Сцены можно пропускать. Перед поездкой обсудите обряды и произношение с наставником.</p>
+<button id="returnToStage">↑ К этапам</button>
+</footer></div></div>
 </article></div>
 <div id="recital" class="overlay" hidden><article role="dialog" aria-modal="true" aria-labelledby="rname">
 <div id="rbar">
@@ -15490,7 +15556,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
  ]
 }</script><script type="application/octet-stream" id="mesh" data-src="./assets/haram.08a0b04326dbacc9.bin" data-bytes="12173291" data-raw-bytes="20833940"></script>
-<script src="./assets/journey.64154df4a656bd2f.js"></script><script type="text/plain" id="license">The MIT License
+<script src="./assets/journey.26be5e3dc31cebbd.js"></script><script type="text/plain" id="license">The MIT License
 
 Copyright © 2010-2023 three.js authors
 
